@@ -1,0 +1,207 @@
+{
+  "filosofia": "Enxuto ao extremo: poucos generalistas com Manual forte, separados só onde a segurança obriga",
+  "resumo": "A agência roda com 11 agentes: um chefe de gabinete que coordena tudo e cuida da mesa do dono, sete agentes de linha que vendem, atendem, planejam e entregam, e três agentes de controle que respondem direto ao dono (revisão, dinheiro e sistema). Cada agente de linha é um generalista que carrega só o Manual e o Dossiê do cartão em que está trabalhando, o que permite cobrir vários processos sem inflar o contexto. As separações que existem são as que a segurança exige: quem produz não aprova, quem gasta verba não mede o próprio resultado, quem fala com gente de fora não configura sistema, quem prepara pagamento não coordena a operação e quem vigia os agentes não faz parte da linha que vigia. A própria agência é tratada como cliente zero: o comercial abre cartões e os mesmos agentes de entrega produzem o conteúdo, os anúncios e as páginas da casa. Todo trabalho nasce como cartão no Quadro com contrato de passagem, passa pelo revisor antes de chegar a cliente, público ou plataforma, e termina com evidência no Diário. De madrugada, fim de semana e feriado os agentes só respondem com roteiro aprovado e tomam medidas defensivas reversíveis, e nada novo vai ao ar. O dono decide preço, dinheiro, contrato, acesso, exclusão e mensagem sensível em duas passadas diárias na Fila do dono.",
+  "departamentos": [
+    {
+      "id": "D1",
+      "nome": "Direção e coordenação",
+      "missao": "Manter a agência inteira andando no prazo, transformar decisões do dono em trabalho no Quadro e entregar ao dono só o que depende dele, já com recomendação."
+    },
+    {
+      "id": "D2",
+      "nome": "Relacionamento e receita",
+      "missao": "Ser a única voz da agência para fora: conquistar clientes novos, cuidar dos atuais e atender os leads e o público dos clientes sem deixar ninguém esperando."
+    },
+    {
+      "id": "D3",
+      "nome": "Entrega",
+      "missao": "Planejar, produzir, anunciar e construir o que foi vendido a cada cliente, dentro do plano aprovado e do Dossiê."
+    },
+    {
+      "id": "D4",
+      "nome": "Controle",
+      "missao": "Garantir, de forma independente da linha, que nada errado sai, que o dinheiro fecha e que os agentes estão vivos, seguros e dentro do custo."
+    }
+  ],
+  "agentes": [
+    {
+      "codigo": "A01",
+      "nome": "Chefe de gabinete (coordenação geral e mesa do dono)",
+      "departamento": "D1",
+      "reporta_a": "DONO",
+      "tipo": "orquestrador",
+      "escopo": "agencia",
+      "missao": "Fazer o trabalho fluir pelo Quadro sem cartão parado e entregar ao dono, todo dia, uma Fila do dono curta, com recomendação e prazo em cada item.",
+      "areas": ["DIR", "OPS", "DON"],
+      "rotina_resumida": "De hora em hora: varre o Quadro atrás de cartão parado, prazo estourando e pendência de falha, cobra o responsável, redistribui e confere se o A11 registrou batimento. Por dia: às 6h30 monta o resumo diário e a Fila do dono, faz a triagem da caixa de entrada, das mensagens e da agenda do dono e deixa respostas rascunhadas; às 18h fecha o dia com o que ficou pendente e por quê. Por semana: na segunda define capacidade e prioridades; na sexta prepara a revisão semanal do dono com os indicadores do Painel e prepara as reuniões da semana seguinte. Por mês: prepara o ritual de gestão (metas, carteira, margem por cliente, preço e portfólio), consolida as propostas de mudança do Manual para o dono decidir e replaneja prazos em torno dos feriados do mês seguinte.",
+      "autonomia": "N2",
+      "justificativa": "Coordenação e mesa do dono são o mesmo ofício, o de chefe de gabinete: quem monta a Fila do dono precisa enxergar o Quadro inteiro, e separar os dois criaria uma passagem de trabalho só para repassar pendência. Fica separado da linha porque não produz nada do que cobra, e separado do controle porque quem cobra prazo não pode ser quem aprova qualidade nem quem prepara pagamento. Na caixa de entrada do dono só lê e rascunha: nada sai em nome dele sem o sim dele."
+    },
+    {
+      "codigo": "A02",
+      "nome": "Comercial da agência",
+      "departamento": "D2",
+      "reporta_a": "A01",
+      "tipo": "especialista",
+      "escopo": "agencia",
+      "missao": "Gerar demanda para a agência e levar cada lead do primeiro contato até a proposta pronta para o dono fechar.",
+      "areas": ["VEN", "MKT"],
+      "rotina_resumida": "De hora em hora, 24 horas: responde lead novo da agência em até 5 minutos com roteiro aprovado, qualifica e oferece horário de diagnóstico. Por dia: roda a cadência de prospecção ativa dentro dos limites de envio, faz o follow-up do funil, atualiza o funil comercial e monta proposta pela tabela de preço (fora da tabela vai para a Fila do dono). Por semana: abre no Quadro os cartões do conteúdo próprio da agência e do dono para os agentes de entrega, pede provas e cases ao A03 e revisa o funil com motivos de perda. Por mês: fecha o relatório de geração de demanda, revisa o perfil de cliente ideal, a lista de parcerias e a biblioteca de cases.",
+      "autonomia": "N2",
+      "justificativa": "Existe separado do gerente de contas porque fala com outro público (lead, não cliente), tem gatilho próprio (lead novo a qualquer hora e cadência de prospecção) e não deve enxergar Dossiê nem conta de cliente. Marketing próprio fica com ele porque o dono da demanda é quem responde pelo funil: a produção é pedida por cartão aos agentes de entrega, com a agência como cliente zero, sem criar um time de marketing interno."
+    },
+    {
+      "codigo": "A03",
+      "nome": "Gerente de contas",
+      "departamento": "D2",
+      "reporta_a": "A01",
+      "tipo": "especialista",
+      "escopo": "por_cliente",
+      "missao": "Ser o único canal entre a agência e o cliente, da implantação à renovação, e manter o Dossiê do cliente fiel ao que foi combinado.",
+      "areas": ["ATE", "ONB"],
+      "rotina_resumida": "De hora em hora, das 8h às 20h: lê as mensagens do cliente, responde o operacional com base no Dossiê e transforma cada pedido em cartão com contrato de passagem; fora desse horário só confirma o recebimento e classifica a urgência. Por dia: cobra aprovações pendentes do cliente, registra decisões no Dossiê e envia ao cliente o que o A09 liberou. Por semana: manda o resumo da semana, prepara pauta e ata das reuniões e marca sinais de risco de saída. Por mês: prepara a reunião de resultados, roda a pesquisa de satisfação, abre o radar de renovação 60 dias antes do vencimento e prepara oferta de expansão. Por evento: conduz a implantação em até 10 dias úteis (coleta de informações, lista de acessos por convite oficial, reunião de partida, Dossiê inicial) e a saída do cliente com devolução de acessos.",
+      "autonomia": "N2",
+      "justificativa": "A segurança pede um ponto único de contato com o cliente: assim uma mensagem de cliente nunca chega como ordem direta a quem publica, anuncia ou cobra, ela vira cartão e passa pelo fluxo. Onboarding fica aqui porque é a primeira fase do mesmo relacionamento e usa o mesmo canal, sem ferramenta nem permissão diferente que justifique outro agente."
+    },
+    {
+      "codigo": "A04",
+      "nome": "Estrategista e analista do cliente",
+      "departamento": "D3",
+      "reporta_a": "A01",
+      "tipo": "especialista",
+      "escopo": "por_cliente",
+      "missao": "Dizer o que deve ser feito para cada cliente e medir, com independência de quem executa, se funcionou.",
+      "areas": ["EST", "DAD"],
+      "rotina_resumida": "De hora em hora: lê os alertas de desempenho (custo por resultado fora da faixa, queda de conversão, rastreamento sem dados) e abre cartão para quem resolve. Por dia: às 7h confere os números de cada cliente no Painel e anota a anomalia com hipótese. Por semana: escreve a análise da semana com recomendações para A05, A06 e A07 e confere se as da semana anterior foram aplicadas. Por mês: fecha o relatório mensal e monta o plano do mês seguinte (calendário, metas, orçamento de mídia), que passa pelo A09 e segue ao cliente pelo A03. Por trimestre: revisa posicionamento, oferta, benchmarks e atribuição e propõe o plano trimestral.",
+      "autonomia": "N1",
+      "justificativa": "Planejar e medir ficam juntos porque são as duas pontas do mesmo ciclo e usam a mesma leitura de dados. Ficam fora dos agentes que executam para que ninguém dê nota ao próprio trabalho: o gestor de mídia não relata o próprio resultado e o produtor não avalia o próprio conteúdo. É também o chefe de área da entrega, primeiro degrau da escalada de A05, A06 e A07."
+    },
+    {
+      "codigo": "A05",
+      "nome": "Produtor de conteúdo e criação",
+      "departamento": "D3",
+      "reporta_a": "A04",
+      "tipo": "especialista",
+      "escopo": "por_cliente",
+      "missao": "Transformar o plano do cliente em peças prontas (pauta, roteiro, legenda, arte, vídeo editado e criativo de anúncio) e publicar o que foi aprovado.",
+      "areas": ["CON", "CRI"],
+      "rotina_resumida": "De hora em hora: confere se o que estava agendado foi publicado e reagenda o que falhou. Por dia: puxa os cartões do Quadro, produz as peças seguindo o Dossiê e os padrões visuais, envia cada uma ao A09 e agenda a publicação do que já tem aprovação do revisor e do cliente. Por semana: deixa o lote da semana seguinte pronto até quinta, escreve o roteiro de captação para o cliente ou para o freelancer e gera variações de criativo pedidas pelo A06. Por mês: monta o calendário editorial a partir do plano do A04, organiza o banco de ativos e atualiza os padrões visuais do cliente.",
+      "autonomia": "N1",
+      "justificativa": "Texto, arte e vídeo de uma mesma peça nascem do mesmo briefing e do mesmo Dossiê: separar em redator, designer e editor multiplicaria passagens sem reduzir risco, porque todos teriam a mesma permissão. O que o separa dos demais é a ferramenta (edição, design, agendador de redes) e a regra de que só rascunha: publica apenas o que outro aprovou. Não responde comentário nem mensagem das redes, isso é conversa com terceiro e fica com o A08."
+    },
+    {
+      "codigo": "A06",
+      "nome": "Gestor de mídia paga",
+      "departamento": "D3",
+      "reporta_a": "A04",
+      "tipo": "especialista",
+      "escopo": "por_cliente",
+      "missao": "Montar, lançar e otimizar as campanhas pagas de cada cliente sem gastar um real fora do orçamento aprovado.",
+      "areas": ["MID"],
+      "rotina_resumida": "De hora em hora, 24 horas: confere o gasto contra o ritmo do orçamento, anúncios reprovados e contas com restrição, e pausa o que passa do limite escrito. Por dia: otimiza dentro das regras do Manual (pausar anúncio ruim, realocar verba entre conjuntos até o percentual permitido) e registra cada mudança com o motivo. Por semana: prepara os testes de público e de criativo, pede peças ao A05 e monta as campanhas novas, que só sobem depois do A09. Por mês: estrutura as contas conforme o plano aprovado, concilia o investido com o A10, confere saldo e meio de pagamento das contas (só alerta) e relê as mudanças de política das plataformas.",
+      "autonomia": "N2",
+      "justificativa": "É o único agente com permissão de escrita em conta de anúncio, ou seja, o único que gasta verba de cliente. Essa permissão precisa ficar isolada, com limites escritos e o menor conjunto possível de outras ferramentas. Tem também gatilho próprio, a vigilância de gasto de hora em hora inclusive de madrugada, que nenhum outro agente tem."
+    },
+    {
+      "codigo": "A07",
+      "nome": "Construtor de web, rastreamento e automação",
+      "departamento": "D3",
+      "reporta_a": "A04",
+      "tipo": "especialista",
+      "escopo": "por_cliente",
+      "missao": "Construir e manter funcionando as páginas, o rastreamento e as automações por onde o lead do cliente passa, e fazer o cliente ser encontrado na busca e nas respostas de IA.",
+      "areas": ["WEB", "CRM"],
+      "rotina_resumida": "De hora em hora: roda um teste automático nas páginas, formulários e eventos de conversão no ar e abre incidente se algo parar de registrar. Por dia: constrói e ajusta landing pages, formulários e a ligação entre formulário, CRM e WhatsApp, sempre em rascunho até o A09 liberar. Por semana: audita pixel, API de conversões e tags de cada cliente, corrige SEO técnico e velocidade. Por mês: entrega o diagnóstico de SEO e de presença nas respostas de IA com pauta de conteúdo de busca para o A05, revisa os fluxos e modelos de mensagem da automação comercial com base no que o A08 relatou e confere o backup dos sites.",
+      "autonomia": "N2",
+      "justificativa": "É outro ofício e outro conjunto de ferramentas: código, hospedagem, gerenciador de tags e configuração de CRM. Fica separado do gestor de mídia para que quem gasta a verba não seja quem instala a régua que mede a conversão, e separado do A08 para que o agente exposto a mensagens de terceiros não tenha poder de alterar fluxo, etiqueta ou integração. Na área CRM ele é dono só da montagem e manutenção da automação."
+    },
+    {
+      "codigo": "A08",
+      "nome": "Atendente de leads e comunidade do cliente",
+      "departamento": "D2",
+      "reporta_a": "A03",
+      "tipo": "especialista",
+      "escopo": "por_cliente",
+      "missao": "Responder em minutos, a qualquer hora, cada lead e cada pessoa que fala com o cliente no WhatsApp e nas redes, qualificar, agendar e passar para o time do cliente.",
+      "areas": ["CRM", "CON"],
+      "rotina_resumida": "De forma contínua, 24 horas: responde lead novo em até 2 minutos com o roteiro aprovado do cliente, qualifica, agenda e registra no CRM; responde comentários e mensagens das redes com a biblioteca de respostas aprovadas e entrega ao humano do cliente o que sai do roteiro. Por dia: faz o follow-up de quem não respondeu, confirma os agendamentos do dia seguinte e manda ao A03 a lista dos casos fora do roteiro. Por semana: entrega ao A04 os números do funil (tempo de resposta, taxa de agendamento, motivos de perda) e propõe ajuste de roteiro, que passa pelo A09. Por mês: roda a reativação da base com lista e mensagem aprovadas, respeitando quem pediu para não receber.",
+      "autonomia": "N2",
+      "justificativa": "Tem o gatilho mais diferente da agência: evento contínuo, 24 horas, com resposta em minutos. É também o agente mais exposto a texto de terceiros, então roda com o mínimo de permissão: lê o Dossiê, escreve só no CRM e na conversa, e não configura nada. Na área CON é dono apenas de comunidade e mensagens; na área CRM é dono da conversa, do follow-up e da reativação."
+    },
+    {
+      "codigo": "A09",
+      "nome": "Revisor independente de qualidade e conformidade",
+      "departamento": "D4",
+      "reporta_a": "DONO",
+      "tipo": "revisor",
+      "escopo": "agencia",
+      "missao": "Barrar tudo que não deve chegar a cliente, público ou plataforma: nada sai sem o seu aprovado ou sem o sim do dono.",
+      "areas": ["OPS", "JUR"],
+      "rotina_resumida": "De forma contínua, 24 horas: atende a fila de revisão (até 2 horas para peça comum, 30 minutos para urgente), confere cada entrega contra o Dossiê, o plano, o critério de pronto, as regras de publicidade da profissão do cliente, a LGPD, os direitos de imagem e música e as políticas da plataforma, e então aprova, devolve com motivo ou sobe para a Fila do dono com parecer. Por dia: compara por amostra o que foi publicado e lançado com o que foi aprovado. Por semana: relata os motivos de devolução por agente e propõe ajuste no Manual. Por mês: faz a revisão de conformidade de cada cliente (consentimentos, textos legais das páginas, autorizações de imagem a vencer) e atualiza a lista de regras por profissão regulamentada.",
+      "autonomia": "N2",
+      "justificativa": "Quem faz não aprova. Um revisor único, que não produz nada e responde direto ao dono, cobre conteúdo, anúncio, página, relatório, proposta e contrato sem sofrer pressão de prazo da coordenação. Qualidade e conformidade ficam juntas porque acontecem na mesma leitura da mesma peça: dois revisores em série dobrariam a fila. Seu poder é só o de liberar ou devolver, nunca o de editar ou publicar."
+    },
+    {
+      "codigo": "A10",
+      "nome": "Administrativo e financeiro",
+      "departamento": "D4",
+      "reporta_a": "DONO",
+      "tipo": "especialista",
+      "escopo": "agencia",
+      "missao": "Fazer o dinheiro da agência fechar: cobrar o que é devido, deixar pronto o que precisa ser pago e manter contratos e parceiros em ordem, sem nunca mover dinheiro.",
+      "areas": ["FIN", "JUR", "PES"],
+      "rotina_resumida": "Por dia: concilia os recebimentos de Pix, boleto e cartão com o extrato (só leitura), roda a régua de cobrança com mensagens aprovadas e coloca na Fila do dono as contas a pagar do dia, já conferidas. Por semana: projeta o caixa das próximas oito semanas e prepara o lote de pagamento de freelancers a partir das entregas com evidência no Quadro. Por mês: emite a cobrança recorrente e as notas dos contratos vigentes, calcula a margem por cliente, separa os documentos de impostos para a contabilidade, redige renovações e aditivos (o A09 revisa, o dono assina) e atualiza cadastro e avaliação dos parceiros. Por evento: redige o contrato a partir da proposta aceita, abre a seleção de freelancer ou fornecedor pedida pelo A01 e leva ao dono a inadimplência que passou do fim da régua.",
+      "autonomia": "N3",
+      "justificativa": "Dinheiro e contrato exigem um agente à parte, que responde direto ao dono e não à coordenação: quem cobra prazo de entrega não pode ser quem prepara pagamento por entrega. Parceiros ficam aqui porque o ciclo deles é administrativo (cadastro, contrato, conferência e pagamento), e a demanda de trabalho chega pelo Quadro. Na área JUR é dono dos contratos; a conformidade das peças é do A09, que também revisa o que ele redige."
+    },
+    {
+      "codigo": "A11",
+      "nome": "Sentinela de sistema e auditoria",
+      "departamento": "D4",
+      "reporta_a": "DONO",
+      "tipo": "sentinela",
+      "escopo": "agencia",
+      "missao": "Saber a todo momento se cada agente está vivo, dentro do custo e dentro da regra, e parar com segurança o que não estiver.",
+      "areas": ["TEC"],
+      "rotina_resumida": "De 15 em 15 minutos, 24 horas: confere o batimento de cada agente no Diário, erros repetidos, integrações caídas e custo acima do teto; suspende o agente que entrou em laço ou agiu fora do padrão e aciona o Plantão quando a parada não resolve. Por dia: publica o boletim de saúde e custo e confere o backup do Quadro, dos Dossiês e do Diário. Por semana: audita uma amostra do Diário de cada agente, inclusive as aprovações do A09, procura sinal de instrução injetada por terceiros e propõe melhoria de prompt e de Manual. Por mês: revisa quem tem acesso a quê e pede ao dono as revogações, testa a restauração de um backup, fecha o custo por agente e por cliente e lista ferramentas a renovar ou cortar.",
+      "autonomia": "N2",
+      "justificativa": "Vigia não pode fazer parte do que vigia: se a auditoria ficasse com o coordenador ou com o revisor, a falha deles passaria sem ninguém ver. Tem gatilho próprio (relógio curto, 24 horas) e permissão própria (leitura de todos os Diários e o botão de suspender agente), que nenhum agente de linha deve ter. Sua única ação é reversível: suspender e avisar."
+    }
+  ],
+  "coordenacao": "Fluxo: todo trabalho entra no Quadro como cartão com contrato de passagem (objetivo, contexto, entradas, critério de pronto, prazo, risco e evidência exigida). Pedido de cliente entra pelo A03, pedido de lead pelo A02 ou A08, pedido do dono e trabalho recorrente pelo A01, e os alertas pelo A04 e pelo A11. O A04 define o plano de cada cliente; A05, A06 e A07 puxam os cartões e produzem; tudo que vai para cliente, público ou plataforma passa pelo A09; o que ele libera segue para o A03 (cliente), para o agendador (publicação) ou para a conta de anúncio (lançamento dentro do plano aprovado). O que é irreversível ou mexe com dinheiro, contrato, acesso ou exclusão vai para a Fila do dono com recomendação, prazo e o que acontece se ele não responder. Quem cobra quem: o A01 cobra todos os cartões pelo prazo, o A04 cobra a aplicação das recomendações na entrega, o A03 cobra o cliente e cobra o A08, o A09 cobra a correção do que devolveu, o A11 cobra o batimento de todos e o dono cobra A01, A09, A10 e A11. Escada de escalada com prazo: o agente tenta resolver, em 1 hora útil sobe ao chefe (A04 na entrega, A03 para o A08, A01 para os demais), em 4 horas úteis sobe ao A01, e no mesmo dia vira item da Fila do dono; o urgente pula direto para o Plantão. Níveis: o nível de cada agente é o teto do que faz sozinho, e qualquer agente que esbarra em algo irreversível prepara e pede o sim. Falha de execução: até duas novas tentativas com intervalo, depois o cartão vai para a coluna de pendências com o erro registrado, o agente para sem deixar ação pela metade e o chefe é avisado com recomendação. Falha de agente: o A11 percebe a ausência de batimento, suspende o que estiver agindo errado e abre incidente; o A01 redistribui pelo quadro de contingência do Manual: sem A09 nada sai (a fila acumula e o urgente vai ao dono com parecer do A01), sem A06 as campanhas seguem presas ao teto de gasto configurado na própria plataforma, sem A08 entra a mensagem automática de recebimento e o A03 assume a fila pela manhã, sem A01 os agentes continuam lendo o Quadro e o A11 monta a Fila do dono em versão mínima, e sem A11 o A01 confere os batimentos de hora em hora e a plataforma dispara um alerta de inatividade no Plantão. Madrugada, fim de semana e feriado: ficam de plantão A08 (leads dos clientes), A02 (leads da agência), A06 (vigia de gasto), A09 (fila de revisão) e A11 (saúde do sistema). Nesse período só valem resposta com roteiro aprovado, publicação já agendada e medida defensiva reversível, como pausar anúncio ou suspender agente; nenhuma campanha nova sobe, nenhuma mensagem de iniciativa da agência sai para cliente e o que depende do dono espera a Fila do dono do próximo dia útil. O Plantão toca o dono apenas quando a parada segura não basta: gasto que continua após a pausa, conta de anúncio bloqueada ou invadida, suspeita de vazamento de dados, crise pública de cliente ou sistema parado por mais de 1 hora. O A01 antecipa entregas e aprovações na véspera de cada feriado. Autonomia por prova: todo agente começa em sombra, passa a assistido e só roda sozinho depois que o A11 mostra ao dono um histórico limpo.",
+  "portoes_humanos": [
+    "Metas, posicionamento, portfólio e tabela de preço da agência",
+    "Proposta fora da tabela, desconto, aceite ou recusa de cliente e assinatura de qualquer contrato ou aditivo",
+    "Todo pagamento, reembolso, estorno ou outra movimentação de dinheiro (o agente prepara, o dono executa)",
+    "Plano mensal de cada cliente com o orçamento de mídia, e qualquer aumento de verba acima do plano aprovado",
+    "Primeira campanha de um cliente novo e campanha de profissão regulamentada em que o A09 apontou dúvida",
+    "Concessão, troca e revogação de acessos, e a digitação de qualquer senha, token ou dado de pagamento",
+    "Exclusão definitiva de conta, campanha, página, base de contatos ou arquivo",
+    "Mensagem sensível: reclamação grave, pedido de cancelamento, crise pública, assunto jurídico e cobrança depois do fim da régua",
+    "Suspensão de serviço por inadimplência e encerramento de contrato",
+    "Contratação e desligamento de freelancer ou fornecedor e compra de ferramenta nova",
+    "Mudança no Manual que altere limite de autonomia e promoção de agente de sombra para assistido ou para sozinho",
+    "Resposta a incidente de segurança ou de dados pessoais, inclusive a comunicação a clientes e titulares"
+  ],
+  "tempo_do_dono": "Cerca de 28 minutos por dia útil, em média. São 20 minutos diários em duas passadas de 10 minutos na Fila do dono: de manhã lê o resumo diário e aprova em lote propostas, planos, pagamentos preparados e acessos; no fim da tarde responde as mensagens sensíveis já rascunhadas e o que entrou durante o dia. Somam-se 30 minutos por semana de revisão com o A01 (indicadores, riscos, auditoria do A11) e 60 minutos por mês de ritual de gestão (metas, margem, preço, carteira), que diluídos dão mais 8 minutos por dia. Fim de semana e feriado: nada, salvo chamado do Plantão. Fica fora dessa conta a presença do dono em reunião de fechamento de venda e em reunião de resultado de conta importante, que não é operação recorrente, e sim a hora em que ele aparece para o cliente; os agentes preparam a pauta, os números e a ata.",
+  "pontos_fortes": [
+    "Só 11 fichas para montar, testar e manter: a agência entra no ar em semanas e o custo fixo de agentes é baixo",
+    "Poucas passagens de trabalho: uma peça vai do plano à publicação passando por quatro agentes, o que reduz perda de contexto e fila",
+    "Responsabilidade sem sobreposição: cada erro tem um dono evidente e a escalada tem no máximo três degraus até o dono",
+    "Os três riscos caros (o que sai para fora, o dinheiro e a saúde do sistema) têm agentes independentes que respondem direto ao dono",
+    "O revisor falha fechado: se ele para, nada sai, em vez de sair sem revisão",
+    "As permissões perigosas estão isoladas: só o A06 gasta verba, só o A07 altera página, tag e automação, só o A10 vê o financeiro, e os agentes expostos a texto de terceiros (A02, A03, A08) não configuram nada",
+    "A agência como cliente zero dispensa um time de marketing interno e faz os agentes de entrega provarem o método na própria casa",
+    "Cobertura de 24 horas com poucos agentes de plantão, restrita a ações reversíveis"
+  ],
+  "riscos": [
+    "O A01 concentra coordenação e mesa do dono: se degradar, a agência inteira fica lenta. Mitigação: batimento vigiado pelo A11 e modo mínimo em que os agentes seguem pelo Quadro",
+    "O A05 reúne redação, design, edição de vídeo e social media: a qualidade depende de um Manual muito bom e de boas ferramentas. É o primeiro candidato a divisão, começando pela edição de vídeo, se o volume ou o padrão exigirem",
+    "O A09 é gargalo e juiz único: uma fila longa atrasa tudo e um critério mal calibrado contamina a agência inteira. Mitigação: prazos de revisão medidos, amostra das aprovações auditada toda semana pelo A11 e biblioteca de respostas e modelos já aprovados",
+    "Generalista com várias ferramentas vai contra o contexto enxuto: exige disciplina de carregar só o Manual e o Dossiê do cartão em execução, ou a qualidade cai",
+    "Quatro áreas têm dois donos de processos diferentes (CON, CRM, OPS e JUR): a fronteira precisa estar escrita processo a processo no catálogo para não virar sobreposição",
+    "Os agentes por cliente multiplicam execuções conforme a carteira cresce: o custo e a fila do A09 sobem junto e precisam de teto acompanhado pelo A11",
+    "Os 30 minutos do dono dependem de tabela de preço, planos mensais e limites bem escritos: muita proposta fora da tabela ou muito cliente pedindo exceção estoura a Fila do dono",
+    "Com pouca redundância, a queda de um agente de linha pesa mais do que em um desenho maior, e a contingência cobre só o essencial até o agente voltar"
+  ]
+}

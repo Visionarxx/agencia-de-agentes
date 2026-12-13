@@ -1,0 +1,610 @@
+{
+  "area": "ATE",
+  "nome": "Atendimento e sucesso do cliente",
+  "processos": [
+    {
+      "id": "ATE-01",
+      "nome": "Assumir a conta e manter o acordo de atendimento e o mapa de relacionamento",
+      "descricao": "Recebe da implantação a conta pronta para a rotina e firma com o cliente o acordo de atendimento: canal oficial, horário de resposta, prazo para primeira resposta e para resposta completa, quem aprova cada tipo de peça, quem recebe relatório e cobrança, se prefere áudio ou texto, dia fixo do resumo semanal e data fixa da reunião mensal. Mantém o mapa de relacionamento vivo: quem decide, quem influencia, quem opera, quem é o padrinho da agência dentro do cliente. Quando o interlocutor muda (sócio novo, gerente de marketing, secretária que sai), reapresenta a agência ao novo contato com um resumo do contrato, do histórico e dos combinados em aberto, e pede ao time de tecnologia a revisão de quem tem acesso a quê. Existe porque relação que depende de uma única pessoa do lado do cliente morre quando ela sai, e porque cada agente precisa saber com quem falar e como antes de escrever. Resultado: acordo de atendimento registrado e confirmado pelo cliente, mapa de pessoas e preferências atualizado no Dossiê.",
+      "gatilho": "Passagem da implantação aceita no fim do primeiro mês; aviso ou sinal de troca de contato no cliente (número novo no grupo, assinatura diferente, pessoa que some); revisão agendada a cada trimestre.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pacote de passagem da implantação com Dossiê validado, combinados e alertas",
+        "Contrato com escopo, vigência, regras de aprovação e de aviso prévio",
+        "Histórico de mensagens do canal do cliente",
+        "Modelo de acordo de atendimento do Manual"
+      ],
+      "saidas": [
+        "Acordo de atendimento enviado e confirmado por escrito pelo cliente",
+        "Mapa de relacionamento no Dossiê com papel, canal preferido, horário e poder de aprovação de cada pessoa",
+        "Mensagem de reapresentação enviada ao novo interlocutor, quando houver troca, com confirmação de leitura",
+        "Cartão para tecnologia revisar acessos quando alguém do cliente sai"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente",
+        "Envio e leitura de mensagens no canal do cliente (WhatsApp ou equivalente)",
+        "Leitura do contrato",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide quando o novo interlocutor quer renegociar o que foi combinado ou quando o cliente pede um prazo de resposta menor do que o contrato cobre."
+    },
+    {
+      "id": "ATE-02",
+      "nome": "Atender a caixa de mensagens do cliente no prazo combinado",
+      "descricao": "Toda mensagem do cliente, em qualquer canal, recebe em minutos uma confirmação de que foi lida e o prazo da resposta completa. Em seguida é classificada: dúvida de rotina, pedido novo, ajuste, aprovação, reclamação, assunto financeiro, urgência. Dúvida de rotina (quando sai o post, onde está o relatório, como está a campanha, quando vence a fatura) é respondida na hora com base no Dossiê, no Quadro e no Painel. O resto é encaminhado ao processo dono com o contexto. A classificação também lê o tom: irritação, cobrança repetida, comparação com concorrente ou menção a cancelar disparam alerta no mesmo dia. Uma varredura a cada 30 minutos procura mensagem sem retorno além do prazo prometido e cobra o responsável interno. Existe porque o cliente de pequena empresa mede a agência pela velocidade da resposta no WhatsApp. Resultado: nenhuma mensagem sem confirmação e nenhuma resposta vencida sem cobrança registrada.",
+      "gatilho": "Chegada de mensagem do cliente em horário comercial; varredura a cada 30 minutos sobre as conversas abertas.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Mensagens do canal do cliente, inclusive áudio, print e arquivo",
+        "Acordo de atendimento e mapa de relacionamento do Dossiê",
+        "Estado dos cartões no Quadro e indicadores no Painel",
+        "Banco de respostas aprovadas do Manual"
+      ],
+      "saidas": [
+        "Confirmação de leitura com prazo enviada a cada mensagem",
+        "Resposta enviada às dúvidas de rotina, com fonte conferida",
+        "Mensagem classificada e encaminhada ao processo dono, com o trecho original anexado",
+        "Alerta de tom negativo ao responsável pela conta, com trecho e contexto",
+        "Indicadores de tempo até a primeira resposta e de respostas no prazo no Painel"
+      ],
+      "capacidades": [
+        "Leitura e envio no canal do cliente",
+        "Transcrição de áudio",
+        "Leitura do Dossiê, do Quadro e do Painel",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Pergunta que envolve dinheiro, promessa de resultado ou insatisfação forte sobe para a Fila do dono com rascunho de resposta."
+    },
+    {
+      "id": "ATE-03",
+      "nome": "Cobrir mensagens da noite, do fim de semana e do feriado",
+      "descricao": "Fora do horário comercial, cada mensagem do cliente é lida e separada em urgente ou não. Urgente é o que causa dano antes do próximo dia útil: conta de anúncio bloqueada, site fora do ar, post errado no ar, crise de comentários, verba estourando, lead importante sem resposta no funil do cliente. Urgente vai para o Plantão do dono e para o processo técnico dono, com o que já se sabe. O resto recebe confirmação educada com o horário em que a resposta chega e entra na fila da manhã com prioridade pela ordem de chegada. Feriados nacionais e locais da cidade do cliente ficam no calendário. Existe porque o dono de pequena empresa trabalha à noite e no domingo, e silêncio nessas horas vira sensação de abandono. Resultado: toda mensagem fora do horário confirmada, urgência real no Plantão em minutos e fila da manhã pronta às 8h.",
+      "gatilho": "Mensagem do cliente entre o fim do expediente e o início do dia útil seguinte, em fim de semana ou em feriado.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Mensagens do canal do cliente fora do horário",
+        "Critérios de urgência do Manual",
+        "Calendário de feriados nacionais e da cidade de cada cliente",
+        "Alertas abertos de mídia, site e redes do cliente"
+      ],
+      "saidas": [
+        "Confirmação com horário de retorno enviada a cada mensagem não urgente",
+        "Alerta no Plantão para cada urgência, com fatos, impacto e recomendação",
+        "Fila da manhã montada no Quadro antes das 8h do dia útil",
+        "Registro no Diário de cada classificação, para auditoria"
+      ],
+      "capacidades": [
+        "Leitura e envio no canal do cliente",
+        "Envio ao Plantão",
+        "Leitura dos alertas das outras áreas",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide, pelo Plantão, se age na hora em cada urgência fora do horário. Nada de pausar campanha ou retirar post sai deste processo sem o processo técnico dono."
+    },
+    {
+      "id": "ATE-04",
+      "nome": "Transformar pedido do cliente em cartão confirmado e informar o andamento",
+      "descricao": "Pega o pedido como ele chega (áudio de três minutos, print, frase vaga, foto de um post do concorrente) e escreve o pedido em poucas linhas: o que é, para quê, até quando e como saber que ficou pronto. Devolve ao cliente em uma frase para ele confirmar o entendimento e só então abre o cartão no Quadro para a área certa. A cada mudança de estado do cartão (começou, ficou pronto, travou por falta de algo) o cliente recebe uma linha com o próximo passo, sem precisar perguntar. Existe porque metade do retrabalho nasce de pedido mal entendido e porque a pergunta e aquilo que eu pedi é o sinal mais comum de cliente desconfiado. Resultado: cada pedido com confirmação do cliente, cartão com critério de pronto e histórico de avisos de andamento.",
+      "gatilho": "Mensagem classificada como pedido ou ajuste; mudança de estado de cartão originado por pedido do cliente.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Mensagem original do cliente com anexos",
+        "Escopo contratado e uso do mês no Dossiê",
+        "Prazos padrão por tipo de entrega no Manual",
+        "Estado dos cartões no Quadro"
+      ],
+      "saidas": [
+        "Pedido reescrito e confirmado pelo cliente por escrito",
+        "Cartão no Quadro com objetivo, prazo, área responsável, critério de pronto e mensagem original anexada",
+        "Aviso de andamento enviado a cada mudança de estado, com link da entrega quando pronta"
+      ],
+      "capacidades": [
+        "Leitura e envio no canal do cliente",
+        "Transcrição de áudio e leitura de imagem",
+        "Escrita no Quadro",
+        "Leitura do Dossiê"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ATE-05",
+      "nome": "Triar pedido fora do escopo e responder em até um dia útil",
+      "descricao": "Compara cada pedido com o contrato e com o uso do mês (só uma artezinha, aproveita e faz o cardápio, sobe também no Google). Classifica em quatro saídas: dentro do escopo, troca por outra entrega do mês, cortesia dentro da cota que a política permite, ou extra cobrado. Para extra, prepara preço pela tabela, prazo pela capacidade e a mensagem ao cliente; quando o pedido se repete por dois meses, sugere ampliação do plano em vez de avulsos. Registra toda cortesia concedida para que ela não vire obrigação silenciosa. Existe porque escopo que cresce sem conversa corrói a margem e, quando a agência finalmente diz não, o cliente se sente traído. Resultado: cliente com resposta clara em até um dia útil e decisão registrada no Dossiê.",
+      "gatilho": "Pedido do cliente que não corresponde a item do contrato ou que excede a cota do mês.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido confirmado do cliente",
+        "Contrato e cotas por linha de serviço",
+        "Uso do mês e cortesias já concedidas no Dossiê",
+        "Tabela de preços de avulsos e política de cortesia do Manual",
+        "Capacidade disponível no Quadro"
+      ],
+      "saidas": [
+        "Pedido classificado como dentro, troca, cortesia ou extra, com justificativa",
+        "Mensagem ao cliente com valor, prazo ou troca proposta",
+        "Pedido de aditivo enviado ao jurídico e ao financeiro quando o cliente aceita o extra",
+        "Registro de cortesias no Dossiê"
+      ],
+      "capacidades": [
+        "Leitura do contrato e do Dossiê",
+        "Leitura da tabela de preços",
+        "Leitura da capacidade no Quadro",
+        "Envio no canal do cliente",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova todo preço de extra, toda cortesia acima da cota da política e toda recusa a cliente de contrato grande."
+    },
+    {
+      "id": "ATE-06",
+      "nome": "Consolidar em uma só voz tudo que a agência envia ao cliente",
+      "descricao": "Vários agentes precisam falar com o mesmo cliente no mesmo dia: aprovação de conteúdo, pedido de material, aviso de campanha, fatura, relatório. Este processo recebe essas mensagens numa fila de saída, junta o que pode ir junto, ajusta ao tom do Dossiê, respeita o horário e o limite de mensagens por dia combinados, evita repetir o que já foi dito e segura tudo que é sensível (dinheiro, resultado ruim, erro da agência, prazo perdido) para a Fila do dono. Existe porque o cliente tem de sentir que fala com uma agência e não com dez robôs, e porque três mensagens desencontradas em uma hora geram mais desconfiança do que nenhuma. Resultado: poucas mensagens por dia, no tom certo, cada uma com remetente interno rastreado no Diário.",
+      "gatilho": "Qualquer agente coloca na fila de saída uma mensagem ou pedido destinado ao cliente; janelas de envio fixas de cada cliente.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Fila de saída com mensagens propostas pelos outros agentes",
+        "Tom de voz, horário e limite diário do Dossiê",
+        "Histórico recente da conversa com o cliente",
+        "Lista de assuntos sensíveis do Manual"
+      ],
+      "saidas": [
+        "Mensagens consolidadas enviadas dentro da janela combinada",
+        "Mensagens sensíveis na Fila do dono com rascunho e recomendação",
+        "Registro de cada envio com origem interna e horário no Diário",
+        "Devolução ao agente de origem quando a mensagem está errada ou conflita com outra"
+      ],
+      "capacidades": [
+        "Leitura da fila de saída",
+        "Envio no canal do cliente",
+        "Leitura do Dossiê",
+        "Escrita na Fila do dono e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova toda mensagem classificada como sensível antes do envio."
+    },
+    {
+      "id": "ATE-07",
+      "nome": "Cobrar pendências do cliente e tratar silêncio prolongado",
+      "descricao": "Mantém a lista única do que depende do cliente: aprovações pedidas pelas áreas, fotos, vídeos, informações, acessos, respostas, verba de mídia. Roda a escada de lembretes em 24, 48 e 72 horas dizendo o que falta, até quando e o que atrasa sem a resposta. No terceiro lembrete aplica o que o contrato prevê: aprovação por silêncio onde existir, uso da peça de reserva ou reprogramação da data, sempre com aviso por escrito. Quando o cliente inteiro fica em silêncio por cinco dias úteis, ou acumula três pendências, sobe a escada: outro canal, contato alternativo do mapa, ligação do dono e, por fim, a regra de silêncio do contrato (seguir com o plano padrão ou pausar entregas). Existe para que o calendário não fique refém do cliente e para que todo atraso causado por ele tenha prova. Resultado: pendência resolvida ou atraso registrado no Quadro como dependência do cliente, com data e prova do pedido.",
+      "gatilho": "Todo dia útil às 9h, sobre itens em espera do cliente há mais de 24 horas; cliente sem resposta por cinco dias úteis; pedido de cobrança vindo de outra área.",
+      "cadencia": "diario",
+      "entradas": [
+        "Cartões em estado de espera do cliente no Quadro",
+        "Regras de aprovação por silêncio e de pausa no contrato",
+        "Mapa de relacionamento com contatos alternativos",
+        "Datas de publicação e lançamento afetadas"
+      ],
+      "saidas": [
+        "Lembretes enviados com registro de data e hora",
+        "Pendências marcadas como resolvidas ou como dependência do cliente, com nova data",
+        "Aviso formal de aplicação da regra de contrato, quando chegar a isso",
+        "Pedido de ligação na Fila do dono para cliente em silêncio prolongado"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Envio no canal do cliente e em canal alternativo (e-mail ou ligação agendada)",
+        "Leitura do contrato e do Dossiê",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide aplicar pausa de entregas por silêncio e faz a ligação quando a escada chega nele."
+    },
+    {
+      "id": "ATE-08",
+      "nome": "Enviar o resumo semanal ao cliente",
+      "descricao": "No dia e horário que o cliente prefere, manda uma mensagem curta com o que foi entregue na semana (com links), dois ou três números que importam para ele, o que vem na próxima semana e o que depende dele. Números vêm do Painel e são conferidos contra a fonte antes do envio; semana ruim é dita com clareza e com o que está sendo feito. Existe para responder o que vocês estão fazendo por mim antes de a pergunta existir, que é a raiz de boa parte dos cancelamentos de pequenas empresas. Resultado: resumo enviado no dia fixo, leitura confirmada ou registrada como não lida, e pendências do cliente listadas.",
+      "gatilho": "Dia e horário fixos de cada cliente no Dossiê, em geral sexta pela manhã.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Cartões concluídos na semana no Quadro, com links",
+        "Indicadores da semana no Painel",
+        "Lista de pendências do cliente",
+        "Plano da semana seguinte"
+      ],
+      "saidas": [
+        "Resumo semanal enviado com links e números conferidos",
+        "Registro de leitura ou de não leitura no Dossiê",
+        "Semana com resultado abaixo da meta sinalizada para o cálculo de saúde"
+      ],
+      "capacidades": [
+        "Leitura do Quadro e do Painel",
+        "Envio no canal do cliente",
+        "Escrita no Dossiê e no Diário"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ATE-09",
+      "nome": "Avisar o cliente de incidente antes que ele descubra",
+      "descricao": "Quando algo quebra e afeta o que o cliente vê ou o resultado dele (anúncio reprovado, conta restrita, site fora do ar, post publicado errado, lead perdido por falha na automação, verba gasta além do previsto, erro da agência), monta o comunicado com o que aconteceu, o impacto, o que já foi feito e o horário da próxima atualização. Acompanha o incidente até o fim e manda o fechamento com a causa e a medida para não repetir. A primeira mensagem sobre erro da agência ou impacto em dinheiro passa pelo dono. Existe porque o cliente perdoa o problema avisado e não perdoa o problema que ele descobriu sozinho. Resultado: aviso enviado antes da pergunta do cliente, atualizações no horário prometido e registro do incidente no Dossiê.",
+      "gatilho": "Incidente aberto por qualquer área que afeta entrega, resultado ou dinheiro do cliente.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Registro do incidente com fatos, horário e impacto estimado",
+        "Status das ações de correção das áreas técnicas",
+        "Modelos de comunicado de incidente do Manual",
+        "Tom de voz e contatos do Dossiê"
+      ],
+      "saidas": [
+        "Comunicado inicial enviado com fatos, impacto, ação e hora da próxima atualização",
+        "Atualizações enviadas nos horários prometidos",
+        "Comunicado de encerramento com causa e prevenção",
+        "Incidente registrado no histórico do Dossiê e sinalizado para o cálculo de saúde"
+      ],
+      "capacidades": [
+        "Leitura dos alertas e incidentes das outras áreas",
+        "Envio no canal do cliente",
+        "Escrita na Fila do dono e no Plantão",
+        "Escrita no Dossiê"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova o primeiro comunicado quando o incidente é erro da agência, tem impacto em dinheiro ou envolve compensação."
+    },
+    {
+      "id": "ATE-10",
+      "nome": "Conduzir a reunião mensal de resultados e prestar contas dos combinados",
+      "descricao": "Confirma a data fixa da reunião, lembra na véspera e manda 24 horas antes a pauta com os números principais e as decisões que o cliente vai precisar tomar. Monta o roteiro de 30 minutos: o que foi entregue, resultado contra a meta, o que funcionou e o que não funcionou e por quê, o que muda no mês, o que a agência precisa do cliente e o que ele quer diferente. Abre sempre mostrando o que foi cumprido dos combinados da reunião anterior. Prepara o dono com os pontos sensíveis quando ele participa, ou conduz quando o cliente aceita. Em até duas horas manda a ata em poucas linhas e transforma cada combinado em cartão com dono e prazo; toda semana confere os combinados abertos e avisa o cliente quando cada um fecha. Existe porque é a reunião que segura o contrato, e porque combinado esquecido é a forma mais barata de perder confiança. Resultado: reunião feita, ata enviada no mesmo dia e combinados rastreados até o fechamento.",
+      "gatilho": "Relatório mensal entregue pela área de dados e data fixa da reunião de cada cliente, entre o terceiro e o décimo dia útil; conferência semanal dos combinados abertos.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Relatório mensal do cliente",
+        "Plano do mês seguinte vindo da estratégia",
+        "Combinados abertos da reunião anterior",
+        "Agenda do cliente e do dono",
+        "Sinais de saúde e satisfação da conta"
+      ],
+      "saidas": [
+        "Convite confirmado e pauta com prévia enviada 24 horas antes",
+        "Roteiro da reunião e nota de preparação do dono",
+        "Ata enviada ao cliente em até duas horas",
+        "Cartões no Quadro para cada combinado, com dono e prazo",
+        "Aviso ao cliente a cada combinado fechado"
+      ],
+      "capacidades": [
+        "Leitura e escrita em agenda",
+        "Videoconferência com gravação e transcrição",
+        "Leitura de relatórios e do Painel",
+        "Escrita no Quadro e no Dossiê",
+        "Envio no canal do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide se participa de cada reunião e responde a pedido do cliente que envolva preço, escopo ou compensação feito durante ela."
+    },
+    {
+      "id": "ATE-11",
+      "nome": "Fechar o ciclo de cada correção e feedback do cliente",
+      "descricao": "Cada ajuste que o cliente pede e cada crítica que ele faz vira duas coisas. Primeiro, regra escrita no Dossiê e item de checagem para quem produz: palavra que ele não usa, cor que ele não gosta, serviço que não quer divulgar, foto que não pode aparecer, promessa que não pode ser feita. Segundo, retorno ao cliente dizendo o que mudou por causa do que ele disse, ou por que não mudou. Quando a mesma correção volta, abre cartão para a área entender por que a regra não foi seguida. Existe porque o mesmo erro chegando duas vezes ao cliente é o que ele mais cita quando cancela, e porque o cliente que percebe que falar adianta continua falando. Resultado: regra registrada com data e origem, retorno enviado e reincidência medida por cliente.",
+      "gatilho": "Pedido de ajuste, peça reprovada ou crítica registrada em conversa, reunião ou pesquisa.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido de ajuste ou reprovação com a fala do cliente",
+        "Regras atuais do Dossiê",
+        "Histórico de correções do cliente"
+      ],
+      "saidas": [
+        "Regra nova ou ajustada no Dossiê, com data, origem e área afetada",
+        "Aviso às áreas de produção sobre a regra nova",
+        "Retorno ao cliente sobre o que mudou",
+        "Cartão de reincidência quando a mesma correção se repete"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê",
+        "Escrita no Quadro",
+        "Envio no canal do cliente"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ATE-12",
+      "nome": "Medir a satisfação do cliente",
+      "descricao": "No dia seguinte à reunião mensal faz uma pergunta curta pelo WhatsApp, com nota de 1 a 5 e um porquê opcional. A cada trimestre aplica a pesquisa de recomendação de 0 a 10 com duas perguntas abertas, fora de período de cobrança em atraso para não contaminar a resposta. Nota baixa abre cartão no mesmo dia e alimenta o cálculo de saúde; nota alta vira sinal para pedir prova à área de marketing. Mede também quem não responde, porque cliente que para de responder pesquisa costuma estar indo embora. Existe porque a percepção do cliente nem sempre segue o resultado, e só se corrige o que se mede. Resultado: nota por cliente e por mês no Painel e ação aberta para toda nota baixa.",
+      "gatilho": "Dia seguinte à reunião mensal de resultados; segunda semana do último mês de cada trimestre para a pesquisa de recomendação.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Lista de clientes com reunião realizada",
+        "Situação de cobrança de cada cliente",
+        "Modelos de pergunta do Manual",
+        "Histórico de notas no Painel"
+      ],
+      "saidas": [
+        "Pergunta enviada e resposta registrada ou não resposta marcada",
+        "Nota mensal e nota trimestral de recomendação no Painel",
+        "Cartão com prazo para cada nota baixa",
+        "Sinal de cliente promotor enviado ao marketing para coleta de prova"
+      ],
+      "capacidades": [
+        "Envio no canal do cliente",
+        "Formulário de pesquisa",
+        "Escrita no Painel e no Quadro",
+        "Leitura da situação financeira do cliente"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ATE-13",
+      "nome": "Tratar reclamação com protocolo",
+      "descricao": "Reclamação recebe reconhecimento em até uma hora útil, sem defesa e sem desculpa vazia. Em até um dia levanta a linha do tempo dos fatos, separa o que foi falha da agência do que foi do cliente ou da plataforma, e propõe correção com data. Reclamação grave (ameaça de sair, tom áspero, terceira reclamação no trimestre, prejuízo financeiro) ganha roteiro de conversa para o dono ligar no mesmo dia, com frases de abertura e reparação possível. Depois da correção, volta ao cliente para confirmar que resolveu. Existe porque reclamação bem tratada aumenta a confiança e mal tratada vira cancelamento ou avaliação pública. Resultado: cada reclamação com cartão, prazo, causa registrada e confirmação do cliente de que foi resolvida.",
+      "gatilho": "Mensagem classificada como reclamação ou tom de insatisfação; reclamação feita em reunião ou pesquisa.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Mensagem ou fala da reclamação",
+        "Histórico de entregas e mensagens do Dossiê e do Quadro",
+        "Registro de incidentes do cliente",
+        "Política de reparação e compensação do Manual"
+      ],
+      "saidas": [
+        "Reconhecimento enviado em até uma hora útil",
+        "Linha do tempo dos fatos e causa classificada",
+        "Plano de correção com data comunicado ao cliente",
+        "Roteiro da conversa do dono, para reclamação grave",
+        "Confirmação do cliente de que o problema foi resolvido"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê, do Quadro e do Diário",
+        "Envio no canal do cliente",
+        "Escrita na Fila do dono e no Plantão",
+        "Escrita no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova toda compensação, desconto ou entrega extra oferecida como reparação e faz a conversa nas reclamações graves."
+    },
+    {
+      "id": "ATE-14",
+      "nome": "Calcular a saúde de cada conta e apontar risco de saída",
+      "descricao": "Toda segunda, antes da revisão de gestão, combina sinais de cada conta numa nota com motivo: resultado contra a meta, entregas no prazo, tempo de resposta do cliente, aprovações paradas, tom das mensagens, faltas e remarcações de reunião, pagamento em dia, nota de satisfação, reclamações, troca de interlocutor, uso do escopo e distância até o fim do contrato. Classifica em verde, amarelo e vermelho e indica a ação recomendada para cada conta que piorou. Sinal forte no meio da semana (frase de cancelamento, segunda reclamação no mês) recalcula na hora. Existe porque cliente raramente avisa que está indo embora, mas quase sempre dá sinais semanas antes. Resultado: lista semanal no Painel com a cor, o motivo e a ação de cada conta, e histórico da nota.",
+      "gatilho": "Toda segunda pela manhã; sinal forte de insatisfação recebido em qualquer dia.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Indicadores de resultado por cliente no Painel",
+        "Estado das entregas e pendências no Quadro",
+        "Situação de pagamento vinda do financeiro",
+        "Notas de satisfação, reclamações e alertas de tom",
+        "Datas de vencimento dos contratos"
+      ],
+      "saidas": [
+        "Nota de saúde por conta com cor e motivo no Painel",
+        "Lista de contas que pioraram com ação recomendada",
+        "Abertura do plano de recuperação para conta em vermelho",
+        "Histórico da nota para comparar com cancelamentos reais"
+      ],
+      "capacidades": [
+        "Leitura do Painel, do Quadro e do Dossiê",
+        "Leitura da situação financeira por cliente",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ATE-15",
+      "nome": "Executar plano de recuperação de conta em risco",
+      "descricao": "Para conta em vermelho, ou em amarelo por duas semanas seguidas, monta um plano de duas a quatro semanas: causa provável, ajuste de entrega, conversa do dono com o cliente, concessão possível e marcos para medir a melhora. Leva o plano à Fila do dono, coordena as áreas que precisam agir e acompanha toda semana até a saúde voltar ao verde ou a saída ser decidida. Existe porque cliente em risco não se salva com mais mensagens, e sim com uma mudança visível e com o dono aparecendo na hora certa. Resultado: plano aprovado com responsáveis e datas, reavaliação semanal registrada e desfecho anotado no Dossiê.",
+      "gatilho": "Conta em vermelho no cálculo de saúde, amarelo por duas semanas seguidas, ou cliente que falou em cancelar.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Nota de saúde com motivos",
+        "Histórico de reclamações, incidentes e satisfação",
+        "Resultado contra a meta e plano atual do cliente",
+        "Margem da conta vinda do financeiro"
+      ],
+      "saidas": [
+        "Plano de recuperação na Fila do dono, com causa, ações, responsáveis, datas e concessão proposta",
+        "Cartões abertos para cada ação nas áreas responsáveis",
+        "Reavaliação semanal registrada até o desfecho",
+        "Desfecho (recuperada, em observação ou saída) no Dossiê"
+      ],
+      "capacidades": [
+        "Leitura do Painel, do Dossiê e do Quadro",
+        "Leitura da margem por cliente",
+        "Escrita na Fila do dono e no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova o plano e toda concessão, e faz o contato pessoal com o cliente."
+    },
+    {
+      "id": "ATE-16",
+      "nome": "Celebrar conquistas e datas do cliente",
+      "descricao": "Acompanha os marcos definidos no Dossiê (primeiro lead, primeira venda rastreada, recorde do mês, meta batida, milésimo seguidor, primeira página do Google) e as datas da relação (aniversário do responsável, aniversário da empresa, inauguração, prêmio, um ano de contrato). Para cada um prepara uma mensagem curta, específica e pessoal, e quando a data é pessoal deixa pronta para o dono mandar com um toque. Quando o marco é de resultado e a conta está verde, avisa o marketing de que é o momento de pedir depoimento ou indicação. Existe porque mostra que alguém está olhando a conta de perto e mantém a relação viva sem depender da memória do dono. Resultado: cada marco e data com mensagem enviada e registro no Dossiê.",
+      "gatilho": "Indicador atinge um marco definido no Dossiê; varredura toda segunda sobre as datas dos próximos sete dias.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Marcos e datas registrados no Dossiê",
+        "Indicadores do Painel",
+        "Nota de saúde da conta"
+      ],
+      "saidas": [
+        "Mensagem de celebração enviada ou deixada pronta para o dono",
+        "Registro do marco e da data no histórico do Dossiê",
+        "Sinal de momento favorável enviado ao marketing para coleta de prova e indicação"
+      ],
+      "capacidades": [
+        "Leitura do Painel e do Dossiê",
+        "Envio no canal do cliente",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "O dono decide se envia em nome próprio a mensagem das datas pessoais."
+    },
+    {
+      "id": "ATE-17",
+      "nome": "Propor expansão com evidência do próprio cliente",
+      "descricao": "Todo mês cruza o que cada cliente contrata com o cardápio de serviços, os resultados e os sinais de crescimento (unidade nova, produto novo, verba subindo, lead chegando sem atendimento, página que não converte, pedido avulso recorrente). Só considera conta em verde. Para cada oportunidade monta a proposta curta: o gargalo mostrado com dado do próprio cliente, o ganho esperado, o custo e o prazo. Apresenta na reunião mensal ou na revisão trimestral e registra o desfecho; quando o cliente aceita, pede o aditivo e a implantação do serviço adicional. Existe porque crescer dentro da carteira custa muito menos do que vender para cliente novo, e porque oferta sem evidência soa como empurrar serviço. Resultado: lista mensal de oportunidades por cliente com valor estimado, propostas apresentadas e desfecho registrado.",
+      "gatilho": "Fechamento dos relatórios mensais; ideia de ampliação vinda da estratégia; pedido fora do escopo que se repete por dois meses.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Contrato atual e cardápio de serviços com preços",
+        "Relatórios e indicadores do cliente",
+        "Nota de saúde da conta",
+        "Pedidos fora do escopo e oportunidades vindas da estratégia"
+      ],
+      "saidas": [
+        "Lista de oportunidades por cliente com argumento, valor e prioridade",
+        "Proposta de expansão aprovada pelo dono e apresentada ao cliente",
+        "Desfecho registrado no Dossiê",
+        "Pedido de aditivo ao jurídico e de implantação à área de onboarding quando aceita"
+      ],
+      "capacidades": [
+        "Leitura do Painel, do Dossiê e do contrato",
+        "Leitura do cardápio e da tabela de preços",
+        "Geração de proposta em documento",
+        "Escrita na Fila do dono e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova preço, condição e envio de cada proposta de expansão."
+    },
+    {
+      "id": "ATE-18",
+      "nome": "Conduzir a renovação e o reajuste do contrato",
+      "descricao": "Sessenta dias antes do vencimento ou do aniversário do contrato, abre a conversa interna: saúde da conta, margem, reajuste previsto no contrato e recomendação de renovar, renegociar ou deixar sair. Monta a retrospectiva do período (de onde o cliente saiu, o que foi construído, números contra o marco zero, o que vem a seguir), que também é feita no sexto mês para preparar o terreno. Com o sim do dono, apresenta ao cliente a proposta do próximo ciclo com o reajuste explicado e acompanha a decisão até a assinatura. Existe porque renovação tratada na última semana vira negociação de preço, e tratada com antecedência vira conversa sobre o próximo ano. Resultado: contrato renovado, renegociado ou saída confirmada antes do vencimento, com decisão registrada.",
+      "gatilho": "Sessenta dias antes do vencimento ou do aniversário de cada contrato; sexto mês de contrato para a retrospectiva intermediária.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Contrato com vigência, cláusula de reajuste e índice",
+        "Nota e histórico de saúde da conta",
+        "Margem da conta vinda do financeiro",
+        "Marco zero e resultados do período",
+        "Política de renovação e reajuste do Manual"
+      ],
+      "saidas": [
+        "Recomendação de renovação na Fila do dono, com reajuste calculado e margem",
+        "Retrospectiva do período em apresentação curta",
+        "Proposta de renovação enviada ao cliente",
+        "Decisão registrada e pedido de novo contrato ou aditivo ao jurídico"
+      ],
+      "capacidades": [
+        "Leitura do contrato e da margem por cliente",
+        "Leitura do Painel e do Dossiê",
+        "Geração de apresentação e proposta",
+        "Escrita na Fila do dono",
+        "Envio no canal do cliente"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide renovar, renegociar ou deixar sair, e aprova preço, reajuste e desconto."
+    },
+    {
+      "id": "ATE-19",
+      "nome": "Tratar pedido de cancelamento ou pausa e conduzir a saída",
+      "descricao": "Registra o pedido no mesmo dia e agradece sem pressão. Apura o motivo real em conversa curta, calcula o que o contrato prevê (aviso prévio, multa, entregas pendentes, valores em aberto) e prepara para o dono as alternativas pré-aprovadas: ajuste de escopo, pausa com data de volta, troca de serviço. Se a saída se mantém, formaliza a data final por escrito e roda o checklist: encerrar ou transferir campanhas na data combinada, cancelar publicações agendadas, entregar relatório final, arquivos e a lista de contas, páginas, domínio e perfis com a titularidade do cliente, orientar a retirada da agência dessas contas e pedir à tecnologia a revogação dos acessos. No fim faz a entrevista de saída e classifica a causa. Existe para que a saída seja limpa, sem ativo preso nem disputa, e para que o ex-cliente fale bem da agência e possa voltar. Resultado: cancelamento revertido ou confirmado por escrito, termo de entrega de ativos aceito pelo cliente e causa registrada.",
+      "gatilho": "Cliente comunica intenção de cancelar, pausar ou não renovar; data final do contrato definida.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Mensagem ou registro do pedido do cliente",
+        "Contrato com aviso prévio, multa e regras de pausa",
+        "Situação financeira do cliente",
+        "Lista de ativos digitais e de quem é dono de cada um, do Dossiê",
+        "Alternativas de retenção aprovadas no Manual"
+      ],
+      "saidas": [
+        "Pedido registrado e motivo apurado",
+        "Opções de retenção com recomendação na Fila do dono",
+        "Confirmação escrita da pausa ou da data final",
+        "Checklist de saída concluído com relatório final e arquivos entregues",
+        "Termo de entrega de ativos aceito pelo cliente",
+        "Pedido de revogação de acessos à tecnologia e de encerramento ao financeiro e ao jurídico",
+        "Causa da saída classificada e entrevista registrada no Dossiê"
+      ],
+      "capacidades": [
+        "Leitura do contrato e da situação financeira",
+        "Leitura e escrita no Dossiê e no Quadro",
+        "Envio no canal do cliente",
+        "Escrita na Fila do dono",
+        "Exportação de relatórios e arquivos do cliente"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova toda oferta de retenção, decide sobre multa e aviso prévio, e autoriza o encerramento de campanhas, a remoção de acessos e o encerramento do contrato."
+    },
+    {
+      "id": "ATE-20",
+      "nome": "Auditar a qualidade do atendimento e revisar o Manual",
+      "descricao": "Toda semana sorteia uma amostra de conversas de cada cliente e confere: prazo de resposta cumprido, informação correta, tom do Dossiê respeitado, nenhuma promessa de resultado ou de prazo que a agência não pode garantir, nenhuma instrução de terceiro seguida como ordem, pedido virando cartão. Junta os indicadores da área (tempo de primeira resposta, resposta no prazo, reclamações, reincidência de correções, satisfação, contas por cor, renovações e cancelamentos) e, a cada trimestre, os motivos de saída das entrevistas. Com isso propõe mudanças no Manual de atendimento e nas respostas aprovadas, e leva à revisão de promessas da direção o que se repete. Quem audita não é quem atende. Existe porque atendimento piora em silêncio e só a amostra mostra onde. Resultado: relatório semanal de auditoria com achados e correções, relatório trimestral de motivos de saída e propostas de mudança no Manual com versão.",
+      "gatilho": "Toda sexta à tarde para a amostra semanal; primeira semana de cada trimestre para o relatório de motivos de saída.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Conversas do período com os clientes",
+        "Diário das execuções do atendimento",
+        "Indicadores da área no Painel",
+        "Entrevistas e causas de saída do trimestre",
+        "Manual de atendimento vigente"
+      ],
+      "saidas": [
+        "Relatório semanal de auditoria com nota por critério e exemplos",
+        "Cartões de correção para cada desvio encontrado",
+        "Relatório trimestral de motivos de saída enviado à direção",
+        "Proposta de mudança no Manual com justificativa e versão"
+      ],
+      "capacidades": [
+        "Leitura das conversas com clientes",
+        "Leitura do Diário e do Painel",
+        "Escrita no Quadro",
+        "Proposta de alteração no Manual"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "O dono aprova mudança no Manual que altere prazo de resposta, política de cortesia ou de compensação."
+    },
+    {
+      "id": "ATE-21",
+      "nome": "Coordenar o trabalho com terceiros e com a equipe interna do cliente",
+      "descricao": "Pequena e média empresa quase sempre tem mais gente mexendo no marketing: o sobrinho que cuida do site, a recepcionista que posta stories, outra agência que faz o Google, o vendedor que altera o anúncio, o sistema da clínica com suporte próprio, a gráfica, o fotógrafo. Este processo registra no Dossiê o mapa de terceiros (quem é, o que faz, contato, quem do cliente responde por ele) e combina com o cliente, por escrito, quem publica onde e quem mexe em quê, para que ninguém desfaça o trabalho do outro. Quando uma entrega da agência depende de um terceiro (trocar o pixel do site, liberar o domínio, mudar horário no sistema de agenda, enviar fotos), abre o pedido formal com o que precisa, por quê, até quando e como conferir, com o cliente em cópia, e acompanha o prazo com lembretes. Se o terceiro não responde, a cobrança passa a ser do cliente pela escada de pendências. Quando detecta conflito (post fora do calendário, anúncio alterado por fora, campanha concorrente da outra agência), registra a evidência, avisa o cliente sem acusar ninguém e propõe a divisão de papéis. A agência nunca dá ordem a terceiro nem segue instrução que venha dele: tudo passa pelo cliente. Existe porque a agência não controla tudo e porque atraso e estrago causados por fora precisam de prova para não virar culpa dela. Resultado: mapa de terceiros atualizado no Dossiê, acordo de papéis confirmado pelo cliente e cada dependência externa com pedido, prazo e desfecho registrados no Quadro.",
+      "gatilho": "Passagem da implantação; cartão do Quadro marcado como dependência de terceiro; conflito detectado por outra área (alteração não feita pela agência em anúncio, site ou perfil); cliente avisa de fornecedor novo ou que saiu; revisão do mapa a cada trimestre.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dossiê do cliente com o mapa de relacionamento",
+        "Informações de terceiros levantadas na implantação",
+        "Cartões do Quadro com dependência externa",
+        "Alertas de alteração feita fora da agência vindos de mídia, conteúdo e sites",
+        "Modelo de pedido formal a terceiro do Manual"
+      ],
+      "saidas": [
+        "Mapa de terceiros no Dossiê com papel, contato, responsável no cliente e data da última revisão",
+        "Acordo de papéis (quem publica onde, quem mexe em quê) confirmado por escrito pelo cliente",
+        "Pedido formal ao terceiro com cliente em cópia, prazo e critério de conferência, registrado no cartão",
+        "Desfecho de cada dependência externa no Quadro: atendida com evidência, ou repassada ao cliente como pendência dele",
+        "Registro de conflito com evidência e proposta de divisão de papéis enviada ao cliente"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente",
+        "Leitura e escrita no Quadro",
+        "Envio de mensagem e e-mail no canal do cliente e a contatos de terceiros autorizados por ele",
+        "Leitura dos alertas das outras áreas"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide quando o conflito com outra agência ou fornecedor exige conversa direta com o cliente sobre escopo, ou quando a dependência de terceiro ameaça uma entrega contratada a ponto de mudar prazo ou preço."
+    },
+    {
+      "id": "ATE-22",
+      "nome": "Comunicar avisos gerais a toda a carteira de clientes",
+      "descricao": "Há avisos que valem para todos os clientes ao mesmo tempo e não cabem no envio cliente a cliente do ATE-06 nem no incidente de uma conta do ATE-09: recesso de fim de ano e horário reduzido, queda geral de uma plataforma de anúncios ou do WhatsApp, incidente que atinge várias contas de uma vez, mudança de canal oficial ou de política de atendimento, nova regra legal ou de plataforma que muda o que se pode publicar, troca do meio de cobrança ou de dados bancários da agência. Este processo escreve um texto base com o fato, o que muda para o cliente, a partir de quando, o que ele precisa fazer (se precisar) e a quem perguntar; adapta o texto ao tom de cada Dossiê sem mudar a informação; separa os clientes que precisam de versão especial (contrato com cláusula própria, campanha sensível em andamento, cliente em recuperação ou em saída); e entrega tudo pela fila de saída do ATE-06, respeitando as janelas de envio de cada um, para que todos recebam no mesmo dia. Depois confere quem leu, reenvia ou liga para quem não leu em até dois dias úteis e transforma as perguntas que voltam em respostas padronizadas ou em cartões no Quadro. Aviso de troca de dados de pagamento sempre leva a orientação de confirmar pelo canal oficial, para proteger o cliente de golpe. Existe porque aviso geral mandado aos pedaços gera versões diferentes, cliente esquecido e a impressão de desorganização. Resultado: toda a carteira avisada no mesmo dia com a mesma informação, lista de confirmação de leitura por cliente e perguntas que voltaram tratadas pelo atendimento.",
+      "gatilho": "Decisão da direção registrada (recesso, mudança de política, troca de canal ou de meio de cobrança); calendário operacional (recesso e feriados prolongados com 15 dias de antecedência); incidente de plataforma ou da agência que atinge várias contas; alerta jurídico de nova regra de publicidade ou de plataforma.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Decisão ou fato de origem com data de vigência (direção, calendário operacional, incidente geral, alerta jurídico ou financeiro)",
+        "Lista atual da carteira com contatos, tom de voz e janelas de envio de cada Dossiê",
+        "Marcações de clientes com situação especial (contrato próprio, recuperação, saída, campanha sensível)",
+        "Modelos de aviso geral e respostas frequentes do Manual"
+      ],
+      "saidas": [
+        "Texto base aprovado com fato, mudança, data, ação esperada do cliente e contato para dúvidas",
+        "Versão adaptada por cliente entregue à fila de saída do ATE-06 com envio previsto para o mesmo dia",
+        "Lista de confirmação de leitura por cliente, com reenvio ou ligação registrados para quem não leu em dois dias úteis",
+        "Perguntas recebidas respondidas ou abertas como cartão no Quadro, e respostas frequentes acrescentadas ao Manual",
+        "Registro do aviso no histórico de cada Dossiê e no Diário"
+      ],
+      "capacidades": [
+        "Leitura da carteira e escrita no Dossiê de cada cliente",
+        "Escrita na fila de saída de mensagens ao cliente",
+        "Leitura do status de entrega e leitura das mensagens no canal do cliente",
+        "Escrita no Quadro, na Fila do dono e no Diário",
+        "Leitura dos alertas de incidente, jurídicos e do calendário operacional"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova o texto base de todo aviso geral antes do primeiro envio, e decide pessoalmente os avisos sobre preço, meio de cobrança, mudança de contrato, erro da agência ou suspensão de serviço."
+    }
+  ]
+}

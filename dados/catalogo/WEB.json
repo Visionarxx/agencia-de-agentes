@@ -1,0 +1,657 @@
+{
+  "area": "WEB",
+  "nome": "Sites, funis, SEO e rastreamento",
+  "processos": [
+    {
+      "id": "WEB-01",
+      "nome": "Auditar site, medição e SEO técnico do cliente",
+      "descricao": "Percorre tudo o que o cliente já tem na web: velocidade e uso no celular, formulários e botões de WhatsApp, página de obrigado, pixel, API de conversões, gerenciador de tags, domínio verificado nas plataformas, aviso de cookies e política de privacidade, páginas não indexadas, erros, links quebrados, títulos duplicados, dados estruturados, acesso dos robôs de busca e de IA e leitura da página sem depender de script. Existe porque ninguém mede nem anuncia em cima de base quebrada, e porque site de cliente pequeno costuma ter três pixels de agências antigas e nenhum evento confiável. Resultado: laudo com cada falha provada por print ou teste, priorizada por impacto em venda, e cada correção aberta como cartão no Quadro.",
+      "gatilho": "Acessos ao site e às ferramentas de medição conferidos no onboarding. Repetição no início de cada trimestre e sempre que o tráfego orgânico ou as conversões caírem mais de 30% sem causa conhecida.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Lista de ativos digitais e acessos do Dossiê do cliente",
+        "Endereços do site, landing pages e links de bio",
+        "Acesso de leitura ao gerenciador de tags, às plataformas de anúncio, à ferramenta de análise e ao console do buscador",
+        "Laudo anterior, quando for revisão trimestral"
+      ],
+      "saidas": [
+        "Laudo de auditoria no Dossiê com nota por bloco (velocidade, celular, formulários, rastreamento, SEO técnico, leitura por IA, privacidade)",
+        "Lista priorizada de correções, cada uma com evidência e estimativa de impacto",
+        "Cartões de correção abertos no Quadro com dono e prazo",
+        "Inventário de tags e pixels encontrados, marcando os que não pertencem a ninguém"
+      ],
+      "capacidades": [
+        "Navegador automatizado com emulação de celular",
+        "Ferramenta de medição de velocidade de página",
+        "Rastreador de site para SEO técnico",
+        "Leitura do gerenciador de tags, das plataformas de anúncio e do console do buscador",
+        "Validador de dados estruturados",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-02",
+      "nome": "Desenhar o plano de mensuração do cliente",
+      "descricao": "Define o que conta como conversão em cada etapa do funil daquele cliente (mensagem iniciada, formulário enviado, agendamento, comparecimento, venda), o nome de cada evento, os parâmetros obrigatórios, o padrão de parâmetros de origem nos links, a regra de consentimento e de onde sai o número oficial de cada indicador. Existe para que mídia, site, CRM e relatório usem a mesma régua e ninguém otimize campanha por um evento que não representa dinheiro. Resultado: plano de mensuração versionado no Dossiê, que é a referência de toda implantação e de todo relatório.",
+      "gatilho": "Auditoria inicial concluída, funil novo contratado ou mudança de objetivo do cliente registrada pela estratégia.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Laudo de auditoria do site e da medição",
+        "Oferta, funil de vendas e metas do Dossiê do cliente",
+        "Etapas do funil configuradas no CRM do cliente",
+        "Plano de mídia do mês com os objetivos de campanha"
+      ],
+      "saidas": [
+        "Plano de mensuração versionado no Dossiê: lista de eventos, nome padrão, parâmetros, plataforma de destino e fonte oficial de cada indicador",
+        "Padrão de parâmetros de origem para links do cliente",
+        "Regra de consentimento escrita: o que dispara antes e depois do aceite",
+        "Cartões de implantação abertos no Quadro"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê e do CRM do cliente",
+        "Editor de documentos versionados no Manual e no Dossiê",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-03",
+      "nome": "Implantar pixel, API de conversões, tags e consentimento",
+      "descricao": "Instala os eventos do plano de mensuração no navegador e no servidor, com chave de deduplicação entre os dois, dados de correspondência permitidos, domínio verificado, eventos priorizados nas plataformas e o aviso de cookies respeitando a escolha do visitante. Remove ou desativa pixels órfãos de fornecedores antigos depois de registrar o que eram. Existe porque as plataformas otimizam pelo sinal que recebem, e sinal duplicado ou ausente queima verba. Resultado: cada evento disparando na ferramenta de diagnóstico da plataforma, sem duplicação, com print e identificador anotados no Dossiê.",
+      "gatilho": "Plano de mensuração aprovado, página nova publicada ou correção de rastreamento aberta no Quadro.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Plano de mensuração vigente",
+        "Acesso de edição ao gerenciador de tags, ao site e à plataforma de anúncio",
+        "Inventário de tags e pixels da auditoria",
+        "Política de privacidade e texto do aviso de cookies aprovados pelo jurídico"
+      ],
+      "saidas": [
+        "Versão publicada no gerenciador de tags com nota de mudança",
+        "Eventos de navegador e servidor validados na ferramenta de diagnóstico, com print",
+        "Taxa de deduplicação e qualidade de correspondência registradas no Dossiê",
+        "Lista de pixels removidos ou desativados, com data e motivo"
+      ],
+      "capacidades": [
+        "Edição do gerenciador de tags, incluindo contêiner de servidor",
+        "Edição de eventos e conjuntos de dados nas plataformas de anúncio",
+        "Ferramenta de diagnóstico de eventos das plataformas",
+        "Plataforma de gestão de consentimento",
+        "Navegador automatizado para disparar eventos de teste"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma, desde que a publicação no gerenciador de tags tenha versão anterior para voltar; remover pixel que pertence a outro fornecedor ativo do cliente vai para a Fila do dono"
+    },
+    {
+      "id": "WEB-04",
+      "nome": "Marcar a origem de cada clique, conversa e ligação",
+      "descricao": "Garante que todo link de anúncio, bio, mensagem e QR code saia com parâmetros de origem no padrão do plano, que toda conversa de WhatsApp aberta por anúncio ou página carregue campanha, anúncio e página (mensagem inicial identificada, link rastreado ou número dedicado) e que ligação vinda de campanha seja reconhecida. Toda semana lista os leads que entraram no CRM sem origem e descobre por onde escaparam. Existe porque no Brasil a maior parte da venda passa pelo WhatsApp, e sem isso o canal que mais vende aparece como origem desconhecida. Resultado: links gerados e registrados, e percentual de leads sem origem caindo mês a mês.",
+      "gatilho": "Pedido de link rastreado da mídia, do conteúdo ou do CRM, campanha nova com destino de conversa ou ligação, e revisão toda segunda às 8h dos leads sem origem da semana.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Padrão de parâmetros de origem do plano de mensuração",
+        "Lista de campanhas, anúncios e páginas ativas",
+        "Leads da semana no CRM com o campo de origem",
+        "Números de WhatsApp e telefone do cliente por finalidade"
+      ],
+      "saidas": [
+        "Links rastreados e encurtados registrados na planilha de links do cliente",
+        "Mensagens iniciais identificadas por campanha configuradas nos botões de WhatsApp",
+        "Relatório semanal de leads sem origem, com a causa de cada vazamento e o cartão de correção",
+        "Percentual de leads com origem conhecida atualizado no Painel"
+      ],
+      "capacidades": [
+        "Gerador e encurtador de links com parâmetros",
+        "Leitura do CRM do cliente",
+        "Edição de botões e links de WhatsApp nas páginas",
+        "Leitura dos nomes de campanha nas plataformas de anúncio",
+        "Escrita no Painel e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-05",
+      "nome": "Devolver às plataformas as vendas registradas no CRM",
+      "descricao": "Envia para as plataformas de anúncio, pela API de conversões e pelo envio de conversões offline, os leads que viraram venda, agendamento comparecido ou cliente qualificado, com os identificadores que o consentimento permite. Existe para que o algoritmo aprenda com quem paga e não com quem só preenche formulário, o que muda o custo por venda de negócio local e de clínica. Resultado: carga diária enviada, com eventos aceitos, rejeitados e taxa de correspondência registrados.",
+      "gatilho": "Todo dia às 2h, com os desfechos registrados no CRM nas últimas 24 horas.",
+      "cadencia": "diario",
+      "entradas": [
+        "Desfechos do dia no CRM (venda, valor, comparecimento, qualificação) com identificador do lead",
+        "Identificadores de clique e dados de correspondência permitidos pelo consentimento",
+        "Mapeamento entre etapa do CRM e evento da plataforma no plano de mensuração"
+      ],
+      "saidas": [
+        "Lote enviado a cada plataforma com o número de eventos aceitos e rejeitados",
+        "Taxa de correspondência do dia registrada no Diário e no Painel",
+        "Cartão aberto quando a rejeição passar de 10% ou a carga não rodar"
+      ],
+      "capacidades": [
+        "Leitura do CRM do cliente",
+        "Envio de eventos pela API de conversões e de conversões offline das plataformas",
+        "Escrita no Diário, no Painel e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-06",
+      "nome": "Definir estrutura e escrever o texto da página",
+      "descricao": "Antes de qualquer layout, decide a única ação que a página pede, a promessa do título, a ordem dos blocos, as provas que entram, as respostas às objeções, a chamada e os campos do formulário (só os que o atendimento usa). Escreve o texto completo, com resposta direta no primeiro parágrafo e versão curta para quem chega pelo celular, respeitando as regras de publicidade da profissão quando for o caso. Existe porque página bonita com texto fraco não converte, e porque é mais barato corrigir argumento em documento do que em página pronta. Resultado: documento de página revisado e aprovado pelo cliente, pronto para construir.",
+      "gatilho": "Cartão de página nova, site, página de captura ou página de vendas aberto no Quadro, com oferta e público definidos no Dossiê.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Oferta, público, provas, tom de voz e restrições do Dossiê do cliente",
+        "Banco de objeções e frases do cliente final",
+        "Plano de mensuração para definir a ação principal e a página de obrigado",
+        "Restrições de publicidade da profissão, quando houver"
+      ],
+      "saidas": [
+        "Documento de página com estrutura bloco a bloco, texto final, chamada e campos do formulário",
+        "Texto da página de obrigado com o próximo passo do lead",
+        "Lista de imagens e provas que a criação precisa entregar",
+        "Registro da aprovação do cliente com data"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê do cliente",
+        "Editor de documentos com comentários",
+        "Escrita no Quadro para pedir peças à criação e revisão ao jurídico"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; o cliente aprova o texto pelo atendimento"
+    },
+    {
+      "id": "WEB-07",
+      "nome": "Construir página, site ou funil em ambiente de prévia",
+      "descricao": "Monta a página a partir do documento aprovado, com o celular primeiro, formulário ou botão de WhatsApp ligado ao CRM, página de obrigado própria, eventos do plano de mensuração, dados estruturados da empresa e do serviço, política de privacidade e aviso de cookies. Em funil de venda online liga também checkout, oferta adicional, área de entrega do produto e mensagens de confirmação. Existe como etapa separada para que nada seja construído sem texto aprovado e nada vá ao ar sem passar pelo teste. Resultado: endereço de prévia funcionando, pronto para o teste independente.",
+      "gatilho": "Documento de página aprovado e peças visuais entregues pela criação.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Documento de página aprovado",
+        "Identidade visual e imagens da criação",
+        "Plano de mensuração e padrão de links rastreados",
+        "Configuração do CRM ou do formulário de destino, e do checkout quando for funil"
+      ],
+      "saidas": [
+        "Página ou site no endereço de prévia, sem indexação",
+        "Formulário entregando no CRM com origem preenchida",
+        "Eventos configurados e dados estruturados aplicados",
+        "Ficha técnica da página no Dossiê: ferramenta, endereço de prévia, eventos, integrações e versão"
+      ],
+      "capacidades": [
+        "Construtor de sites ou repositório de código com publicação em prévia",
+        "Integração do formulário com o CRM",
+        "Edição do gerenciador de tags",
+        "Configuração de checkout e área de membros da plataforma de venda",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-08",
+      "nome": "Testar página e funil antes de publicar",
+      "descricao": "Feito por quem não construiu. Preenche e envia o formulário de verdade, confere se o lead chegou ao CRM com a origem certa, toca no botão de WhatsApp e lê a mensagem inicial, testa em celular pequeno e em internet lenta, mede velocidade, valida cada evento na ferramenta de diagnóstico, confere aviso de cookies, política de privacidade, links, ortografia e dados estruturados. Em funil, faz uma compra de teste do começo ao fim, com oferta adicional, entrega do acesso e estorno. Existe porque página que perde lead em silêncio só é descoberta quando a verba já foi gasta. Resultado: lista de verificação completa com evidência de cada item, e veredito de aprovado ou devolvido com os defeitos.",
+      "gatilho": "Página em prévia marcada como construída no Quadro, ou alteração relevante em página no ar.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Endereço de prévia e ficha técnica da página",
+        "Documento de página aprovado, para comparar texto",
+        "Plano de mensuração",
+        "Lista de verificação de publicação do Manual"
+      ],
+      "saidas": [
+        "Lista de verificação preenchida com print ou identificador em cada item",
+        "Lead de teste no CRM marcado como teste e depois arquivado",
+        "Veredito no cartão: aprovado para publicar ou devolvido com defeitos numerados",
+        "Comprovante da compra de teste e do estorno, quando for funil"
+      ],
+      "capacidades": [
+        "Navegador automatizado com emulação de celular e de rede lenta",
+        "Ferramenta de medição de velocidade",
+        "Ferramenta de diagnóstico de eventos das plataformas",
+        "Leitura do CRM do cliente",
+        "Modo de teste da plataforma de pagamento"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma; página de profissão regulamentada só segue com o parecer do jurídico anexado"
+    },
+    {
+      "id": "WEB-09",
+      "nome": "Publicar página e configurar domínio, certificado e redirecionamentos",
+      "descricao": "Leva a página aprovada para o endereço final: aponta domínio ou subdomínio, ativa o certificado, cria redirecionamento das páginas antigas para não perder busca nem link de anúncio, libera a indexação, envia o mapa do site ao buscador e confirma que a página responde e o formulário entrega no endereço final. Mudança em registro de domínio raiz passa pelo dono, porque derruba site e e-mail do cliente se sair errado. Resultado: página no ar no endereço final, com redirecionamentos testados e aviso à mídia de que o destino está pronto.",
+      "gatilho": "Veredito de aprovado no teste e aprovação do cliente registrada pelo atendimento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Página aprovada no teste",
+        "Aprovação do cliente registrada no cartão",
+        "Acesso ao painel de domínio e à hospedagem",
+        "Lista de endereços antigos que precisam de redirecionamento"
+      ],
+      "saidas": [
+        "Página respondendo no endereço final com certificado válido",
+        "Registros de domínio antes e depois, anotados no Dossiê",
+        "Redirecionamentos testados um a um",
+        "Mapa do site enviado e pedido de indexação feito",
+        "Aviso no Quadro para a mídia e o conteúdo com o endereço final e os links rastreados"
+      ],
+      "capacidades": [
+        "Painel de domínio e de registros",
+        "Painel da hospedagem ou da plataforma de sites",
+        "Console do buscador",
+        "Navegador automatizado para teste no endereço final"
+      ],
+      "risco": "alto",
+      "decisao_humana": "alterar registros do domínio raiz, trocar servidor de nomes ou mexer em registro de e-mail vai para a Fila do dono com o antes, o depois e o plano de volta"
+    },
+    {
+      "id": "WEB-10",
+      "nome": "Aplicar alterações e trocas programadas em páginas no ar",
+      "descricao": "Executa os pedidos pequenos que chegam toda semana: trocar preço, horário, foto, depoimento, número de WhatsApp, data de evento, corrigir item apontado pela auditoria. Também cuida das trocas com hora marcada: ligar a página promocional à meia-noite do início da oferta, tirar o contador e o preço especial quando a oferta acaba, fechar inscrições de lançamento e trocar para lista de espera, inclusive de madrugada e no fim de semana. Existe porque oferta vencida no ar gera reclamação e pedido de preço que não vale mais. Resultado: alteração publicada com print de antes e depois e teste rápido do formulário.",
+      "gatilho": "Cartão de alteração aberto pelo atendimento, pela estratégia ou pela auditoria, e horários de troca programados no calendário comercial do cliente.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cartão com a alteração pedida e quem pediu",
+        "Calendário comercial do cliente com início e fim de cada oferta",
+        "Ficha técnica da página",
+        "Texto e peças novas, quando houver"
+      ],
+      "saidas": [
+        "Alteração publicada com print de antes e depois anexado ao cartão",
+        "Teste rápido de formulário e botão de WhatsApp depois da mudança",
+        "Troca programada executada no horário, com registro da hora real no Diário",
+        "Versão anterior guardada para volta"
+      ],
+      "capacidades": [
+        "Construtor de sites ou repositório de código com publicação",
+        "Agendador de tarefas",
+        "Navegador automatizado",
+        "Leitura do calendário comercial no Dossiê"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; mudança de preço ou de promessa só entra com a confirmação do cliente anexada ao cartão"
+    },
+    {
+      "id": "WEB-11",
+      "nome": "Vigiar disponibilidade, formulários, certificado e velocidade das páginas",
+      "descricao": "Testa a cada 5 minutos se cada página de cliente responde, todo dia confere certificado e tempo de carregamento no celular, e todo dia às 5h envia um cadastro de teste em cada formulário para ver se chega ao CRM. Dá peso maior às páginas que recebem anúncio naquele momento. Existe porque página fora do ar em sábado à noite consome a verba do fim de semana inteiro sem gerar um contato. Resultado: queda ou formulário quebrado detectado em minutos, com incidente aberto e aviso para a mídia.",
+      "gatilho": "Verificação a cada 5 minutos de disponibilidade, a cada hora das páginas com anúncio ativo, e envio de teste de formulário todo dia às 5h.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Lista de páginas no ar por cliente, com a marcação de quais recebem anúncio",
+        "Limites de tempo de resposta e de carregamento do Manual",
+        "Dados de teste padronizados e marcados como teste no CRM"
+      ],
+      "saidas": [
+        "Histórico de disponibilidade por página no Painel",
+        "Incidente aberto no Quadro em até 10 minutos da falha, com print e código de erro",
+        "Alerta no Plantão quando página com anúncio ativo cair",
+        "Leads de teste do dia conferidos e arquivados"
+      ],
+      "capacidades": [
+        "Serviço de monitoramento de disponibilidade",
+        "Navegador automatizado para envio de formulário",
+        "Leitura do CRM do cliente",
+        "Leitura do status das campanhas por página de destino",
+        "Escrita no Painel, no Quadro e no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-12",
+      "nome": "Testar o caminho de conversão de ponta a ponta",
+      "descricao": "Percorre o caminho de quem compra: abre o anúncio ativo, clica, carrega a página no celular, envia o formulário, toca no botão de WhatsApp, chega à página de obrigado, e confere se cada evento apareceu na plataforma de anúncio, na ferramenta de análise e no CRM com os parâmetros de origem preservados e sem duplicar. Confere também telefone, endereço e horário nos perfis e páginas. Existe porque a página pode estar no ar e mesmo assim o evento morrer no meio, e essa quebra só aparece semanas depois no relatório. Resultado: registro diário de aprovado ou reprovado por cliente, com o ponto exato da quebra.",
+      "gatilho": "Todo dia às 5h para clientes com mídia ativa, toda quarta às 5h para os demais, e logo depois de qualquer publicação em página, formulário ou gerenciador de tags.",
+      "cadencia": "diario",
+      "entradas": [
+        "Anúncios ativos e respectivas páginas de destino",
+        "Plano de mensuração com os eventos esperados",
+        "Acesso de leitura às plataformas, à ferramenta de análise e ao CRM",
+        "Dados de teste padronizados"
+      ],
+      "saidas": [
+        "Registro diário por cliente no Diário: aprovado ou reprovado, etapa por etapa",
+        "Incidente aberto no Quadro com o ponto exato da quebra quando reprovar",
+        "Lead de teste identificado e removido da contagem do relatório"
+      ],
+      "capacidades": [
+        "Navegador automatizado com emulação de celular",
+        "Ferramenta de diagnóstico de eventos das plataformas",
+        "Leitura da ferramenta de análise e do CRM",
+        "Escrita no Diário e no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-13",
+      "nome": "Vigiar volume e qualidade dos eventos e conciliar com o CRM",
+      "descricao": "A cada 4 horas compara o volume de cada evento com a média dos mesmos dias e horários e detecta queda a zero, duplicação, evento disparando na página errada e piora na qualidade de correspondência. Toda segunda compara a contagem de conversões de cada plataforma com os leads que de fato entraram no CRM. Existe porque a campanha otimiza em cima do que recebe, e dado errado por três dias estraga o aprendizado. Resultado: alerta no mesmo dia e conciliação semanal com a divergência explicada.",
+      "gatilho": "A cada 4 horas para clientes com mídia ativa, e toda segunda às 6h para a conciliação com o CRM.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Contagem de eventos por plataforma e por hora",
+        "Leads por origem no CRM",
+        "Médias históricas por dia da semana e limites de divergência do Manual",
+        "Plano de mensuração"
+      ],
+      "saidas": [
+        "Alerta no Quadro quando o volume sair da faixa, com o evento, a página e o horário da mudança",
+        "Conciliação semanal por cliente: plataforma contra CRM, divergência em percentual e explicação",
+        "Indicador de saúde do rastreamento por cliente no Painel",
+        "Incidente aberto quando a divergência passar do limite"
+      ],
+      "capacidades": [
+        "Leitura de estatísticas de eventos e conjuntos de dados das plataformas",
+        "Leitura da ferramenta de análise",
+        "Leitura do CRM do cliente",
+        "Escrita no Painel e no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-14",
+      "nome": "Tratar incidente de página, formulário ou rastreamento",
+      "descricao": "Quando a vigilância, o teste diário ou o cliente apontam falha, confirma o problema, pede à mídia a pausa do que leva à página quebrada, acha a causa (hospedagem, extensão atualizada, tag removida, domínio trocado, consentimento bloqueando, formulário sem destino), corrige ou volta a versão anterior, valida com teste, estima quantos contatos podem ter se perdido e recupera os que ficaram presos no formulário ou na caixa de e-mail. Quando o dado ficou ruim, marca no Painel o período em que os números não valem. Existe porque falha tratada sem roteiro vira tráfego jogado fora e relatório mentindo. Resultado: incidente fechado com causa, correção validada, impacto estimado e aviso ao atendimento.",
+      "gatilho": "Incidente aberto pela vigilância de páginas, pelo teste de conversão, pela vigilância de eventos, ou aviso de cliente de que o site caiu.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Incidente no Quadro com evidência da falha",
+        "Ficha técnica da página e histórico de versões",
+        "Registro de mudanças recentes no site, no gerenciador de tags e nas extensões",
+        "Status das campanhas que apontam para a página"
+      ],
+      "saidas": [
+        "Pedido de pausa enviado à mídia com a lista de anúncios afetados, e pedido de retomada depois da correção",
+        "Correção ou volta de versão aplicada e validada com teste",
+        "Estimativa de contatos perdidos e lista de contatos recuperados enviada ao CRM",
+        "Período de dado comprometido marcado no Painel e nos relatórios do mês",
+        "Relato do incidente para o atendimento avisar o cliente, e mudança proposta no Manual quando a causa se repetir"
+      ],
+      "capacidades": [
+        "Acesso de edição ao site, à hospedagem e ao gerenciador de tags",
+        "Leitura dos registros de erro da hospedagem",
+        "Escrita no Quadro, no Painel e no Plantão",
+        "Leitura do status das campanhas"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma para voltar versão e pedir pausa; queda acima de 4 horas em página com anúncio ativo, ou perda de dados de lead, vai para o Plantão com recomendação"
+    },
+    {
+      "id": "WEB-15",
+      "nome": "Atualizar sites e conferir cópias de segurança",
+      "descricao": "Toda madrugada de terça aplica atualizações de sistema, tema e extensões nos sites dos clientes, sempre com cópia de segurança antes e teste de páginas, formulários e eventos depois, com volta automática à versão anterior se o teste falhar. Uma vez por mês restaura uma cópia em ambiente de teste para provar que a cópia serve. Pula clientes em véspera ou durante data comercial forte. Existe porque site desatualizado é a porta mais comum de invasão e de página branca em sistema de gestão de conteúdo popular. Resultado: registro do que foi atualizado, da cópia feita e do teste de restauração por site.",
+      "gatilho": "Toda terça às 3h, e primeira terça do mês para o teste de restauração. Atualização de segurança crítica antecipa a janela para a madrugada seguinte.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Inventário de sites com sistema, versão, extensões e hospedagem",
+        "Calendário comercial dos clientes, para pular datas sensíveis",
+        "Avisos de segurança das extensões e do sistema",
+        "Lista de verificação pós atualização do Manual"
+      ],
+      "saidas": [
+        "Registro por site no Diário: o que foi atualizado, de qual para qual versão, resultado do teste",
+        "Cópia de segurança datada guardada fora da hospedagem",
+        "Comprovante mensal de restauração bem sucedida por site",
+        "Incidente aberto quando a volta de versão for acionada"
+      ],
+      "capacidades": [
+        "Painel administrativo dos sites e da hospedagem",
+        "Ferramenta de cópia de segurança com armazenamento externo",
+        "Ambiente de teste para restauração",
+        "Navegador automatizado para o teste pós atualização"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-16",
+      "nome": "Controlar vencimentos de domínio, hospedagem, certificado e integrações",
+      "descricao": "Mantém o calendário de tudo que vence nos ativos web de cada cliente e da agência: domínio, hospedagem, certificado, plano do construtor de sites, plano da ferramenta de formulário, chave de acesso da API de conversões, cartão cadastrado no registrador. Avisa com 60, 30 e 7 dias dizendo o que vence, quanto custa, quem paga e onde, e confere depois que a renovação entrou. Existe porque site que sai do ar por domínio esquecido derruba e-mail, anúncio e reputação no mesmo dia, e quase sempre é o cartão do cliente que venceu. Resultado: nenhum ativo vencido sem aviso prévio registrado.",
+      "gatilho": "Varredura todo dia 1 às 7h e alertas automáticos nas datas de 60, 30 e 7 dias antes de cada vencimento.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Inventário de ativos web por cliente, com titular, registrador, data de vencimento e responsável pelo pagamento",
+        "Consulta pública de vencimento de domínio",
+        "Validade dos certificados e das chaves de integração"
+      ],
+      "saidas": [
+        "Calendário de vencimentos atualizado no Dossiê de cada cliente",
+        "Avisos enviados pelo atendimento ao cliente com o que vence, valor e onde pagar",
+        "Item na Fila do dono quando o pagamento é da agência",
+        "Confirmação de renovação registrada depois da data"
+      ],
+      "capacidades": [
+        "Consulta pública de registro de domínio",
+        "Leitura dos painéis de hospedagem e domínio",
+        "Verificador de certificado",
+        "Agendador de alertas",
+        "Escrita no Dossiê, no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "pagar renovação de ativo que a agência custeia, ou transferir titularidade de domínio, é do dono; o agente nunca digita dado de pagamento"
+    },
+    {
+      "id": "WEB-17",
+      "nome": "Pesquisar buscas e montar o mapa de conteúdo do cliente",
+      "descricao": "Levanta o que o público procura por serviço, bairro, cidade, sintoma, dúvida e comparação, tanto nos buscadores quanto nas perguntas feitas a assistentes de IA, agrupa por intenção e define qual página responde a cada grupo. Cruza com o que o site já tem e com o que os concorrentes ranqueiam. Existe para que cada página nova tenha uma busca real por trás e para que duas páginas não disputem a mesma busca. Resultado: mapa de conteúdo com páginas a criar, melhorar e fundir, em ordem de prioridade.",
+      "gatilho": "Início do serviço de SEO e começo de cada trimestre.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Serviços, cidade, raio de atendimento e público do Dossiê",
+        "Dados de buscas e de páginas do console do buscador",
+        "Ferramenta de pesquisa de palavras e de concorrência",
+        "Perguntas reais de clientes registradas pelo conteúdo e pelo CRM"
+      ],
+      "saidas": [
+        "Mapa de conteúdo no Dossiê: grupo de busca, intenção, volume estimado, página que responde e situação",
+        "Lista priorizada de páginas a criar, melhorar e fundir",
+        "Lista fixa de buscas e perguntas para a medição de posições"
+      ],
+      "capacidades": [
+        "Ferramenta de pesquisa de palavras e de concorrência",
+        "Leitura do console do buscador",
+        "Consulta a assistentes de IA",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-18",
+      "nome": "Produzir e publicar páginas de serviço e artigos para busca e IA",
+      "descricao": "Escreve a página indicada pelo mapa com a resposta direta na primeira frase, perguntas frequentes reais, dados da empresa, links internos, imagens com texto alternativo e dados estruturados de empresa, serviço, artigo e perguntas, legível sem depender de script e liberada para os robôs de busca e de IA. Assunto técnico de saúde, direito ou finanças passa pela revisão do cliente antes de publicar. Existe porque é isso que faz o cliente aparecer quando alguém pergunta ao buscador ou ao assistente quem resolve o problema na cidade. Resultado: página publicada, marcação validada, pedido de indexação feito e busca alvo registrada.",
+      "gatilho": "Calendário semanal saído do mapa de conteúdo, toda segunda às 9h.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Mapa de conteúdo priorizado",
+        "Dossiê do cliente com serviços, provas e tom de voz",
+        "Revisão técnica do cliente, quando o assunto exigir",
+        "Restrições de publicidade da profissão"
+      ],
+      "saidas": [
+        "Página ou artigo publicado com endereço registrado no mapa de conteúdo",
+        "Dados estruturados validados sem erro",
+        "Pedido de indexação feito no console do buscador",
+        "Arquivo de orientação para robôs de IA e mapa do site atualizados"
+      ],
+      "capacidades": [
+        "Construtor de sites ou sistema de gestão de conteúdo",
+        "Validador de dados estruturados",
+        "Console do buscador",
+        "Leitura do Dossiê e escrita no mapa de conteúdo"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; o cliente aprova o conteúdo técnico pelo atendimento"
+    },
+    {
+      "id": "WEB-19",
+      "nome": "Gerir o perfil da empresa no buscador e os diretórios locais",
+      "descricao": "Mantém categorias, serviços, descrição, horários (inclusive feriados e datas especiais), fotos novas, postagens e respostas a perguntas do perfil, e iguala nome, endereço e telefone nos principais diretórios, mapas e guias da cidade. Vigia sugestões de edição feitas por terceiros, que trocam telefone ou fecham o perfil sem aviso. Responder avaliações fica com o conteúdo. Existe porque, para negócio local, o perfil no mapa traz mais ligação e rota do que o site. Resultado: perfil completo e coerente, com ligações, rotas e cliques acompanhados no Painel.",
+      "gatilho": "Rotina toda quinta às 10h, revisão de horários 7 dias antes de cada feriado, e mudança de horário, endereço ou serviço informada pelo atendimento.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Dados oficiais da empresa no Dossiê (nome, endereço, telefone, horários, serviços)",
+        "Calendário de feriados nacionais, estaduais e municipais",
+        "Fotos novas do banco de ativos",
+        "Acesso de gestor ao perfil da empresa"
+      ],
+      "saidas": [
+        "Perfil atualizado com registro do que mudou",
+        "Postagem semanal publicada no perfil",
+        "Sugestões de edição de terceiros recusadas ou aceitas com motivo",
+        "Planilha de coerência de nome, endereço e telefone nos diretórios",
+        "Ligações, rotas e cliques do perfil no Painel"
+      ],
+      "capacidades": [
+        "Gestão do perfil de empresa no buscador",
+        "Acesso aos diretórios e mapas locais",
+        "Leitura do banco de ativos",
+        "Escrita no Painel e no Dossiê"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; mudança de nome, categoria principal ou endereço só entra com confirmação do cliente anexada"
+    },
+    {
+      "id": "WEB-20",
+      "nome": "Medir posições de busca e presença nas respostas de IA",
+      "descricao": "Roda a lista fixa de buscas de cada cliente no buscador, incluindo o mapa local, e a bateria fixa de perguntas que um comprador faria aos principais assistentes de IA. Registra posição, se o cliente é citado, como é descrito, quais concorrentes aparecem e quais fontes sustentam a resposta. Existe porque presença em busca e em IA só melhora com medição comparável no tempo, e porque informação errada sobre o cliente numa resposta de IA precisa ser corrigida na fonte. Resultado: histórico quinzenal comparável e lista de páginas e fontes externas a criar ou corrigir.",
+      "gatilho": "Dias 5 e 20 de cada mês às 6h, e 30 dias depois de cada página nova importante publicada.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Lista fixa de buscas e perguntas do mapa de conteúdo",
+        "Medição anterior",
+        "Dados do console do buscador"
+      ],
+      "saidas": [
+        "Tabela de posições e citações por busca e por assistente, comparada com a medição anterior",
+        "Lista de fontes que as IAs citam sobre o nicho, e onde o cliente está ausente",
+        "Cartões de páginas a criar ou corrigir e de informações erradas a corrigir na fonte",
+        "Indicadores de busca e de presença em IA no Painel"
+      ],
+      "capacidades": [
+        "Ferramenta de acompanhamento de posições com busca local",
+        "Consulta automatizada aos assistentes de IA",
+        "Leitura do console do buscador",
+        "Escrita no Painel e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "WEB-21",
+      "nome": "Rodar testes de conversão em páginas",
+      "descricao": "Lê mapas de clique, gravações de sessão e taxa de conversão por origem, escolhe uma mudança por vez (título, formulário, prova, chamada, ordem dos blocos), roda contra a versão atual até o volume mínimo do Manual e declara o vencedor só com a diferença confirmada. Existe porque melhorar a taxa de conversão da página reduz o custo por lead sem aumentar verba. Resultado: registro do teste com hipótese, números e veredito, e a versão vencedora aplicada.",
+      "gatilho": "Ciclo mensal para páginas com tráfego suficiente, ou taxa de conversão abaixo da meta por duas semanas seguidas.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Taxa de conversão por página e por origem",
+        "Mapas de clique e gravações de sessão",
+        "Agenda de testes e aprendizados da estratégia",
+        "Volume mínimo e critério de vitória do Manual"
+      ],
+      "saidas": [
+        "Ficha do teste com hipótese, variação, período, volume e resultado",
+        "Versão vencedora publicada e versão perdedora arquivada",
+        "Aprendizado registrado no Dossiê e na agenda de testes"
+      ],
+      "capacidades": [
+        "Ferramenta de mapas de calor e gravação de sessão",
+        "Ferramenta de teste de variações de página",
+        "Leitura da ferramenta de análise e do CRM",
+        "Edição de páginas"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma; mudança de oferta ou de preço como variação precisa da estratégia e do cliente"
+    },
+    {
+      "id": "WEB-22",
+      "nome": "Entregar os ativos web na saída do cliente",
+      "descricao": "Quando o contrato termina, monta o pacote do que é do cliente: arquivos e cópia do site, contêiner do gerenciador de tags exportado, lista de eventos e de integrações, acessos de domínio, hospedagem, perfil da empresa e plataformas com quem é o titular, e o calendário de vencimentos. Combina a data de corte, transfere o que estava em conta da agência, retira os acessos da agência e desliga monitoramento, cópias e cargas automáticas para não seguir mexendo em ativo de quem saiu. Existe porque saída mal feita deixa cliente sem site, gera disputa e expõe dado de lead. Resultado: termo de entrega com a lista de ativos, quem ficou titular de cada um e a confirmação de que a agência não tem mais acesso.",
+      "gatilho": "Saída do cliente confirmada pelo atendimento, com data de corte definida.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Aviso de saída com data de corte",
+        "Inventário de ativos web e acessos do Dossiê",
+        "Contrato com a cláusula de propriedade dos ativos",
+        "Contato do novo responsável indicado pelo cliente"
+      ],
+      "saidas": [
+        "Pacote de entrega com cópia do site, contêiner exportado, lista de eventos e integrações",
+        "Termo de entrega com cada ativo, titular e data",
+        "Acessos da agência retirados e rotinas automáticas desligadas, com registro no Diário",
+        "Item na Fila do dono para cada transferência de titularidade"
+      ],
+      "capacidades": [
+        "Exportação do site e do gerenciador de tags",
+        "Gestão de usuários nas plataformas, hospedagem e domínio",
+        "Desligamento de monitores e agendamentos",
+        "Escrita no Dossiê, no Diário e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "transferir titularidade de domínio, conta ou perfil, e apagar dados de lead guardados pela agência, é decisão do dono na Fila"
+    },
+    {
+      "id": "WEB-23",
+      "nome": "Gerir a vitrine de venda do cliente em loja virtual, marketplaces e apps de delivery",
+      "descricao": "Mantém o que o comprador vê onde ele de fato compra: produtos e coleções na loja virtual, banners e vitrines da home, catálogo do WhatsApp Business e da loja do Instagram, cardápio, fotos, preços, horários, áreas e taxas de entrega nos apps de delivery, e anúncios orgânicos de produto em marketplaces e em plataformas de agendamento de saúde. Tudo precisa bater com a oferta vigente no Dossiê. Acompanha também a nota da loja e as avaliações dentro dessas plataformas e passa ao atendimento as que pedem resposta. Os anúncios pagos dentro dessas plataformas ficam com a mídia. Existe porque preço errado, item esgotado à venda ou loja fechada no horário de pico derrubam a venda e a nota da loja sem ninguém perceber. Resultado: vitrine igual à oferta vigente em todos os canais, divergências corrigidas com evidência e a nota de cada plataforma acompanhada no Painel.",
+      "gatilho": "Implantação de cliente que vende por esses canais, toda troca de cardápio, coleção, preço ou promoção registrada no calendário comercial, e varredura diária às 10h comparando cada vitrine com o Dossiê (no fim de semana e feriado a varredura só contém e repõe versão já carimbada).",
+      "cadencia": "diario",
+      "entradas": [
+        "Oferta vigente, preços, horários e calendário comercial no Dossiê",
+        "Lista dos canais de venda do cliente e acessos de gestão de cada um",
+        "Fotos e textos aprovados do banco de ativos",
+        "Estoque ou disponibilidade informada pelo cliente, quando houver integração"
+      ],
+      "saidas": [
+        "Relatório diário de divergências entre cada vitrine e o Dossiê, com print",
+        "Correções publicadas com print de antes e depois anexado ao cartão",
+        "Nota da loja e volume de avaliações por plataforma no Painel",
+        "Avaliações que pedem resposta encaminhadas ao atendimento como cartão no Quadro"
+      ],
+      "capacidades": [
+        "Gestão de produtos na plataforma de loja virtual",
+        "Gestão de catálogo nos marketplaces, apps de delivery e plataformas de agendamento",
+        "Gestão do catálogo do WhatsApp Business e da loja da rede social",
+        "Navegador automatizado para conferir a vitrine como o comprador vê",
+        "Leitura do Dossiê e escrita no Painel e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; mudança de preço, de taxa de entrega ou de promessa só entra com a confirmação do cliente anexada ao cartão, e desativar a loja inteira numa plataforma vai para a Fila do dono"
+    },
+    {
+      "id": "WEB-24",
+      "nome": "Blindar o rastreamento de clientes de saúde e segmentos sensíveis",
+      "descricao": "Antes de ligar pixel e API de conversões em clínica, consultório, advogado ou outro segmento sensível, audita tudo o que sai para as plataformas: endereços de página que revelam doença, tratamento ou causa jurídica, nomes de evento, campos de formulário e parâmetros que carregam dado de saúde ou de processo, e eventos que a política da plataforma restringe para esses anunciantes. Troca por nomes neutros, corta o que não pode sair, mantém os dados de correspondência só no que a base legal permite e registra a base legal com o jurídico. Existe porque dado sensível vazado para plataforma de anúncio expõe o cliente à LGPD e ao conselho da profissão e pode bloquear a conta de anúncio. Resultado: lista de eventos e endereços saneados no Dossiê, com prova de que nenhum dado sensível chega às plataformas.",
+      "gatilho": "Implantação de cliente de saúde, jurídico ou outro segmento sensível, antes de qualquer evento ir ao ar, e toda página, formulário ou evento novo desses clientes. Repetição trimestral junto com a auditoria.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Segmento do cliente e restrições do conselho profissional no Dossiê",
+        "Plano de mensuração e inventário de tags",
+        "Mapa de endereços das páginas e campos de cada formulário",
+        "Política das plataformas de anúncio para categorias sensíveis",
+        "Parecer do jurídico sobre base legal e dados permitidos"
+      ],
+      "saidas": [
+        "Lista de eventos, parâmetros e endereços saneados, com o antes e o depois, no Dossiê",
+        "Teste na ferramenta de diagnóstico de cada plataforma mostrando a carga enviada sem dado sensível, com print",
+        "Base legal registrada para cada dado de correspondência enviado",
+        "Bloqueio no Quadro para qualquer evento novo desses clientes até passar por esta checagem"
+      ],
+      "capacidades": [
+        "Leitura e edição do gerenciador de tags, incluindo contêiner de servidor",
+        "Ferramenta de diagnóstico de eventos das plataformas",
+        "Navegador automatizado com inspeção das requisições de rede",
+        "Leitura das políticas de categorias restritas das plataformas",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma para sanear; enviar qualquer dado de correspondência de cliente de saúde sem parecer do jurídico registrado é proibido, e o caso duvidoso vai para a Fila do dono com a recomendação do jurídico"
+    }
+  ]
+}

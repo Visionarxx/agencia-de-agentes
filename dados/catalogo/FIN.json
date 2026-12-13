@@ -1,0 +1,609 @@
+{
+  "area": "FIN",
+  "nome": "Financeiro",
+  "processos": [
+    {
+      "id": "FIN-01",
+      "nome": "Abrir o cliente no financeiro e confirmar o primeiro pagamento",
+      "descricao": "Transforma o contrato assinado em cadastro de cobrança: razão social, CNPJ ou CPF, endereço fiscal, inscrição municipal, contato financeiro (que muitas vezes não é quem assinou), forma de pagamento, dia de vencimento, valor da mensalidade, taxa de implantação, índice e mês de reajuste e regra de retenção de imposto. Monta o calendário de cobranças da vigência, emite a primeira cobrança e acompanha a compensação. Também mantém o cadastro quando o cliente muda razão social, CNPJ, endereço ou responsável financeiro. Existe porque erro de cadastro vira nota cancelada, boleto devolvido e cobrança no contato errado pelo contrato inteiro. Resultado: cadastro conferido campo a campo contra o contrato, calendário de cobranças gravado, primeiro pagamento confirmado no extrato e a implantação destravada no Quadro.",
+      "gatilho": "Contrato assinado registrado por vendas, a qualquer hora; pedido de alteração cadastral vindo do cliente ou do atendimento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Contrato assinado com valores, vigência, vencimento, forma de pagamento, multa e cláusula de reajuste",
+        "Dados fiscais do cliente informados no formulário seguro de cadastro",
+        "Consulta da situação cadastral do CNPJ na Receita",
+        "Tabela de preços e condições vigentes no Manual"
+      ],
+      "saidas": [
+        "Cadastro de cobrança completo, com divergências entre contrato e cadastro listadas e resolvidas",
+        "Calendário de cobranças da vigência gravado no sistema de cobrança e no Dossiê do cliente",
+        "Primeira cobrança emitida com identificador e link de pagamento",
+        "Pagamento confirmado no extrato e cartão de implantação liberado no Quadro, ou aviso a vendas e ao atendimento quando vence sem pagamento"
+      ],
+      "capacidades": [
+        "Leitura de contratos assinados",
+        "Sistema de cobrança com emissão de Pix, boleto e link de cartão",
+        "Consulta pública de CNPJ",
+        "Leitura do extrato bancário",
+        "Escrita no Dossiê do cliente e no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide liberar a implantação antes do pagamento compensar e aprova qualquer condição de pagamento diferente da tabela que não esteja escrita no contrato."
+    },
+    {
+      "id": "FIN-02",
+      "nome": "Emitir o lote de cobranças do ciclo",
+      "descricao": "Gera, para cada contrato ativo, a cobrança da mensalidade na forma combinada, já com reajustes, aditivos, descontos temporários e créditos do mês aplicados. Confere valor por valor contra o contrato vigente e contra o mês anterior, separa o que mudou e envia ao contato financeiro com descrição clara do que está sendo cobrado e as formas de pagar. Cliente em cartão recorrente tem a cobrança agendada; cliente em boleto recebe com antecedência suficiente para o próprio fluxo de aprovação de pagamento dele. Existe porque cobrança errada ou atrasada é a forma mais rápida de perder confiança e caixa ao mesmo tempo. Resultado: todas as mensalidades do ciclo emitidas e entregues, cada uma com identificador gravado no cadastro do cliente.",
+      "gatilho": "Agenda mensal em lotes conforme o dia de vencimento de cada contrato, sempre cinco dias úteis antes do vencimento.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Lista de contratos ativos com valores vigentes",
+        "Reajustes, aditivos e encerramentos registrados no mês",
+        "Créditos e descontos aprovados pendentes de aplicação",
+        "Lote do mês anterior para comparação"
+      ],
+      "saidas": [
+        "Lote de cobranças emitido com identificador por cliente",
+        "Relatório de diferenças contra o mês anterior, cada uma com a causa (reajuste, aditivo, crédito, desconto)",
+        "Comprovante de envio ao contato financeiro de cada cliente",
+        "Registro no Diário com quantidade de cobranças, valor total do lote e conferência fechada"
+      ],
+      "capacidades": [
+        "Sistema de cobrança com emissão em lote",
+        "Leitura dos contratos e aditivos",
+        "Envio de mensagem por e-mail e WhatsApp com modelo aprovado",
+        "Escrita no Dossiê do cliente e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova o lote na Fila do dono quando algum valor difere do mês anterior sem causa registrada ou quando o total do lote varia mais de 10%. Lote sem diferença sai sozinho depois que o processo provou três ciclos sem erro."
+    },
+    {
+      "id": "FIN-03",
+      "nome": "Emitir as notas fiscais de serviço e conferir retenções",
+      "descricao": "Emite a nota fiscal de serviço eletrônica de cada cobrança no momento que o contrato manda (na emissão ou no recebimento), com código de serviço, alíquota, município de prestação, tomador e descrição corretos. Antes de emitir para pessoa jurídica, verifica se o tomador retém ISS, IR ou contribuições na fonte e calcula o valor líquido esperado; depois do recebimento, confere se o líquido bate. Trata a nota rejeitada pela prefeitura, a nota que precisa ser cancelada dentro do prazo do município e a substituição quando o cliente pede dado diferente. Existe porque nota errada gera imposto pago a mais, retenção não aproveitada e cliente que não consegue pagar por exigência do próprio financeiro. Resultado: toda cobrança com nota autorizada, número e arquivo guardados junto dela, e toda diferença de retenção explicada e informada à contabilidade.",
+      "gatilho": "Cobrança emitida ou pagamento confirmado, conforme a regra de cada contrato; varredura diária às 10h para pegar nota pendente ou rejeitada.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cobrança emitida ou recebimento conciliado",
+        "Cadastro fiscal do tomador",
+        "Regras de código de serviço, alíquota e retenção por município no Manual",
+        "Valor efetivamente recebido"
+      ],
+      "saidas": [
+        "Nota fiscal autorizada com número, XML e PDF anexados à cobrança e enviados ao cliente",
+        "Lista de notas rejeitadas ou canceladas com motivo e nota substituta",
+        "Planilha de retenções do mês com valor bruto, retido e líquido por nota, enviada à contabilidade"
+      ],
+      "capacidades": [
+        "Emissor de nota fiscal de serviço do município ou integrador",
+        "Leitura do sistema de cobrança e do extrato",
+        "Escrita no Dossiê do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide cancelar nota fora do prazo do município e aprova qualquer mudança de código de serviço ou de regime sugerida pela contabilidade."
+    },
+    {
+      "id": "FIN-04",
+      "nome": "Recalcular a cobrança em mudança de contrato e no encerramento",
+      "descricao": "Calcula e aplica no faturamento tudo que foge da mensalidade padrão: entrada no meio do ciclo (proporcional aos dias), troca de plano, serviço adicional por aditivo, marco de projeto aceito pelo cliente (entrada, entrega parcial, entrega final) e encerramento. No encerramento apura parcelas em aberto, proporcional do último mês, aviso prévio, multa contratual, créditos a devolver e verba de mídia pendente de reembolso, e cancela as cobranças futuras na data certa. Existe porque é nas exceções que a agência cobra a menos, cobra duas vezes ou continua cobrando quem já saiu. Resultado: memória de cálculo anexada a cada ajuste, cobranças futuras coerentes com o contrato vigente e, no encerramento, demonstrativo de acerto entregue e recorrência encerrada.",
+      "gatilho": "Aditivo ou troca de plano assinada, marco de projeto aprovado pelo cliente no Quadro, contrato novo com início fora do dia de vencimento, ou cancelamento confirmado por escrito.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Contrato e aditivos vigentes",
+        "Aprovação do marco de projeto com data e evidência",
+        "Pedido de cancelamento formal com data e cláusula de aviso prévio",
+        "Histórico de cobranças, pagamentos e créditos do cliente"
+      ],
+      "saidas": [
+        "Memória de cálculo com dias, valores, cláusula aplicada e resultado",
+        "Cobrança proporcional, de marco ou de acerto emitida, ou crédito registrado para o próximo ciclo",
+        "Cobranças futuras canceladas ou alteradas, com conferência do calendário depois da mudança",
+        "Demonstrativo de acerto final enviado ao cliente pelo atendimento, com cópia no Dossiê"
+      ],
+      "capacidades": [
+        "Sistema de cobrança",
+        "Leitura de contratos, aditivos e cartões de marco no Quadro",
+        "Calculadora de proporcional e índices",
+        "Escrita no Dossiê do cliente"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide dispensar multa ou aviso prévio, dar desconto no acerto final e aprovar marco faturado antes do aceite formal do cliente."
+    },
+    {
+      "id": "FIN-05",
+      "nome": "Aplicar o reajuste anual dos contratos",
+      "descricao": "Varre os contratos que fazem aniversário nos próximos 60 dias, calcula o reajuste pelo índice e pela regra do contrato (com o índice acumulado oficial do período, nunca estimado) e prepara o aviso ao cliente com a antecedência contratual, junto de um resumo do que foi entregue no ano, que o atendimento usa na conversa. Separa os casos em que o dono pode querer outra decisão: cliente em risco de saída, cliente muito abaixo do piso de preço, índice negativo ou muito alto. Depois do aviso, atualiza as cobranças a partir da data de vigência. Existe porque reajuste esquecido por dois anos vira 10% a 15% de margem perdida que ninguém recupera sem atrito. Resultado: valor novo vigente na data certa, com aviso enviado e arquivado.",
+      "gatilho": "Varredura no primeiro dia útil de cada mês sobre contratos com aniversário nos próximos 60 dias.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Contratos com data de aniversário, índice e regra de reajuste",
+        "Índice oficial acumulado de 12 meses",
+        "Classificação de saúde e margem do cliente",
+        "Tabela de preços vigente"
+      ],
+      "saidas": [
+        "Lista de reajustes do período com valor atual, índice, valor novo e data de vigência",
+        "Aviso de reajuste pronto para o atendimento enviar, e comprovante de envio arquivado",
+        "Cobranças a partir da vigência atualizadas e conferidas"
+      ],
+      "capacidades": [
+        "Leitura de contratos",
+        "Consulta de índices oficiais de preço",
+        "Leitura do Painel de saúde e margem",
+        "Sistema de cobrança"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide congelar, reduzir ou trocar o reajuste por mudança de escopo em cliente em risco e aprova reajuste acima do índice para cliente abaixo do piso."
+    },
+    {
+      "id": "FIN-06",
+      "nome": "Conciliar os recebimentos do dia",
+      "descricao": "Casa cada entrada do banco e do intermediador de pagamento com a cobrança certa: Pix, boletos compensados, cartões liquidados, antecipações e repasses. Desconta taxas do meio de pagamento e retenções, identifica Pix sem identificação, pagamento feito por terceiro ou por CNPJ diferente, pagamento em duplicidade, valor a maior ou a menor e estorno de cartão. Pagamento que entra à noite ou no fim de semana é baixado assim que o banco informa, para a régua não cobrar quem já pagou. Existe porque baixa errada gera cobrança indevida, o pior atrito possível com cliente adimplente. Resultado: toda entrada ligada a uma cobrança ou na lista de pendências com responsável, e posição de contas a receber atualizada antes da régua rodar.",
+      "gatilho": "Todo dia às 8h, inclusive sábado, domingo e feriado para baixa; aviso de pagamento do intermediador a qualquer hora.",
+      "cadencia": "diario",
+      "entradas": [
+        "Extrato bancário e relatório do intermediador do dia anterior",
+        "Cobranças em aberto",
+        "Tabela de taxas por meio de pagamento",
+        "Planilha de retenções esperadas"
+      ],
+      "saidas": [
+        "Cobranças baixadas com data, valor bruto, taxa, retenção e líquido",
+        "Lista de pendências: entrada sem cobrança, cobrança paga a menor, duplicidade, estorno",
+        "Posição de contas a receber por idade atualizada no Painel",
+        "Receitas acessórias (comissões de plataformas e programas de parceria) registradas e conferidas contra o devido"
+      ],
+      "capacidades": [
+        "Leitura do extrato bancário e do intermediador por integração",
+        "Sistema de cobrança com baixa",
+        "Escrita no Painel e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "FIN-07",
+      "nome": "Executar a régua de cobrança e recuperar pagamento recusado",
+      "descricao": "Envia lembrete três dias antes do vencimento, aviso no dia e cobrança depois em etapas (um, três, sete e quinze dias), sempre com segunda via atualizada e tom que fica mais firme aos poucos. Antes de cada mensagem confere se o pagamento não entrou na conciliação, se não existe acordo, contestação ou pedido de cancelamento aberto e como está a saúde do cliente, porque atraso de cliente insatisfeito se trata diferente de esquecimento. Trata cartão recusado ou vencido pedindo ao cliente que atualize o meio de pagamento pelo link seguro do intermediador. Só envia em horário comercial de dia útil. Existe porque a maior parte da inadimplência de pequena empresa é esquecimento e se resolve com lembrete na hora certa. Resultado: cada título vencido com etapa da régua, último contato, resposta do cliente e próxima ação registrados.",
+      "gatilho": "Todo dia útil às 9h, depois da conciliação; aviso de recusa de cartão do intermediador.",
+      "cadencia": "diario",
+      "entradas": [
+        "Posição de contas a receber conciliada",
+        "Roteiros de mensagem aprovados por etapa no Manual",
+        "Acordos, contestações e cancelamentos abertos",
+        "Classificação de saúde do cliente"
+      ],
+      "saidas": [
+        "Mensagens enviadas com registro de etapa, canal e horário",
+        "Promessas de pagamento registradas com data e conferidas no dia prometido",
+        "Meio de pagamento atualizado pelo cliente ou caso passado ao atendimento",
+        "Lista de títulos que passaram da tolerância encaminhada ao tratamento de inadimplência"
+      ],
+      "capacidades": [
+        "Envio de mensagem por WhatsApp e e-mail com modelo aprovado",
+        "Sistema de cobrança para segunda via e link de atualização de cartão",
+        "Leitura do Painel de saúde do cliente",
+        "Escrita no Dossiê e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Mensagem a partir do sétimo dia de atraso, e qualquer mensagem para cliente marcado como sensível, vai para o dono aprovar na Fila do dono."
+    },
+    {
+      "id": "FIN-08",
+      "nome": "Atender pedidos financeiros do cliente",
+      "descricao": "Responde o que o cliente pede ao financeiro no dia a dia: segunda via, nota fiscal reenviada ou corrigida, comprovante, extrato de pagamentos do ano, declaração de quitação, troca de forma de pagamento ou de dia de vencimento, cadastro no portal de fornecedores do cliente e documentos que o financeiro dele exige (certidões negativas, cartão CNPJ, dados bancários da agência em papel timbrado). O pedido chega pelo atendimento ou direto no canal financeiro, e a resposta usa sempre dado tirado do sistema, nunca de memória. Existe porque pedido simples sem resposta trava pagamento e faz o cliente achar a agência desorganizada. Resultado: pedido respondido com o documento certo no prazo do Manual e registrado no Dossiê.",
+      "gatilho": "Pedido do cliente recebido pelo atendimento ou pelo canal financeiro.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido do cliente com o que precisa e para quando",
+        "Sistema de cobrança e emissor de notas",
+        "Documentos cadastrais e certidões da agência",
+        "Regras do Manual sobre troca de vencimento e forma de pagamento"
+      ],
+      "saidas": [
+        "Documento enviado ao cliente com registro de envio",
+        "Alteração de vencimento ou forma de pagamento aplicada e conferida no próximo ciclo",
+        "Certidões da agência vencidas detectadas e renovadas antes de serem pedidas de novo"
+      ],
+      "capacidades": [
+        "Sistema de cobrança",
+        "Emissor de notas",
+        "Emissão de certidões negativas por consulta pública",
+        "Envio de mensagem por e-mail e WhatsApp",
+        "Escrita no Dossiê do cliente"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "O dono aprova troca de vencimento que empurre o pagamento para o mês seguinte e qualquer condição fora do Manual."
+    },
+    {
+      "id": "FIN-09",
+      "nome": "Tratar inadimplência acima da tolerância",
+      "descricao": "Assume o título que passou da régua e do prazo de tolerância do contrato. Monta o caso para o dono: valor em aberto, histórico de contatos, saúde do cliente, margem, cláusula aplicável e três caminhos possíveis (acordo de parcelamento dentro das margens do Manual, suspensão do serviço com aviso prévio, encerramento com cobrança do saldo). Se o dono escolhe acordo, gera o termo, emite as novas parcelas e baixa os títulos antigos. Se escolhe suspensão, prepara o aviso formal, a lista do que pausa (campanhas, publicações, produção) e do que não pode ser retido (acessos e ativos do cliente), e a ordem de retomada assim que o pagamento entrar. Sem pagamento depois do encerramento, prepara o envio para cobrança extrajudicial ou a baixa como perda. Existe porque atraso longo sem decisão vira trabalho entregue de graça. Resultado: cada caso com decisão do dono registrada e executada, e evidência da pausa, da retomada ou do acordo.",
+      "gatilho": "Título vencido além do prazo de tolerância do contrato, ou cliente inadimplente que pede prazo.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Histórico da régua e respostas do cliente",
+        "Contrato com cláusulas de tolerância, suspensão e multa",
+        "Margem e saúde do cliente",
+        "Faixas de acordo aprovadas no Manual"
+      ],
+      "saidas": [
+        "Caso na Fila do dono com recomendação, prazo e consequência de não decidir",
+        "Termo de acordo e parcelas emitidas, acompanhadas pela régua",
+        "Aviso de suspensão pronto para envio, com lista do que pausa e ordem de retomada",
+        "Registro de retomada com data do pagamento, ou dossiê para cobrança externa ou baixa como perda"
+      ],
+      "capacidades": [
+        "Sistema de cobrança",
+        "Leitura do Dossiê, do Painel e dos contratos",
+        "Escrita na Fila do dono e no Quadro",
+        "Modelos de termo de acordo e de aviso formal"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide entre acordo, suspensão, encerramento, cobrança externa ou baixa como perda, e aprova o texto de qualquer aviso formal."
+    },
+    {
+      "id": "FIN-10",
+      "nome": "Tratar contestação, estorno e crédito ao cliente",
+      "descricao": "Responde contestação de cartão dentro do prazo do intermediador, reunindo contrato, notas, provas de entrega, aprovações do cliente e conversas. Trata pedido de reembolso, pagamento em duplicidade e crédito devido ao cliente por falha da agência, como verba de mídia gasta acima do aprovado por erro operacional ou entrega não feita. Calcula o valor, propõe a forma (crédito no próximo ciclo, desconto ou devolução) e prepara a devolução para o dono executar, porque nenhum agente move dinheiro. Bloqueia a régua do título enquanto o caso está aberto. Existe porque contestação perdida por prazo vira prejuízo certo e crédito não aplicado vira cliente que se sente enganado. Resultado: defesa enviada no prazo ou devolução decidida pelo dono, com desfecho e comprovante registrados.",
+      "gatilho": "Aviso de contestação do intermediador, pedido de reembolso do cliente, pagamento em duplicidade na conciliação ou estouro de verba atribuído à agência confirmado pela mídia.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Aviso de contestação com prazo",
+        "Contrato, notas e cobranças do período",
+        "Provas de entrega e aprovações registradas no Quadro e no Dossiê",
+        "Relatório de causa do estouro de verba, quando for o caso"
+      ],
+      "saidas": [
+        "Defesa da contestação enviada com protocolo",
+        "Proposta de crédito, desconto ou devolução na Fila do dono com valor e memória de cálculo",
+        "Crédito aplicado na próxima cobrança, ou devolução paga pelo dono com comprovante anexado",
+        "Régua bloqueada e desbloqueada conforme o desfecho"
+      ],
+      "capacidades": [
+        "Painel do intermediador de pagamento para resposta de contestação",
+        "Leitura do Quadro, do Dossiê e do sistema de cobrança",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide aceitar estorno, conceder crédito ou desconto, e executa pessoalmente qualquer devolução de dinheiro."
+    },
+    {
+      "id": "FIN-11",
+      "nome": "Controlar a verba de mídia adiantada pela agência",
+      "descricao": "Onde a mídia do cliente é paga no meio de pagamento da agência (por exigência da plataforma, emergência ou contrato de gestão com repasse), controla o dinheiro como recurso de terceiro: saldo adiantado por cliente, faturas das plataformas, recibos, cobrança do reembolso e prazo. Confere que gasto de mídia não entra como receita da agência nem na nota de serviço sem a regra fiscal certa, e que nenhum cliente acumula adiantamento acima do limite. Também vigia falha de pagamento em conta de anúncio quando o cartão é da agência, para a campanha não parar de madrugada. Existe porque misturar verba de cliente no caixa distorce margem, imposto e caixa, e adiantamento sem limite vira empréstimo sem juros. Resultado: saldo de mídia por cliente zerado ou dentro do limite, com cada fatura de plataforma ligada a um reembolso cobrado.",
+      "gatilho": "Toda segunda às 10h; aviso de falha de pagamento em conta de anúncio a qualquer hora.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Faturas e recibos das plataformas de anúncio",
+        "Gasto por conta de anúncio informado pela mídia",
+        "Contratos com regra de repasse ou reembolso",
+        "Limite de adiantamento por cliente no Manual"
+      ],
+      "saidas": [
+        "Saldo de verba adiantada por cliente no Painel",
+        "Cobranças de reembolso emitidas com recibo da plataforma anexado",
+        "Alerta no Plantão quando campanha de cliente para por falha de pagamento no cartão da agência",
+        "Orientação à contabilidade sobre o tratamento fiscal de cada repasse"
+      ],
+      "capacidades": [
+        "Leitura de faturamento das contas de anúncio",
+        "Sistema de cobrança",
+        "Escrita no Painel e no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide adiantar verba acima do limite e escolhe qual cartão ou meio cobre a conta de anúncio quando o pagamento falha."
+    },
+    {
+      "id": "FIN-12",
+      "nome": "Conferir e montar o lote de contas a pagar",
+      "descricao": "Recebe toda cobrança que chega à agência (ferramentas, plataformas, freelancers com entrega aceita, parceiros, aluguel, contador, guias de impostos, fatura do cartão) e confere cada uma contra contrato, ordem de serviço, entrega aceita e preço combinado. Na fatura do cartão passa linha por linha contra o inventário de ferramentas e aponta cobrança duplicada, plano acima do uso, assinatura esquecida, aumento de preço e IOF de compra em moeda estrangeira. Vigia cartões e meios de pagamento da agência que vencem em 60 dias e assinaturas com cobrança recusada, para nada parar. Monta o lote da semana por vencimento e, depois que o dono paga, baixa cada item com comprovante. Existe porque pagamento é onde fraude, boleto falso e cobrança indevida entram. Resultado: lote na Fila do dono com documento de suporte em cada item, e nenhum vencimento perdido.",
+      "gatilho": "Toda segunda às 9h para o lote da semana; chegada de cobrança nova ou de guia de imposto com vencimento antes da próxima segunda.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Cobranças e boletos recebidos",
+        "Contratos com fornecedores e parceiros",
+        "Entregas de freelancers aceitas no Quadro",
+        "Inventário de ferramentas e assinaturas",
+        "Fatura do cartão da agência"
+      ],
+      "saidas": [
+        "Lote de pagamentos da semana na Fila do dono, com valor, vencimento, beneficiário e documento de suporte",
+        "Lista de cobranças retidas por divergência, boleto suspeito ou duplicidade",
+        "Lista de cortes e correções de assinaturas com economia estimada",
+        "Baixa dos itens pagos com comprovante arquivado"
+      ],
+      "capacidades": [
+        "Leitura da caixa de entrada financeira",
+        "Leitura de contratos e do Quadro",
+        "Leitura do extrato e da fatura do cartão",
+        "Escrita na Fila do dono e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono paga o lote pessoalmente, decide cancelar ou rebaixar ferramenta e aprova pagamento de item sem documento de suporte completo."
+    },
+    {
+      "id": "FIN-13",
+      "nome": "Projetar o caixa de 13 semanas",
+      "descricao": "Atualiza semana a semana as entradas previstas, ajustadas pela taxa real de atraso de cada cliente, e as saídas fixas, variáveis, impostos, parcelas, provisões de décimo terceiro e férias quando houver equipe, e a retirada do dono. Compara o saldo projetado com a reserva mínima definida pelo dono e mostra a semana em que o caixa aperta e de onde vem o buraco. Propõe ações em ordem de custo: antecipar cobrança, renegociar vencimento com fornecedor, adiar compra, usar a reserva. Existe porque agência pequena quebra por falta de caixa com lucro no papel. Resultado: projeção no Painel toda segunda e alerta quando o saldo previsto fica abaixo da reserva.",
+      "gatilho": "Toda segunda às 11h, depois da conciliação e do lote de contas a pagar.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Saldo bancário conciliado",
+        "Contas a receber por idade e histórico de atraso por cliente",
+        "Contas a pagar programadas e recorrentes",
+        "Calendário de impostos e provisões",
+        "Reserva mínima definida pelo dono"
+      ],
+      "saidas": [
+        "Projeção de 13 semanas no Painel com saldo semana a semana",
+        "Alerta na Fila do dono quando o saldo projetado fica abaixo da reserva, com ações propostas",
+        "Comparação entre o projetado na semana anterior e o realizado, com o erro medido"
+      ],
+      "capacidades": [
+        "Leitura do extrato, do sistema de cobrança e das contas a pagar",
+        "Planilha ou modelo de projeção",
+        "Escrita no Painel e na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide usar a reserva, antecipar recebíveis, cortar despesa ou adiar a própria retirada."
+    },
+    {
+      "id": "FIN-14",
+      "nome": "Fechar o mês financeiro e apurar as comissões devidas",
+      "descricao": "Concilia todas as contas e o cartão, classifica receitas e despesas no plano de contas gerencial, separa verba de mídia de terceiros e apura o resultado do mês: receita recorrente, receita de projeto, novas contas, cancelamentos, inadimplência, despesa por categoria e resultado contra o orçamento. Explica as três maiores variações. Com o mês conciliado, calcula a comissão de cada parceiro e indicador sobre o que foi efetivamente recebido, conforme a regra combinada, e põe no próximo lote de pagamento com pedido de nota quando couber. Existe porque sem fechamento os números das outras áreas, da margem ao preço, ficam no chute. Resultado: demonstrativo do mês publicado no Painel até o quinto dia útil e demonstrativo de comissões por parceiro.",
+      "gatilho": "Primeiro dia útil de cada mês, com prazo até o quinto dia útil.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Conciliações bancária, do intermediador e do cartão do mês",
+        "Notas emitidas e recebidas",
+        "Orçamento do ano",
+        "Regras de comissão de parceiros e indicações"
+      ],
+      "saidas": [
+        "Demonstrativo de resultado gerencial do mês no Painel com variações explicadas",
+        "Indicadores do mês: receita recorrente, cancelamentos, inadimplência, prazo médio de recebimento",
+        "Demonstrativo de comissões por parceiro e itens incluídos no lote de pagamento",
+        "Lista de lançamentos sem classificação resolvida antes de publicar"
+      ],
+      "capacidades": [
+        "Leitura do extrato, do intermediador e do cartão",
+        "Sistema de cobrança",
+        "Planilha ou sistema gerencial",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide comissão fora da regra combinada e aprova reclassificação que mude o resultado de mês já fechado."
+    },
+    {
+      "id": "FIN-15",
+      "nome": "Apurar a margem por cliente e por linha de serviço",
+      "descricao": "Soma, para cada cliente, a receita líquida de impostos e taxas e desconta o custo de entrega: freelancers e parceiros, ferramentas rateadas, custo de execução dos agentes, horas humanas e do dono, retrabalho, pedidos fora do escopo e urgências fora de hora. Agrupa também por linha de serviço para mostrar o que dá lucro e o que só ocupa capacidade. Existe porque a sensação de que um cliente é bom quase nunca bate com a conta. Resultado: ranking de margem no Painel, lista dos clientes abaixo do piso com a causa e o custo real de entrega por linha, que alimenta a revisão de preços e a revisão da carteira feitas pela direção.",
+      "gatilho": "Fechamento do mês financeiro concluído.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Demonstrativo do mês fechado",
+        "Custo de execução dos agentes por cliente registrado no Diário",
+        "Horas humanas e de freelancers por cliente no Quadro",
+        "Volume de retrabalho e pedidos extras por cliente"
+      ],
+      "saidas": [
+        "Margem por cliente e por linha de serviço no Painel, com evolução de três meses",
+        "Lista de clientes abaixo do piso com causa principal",
+        "Custo real de entrega por oferta, entregue à direção para preço e carteira"
+      ],
+      "capacidades": [
+        "Leitura do Painel financeiro, do Diário e do Quadro",
+        "Planilha ou modelo de rateio",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "FIN-16",
+      "nome": "Enviar a documentação ao contador e programar as guias de impostos",
+      "descricao": "Reúne extratos, notas emitidas e recebidas, planilha de retenções, comprovantes, recibos de freelancers e repasses de mídia, confere se falta algo e envia ao contador no prazo combinado. Responde as pendências que ele levantar. Quando a guia chega, confere o valor contra o faturamento do período e a alíquota esperada, questiona diferença antes de pagar e põe a guia no lote de contas a pagar com folga para o vencimento. Existe porque guia paga errada ou atrasada gera multa e juros que nenhum cliente paga. Resultado: pacote entregue com lista de conferência, guia conferida e paga em dia, com comprovante arquivado.",
+      "gatilho": "Envio até o terceiro dia útil do mês; chegada da guia de imposto; pedido de documento do contador.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Notas emitidas e recebidas do mês",
+        "Extratos e conciliações",
+        "Planilha de retenções",
+        "Calendário de vencimentos fiscais",
+        "Guias enviadas pelo contador"
+      ],
+      "saidas": [
+        "Pacote mensal entregue ao contador com lista de conferência e confirmação de recebimento",
+        "Guia conferida, com diferença questionada por escrito quando houver",
+        "Guia incluída no lote de pagamento antes do vencimento e comprovante arquivado"
+      ],
+      "capacidades": [
+        "Leitura do extrato, do emissor de notas e do sistema de cobrança",
+        "Envio de arquivos ao escritório contábil",
+        "Escrita no lote de contas a pagar e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono paga a guia e decide pagar guia com diferença não explicada pelo contador."
+    },
+    {
+      "id": "FIN-17",
+      "nome": "Planejar a tributação e a retirada do dono",
+      "descricao": "Acompanha o faturamento acumulado de 12 meses contra os limites de faixa do regime tributário e, no Simples Nacional, a relação entre folha (incluindo pró-labore) e receita que define o anexo e a alíquota de serviços. Simula o efeito de ajustar o pró-labore e avisa com antecedência quando a faixa vai mudar. Com o mês fechado e o caixa projetado, calcula quanto o dono pode retirar sem ferir a reserva e as provisões, separando pró-labore de distribuição de lucros. Existe porque a escolha de pró-labore muda o imposto da agência inteira e retirada sem conta esvazia o caixa. Resultado: proposta mensal de retirada e simulação tributária na Fila do dono, para ele decidir com o contador.",
+      "gatilho": "Fechamento do mês financeiro concluído e projeção de caixa da semana atualizada.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Faturamento acumulado de 12 meses",
+        "Folha e pró-labore dos últimos 12 meses",
+        "Demonstrativo do mês fechado",
+        "Projeção de caixa de 13 semanas e reserva mínima"
+      ],
+      "saidas": [
+        "Simulação de alíquota efetiva com o pró-labore atual e com o ajuste sugerido",
+        "Aviso antecipado de mudança de faixa ou de anexo",
+        "Proposta de retirada do mês, com pró-labore e lucros separados, na Fila do dono"
+      ],
+      "capacidades": [
+        "Leitura do Painel financeiro e da projeção de caixa",
+        "Planilha de simulação tributária",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide o pró-labore, a retirada do mês e qualquer mudança de regime ou enquadramento, sempre validada com o contador."
+    },
+    {
+      "id": "FIN-18",
+      "nome": "Cumprir o calendário fiscal e cadastral anual",
+      "descricao": "Monta em janeiro o calendário de obrigações da empresa e acompanha cada uma: declaração anual do regime, informes de rendimentos a parceiros e freelancers pessoa física, renovação de alvará e taxas municipais, renovação do certificado digital (sem o qual nenhuma nota sai), certidões negativas, revisão anual do enquadramento com o contador e provisão de décimo terceiro e férias quando houver equipe. Cobra a contabilidade e o dono no prazo. Existe porque obrigação anual cai em mês em que ninguém lembra, e certificado vencido para o faturamento inteiro. Resultado: cada obrigação cumprida antes do prazo, com protocolo ou comprovante arquivado.",
+      "gatilho": "Janeiro para montar o calendário, com aviso 45 e 15 dias antes de cada prazo.",
+      "cadencia": "anual",
+      "entradas": [
+        "Calendário fiscal do regime e do município",
+        "Validade do certificado digital, do alvará e das certidões",
+        "Lista de pagamentos a pessoas físicas no ano"
+      ],
+      "saidas": [
+        "Calendário anual publicado no Painel com responsável por obrigação",
+        "Protocolo ou comprovante de cada obrigação arquivado",
+        "Certificado digital renovado antes do vencimento, com teste de emissão de nota feito"
+      ],
+      "capacidades": [
+        "Leitura do Painel financeiro",
+        "Consulta pública de certidões e situação cadastral",
+        "Escrita no Painel, no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono faz a validação de identidade da renovação do certificado digital, assina as declarações e paga taxas e guias."
+    },
+    {
+      "id": "FIN-19",
+      "nome": "Repassar ao cliente os custos de terceiros cobrados por uso",
+      "descricao": "Além da verba de mídia (FIN-11), a operação gera custos variáveis que pertencem a cada cliente: conversas pagas da API oficial do WhatsApp, licença do CRM e de ferramentas contratadas para ele, créditos de geração de imagem e vídeo, diárias de captação, talentos, gráfica e impulsionamentos avulsos. No fechamento do mês apura o consumo de cada cliente nas faturas dos provedores, aplica a regra do contrato (incluso até um limite, repasse sem taxa ou com taxa de gestão), monta o demonstrativo com os comprovantes e lança o valor na cobrança do ciclo seguinte. Existe porque, sem isso, custo de cliente vira margem perdida ou cobrança contestada por falta de prova. Resultado: demonstrativo de repasse por cliente conferido contra as faturas e incluído na cobrança, com as exceções levadas à Fila do dono.",
+      "gatilho": "Fechamento do mês, depois que as faturas dos provedores chegam e o FIN-12 confere; também quando um custo avulso de cliente é aprovado no meio do mês.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Faturas dos provedores com consumo detalhado por conta, número ou projeto",
+        "Regra de repasse de cada contrato (limite incluso, taxa de gestão, teto de gasto aprovado)",
+        "Aprovações do cliente para custos avulsos de produção",
+        "Mapa de qual conta, número ou licença pertence a qual cliente"
+      ],
+      "saidas": [
+        "Demonstrativo de repasse por cliente com cada linha ligada ao comprovante",
+        "Valor de repasse lançado na cobrança do ciclo seguinte (FIN-02)",
+        "Lista de custos sem dono identificado ou acima do teto aprovado, na Fila do dono"
+      ],
+      "capacidades": [
+        "Leitura das faturas e painéis de consumo dos provedores",
+        "Leitura do Dossiê do cliente e dos contratos",
+        "Escrita no cadastro de cobrança e no Painel financeiro",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide se absorve ou cobra um custo fora da regra do contrato ou acima do teto que o cliente aprovou."
+    },
+    {
+      "id": "FIN-20",
+      "nome": "Apurar a remuneração variável sobre o resultado do cliente",
+      "descricao": "Calcula o que a agência tem a receber nos contratos com parte variável: percentual sobre o faturamento de um lançamento, bônus por meta batida, valor por lead qualificado ou por venda. Coleta o relatório oficial da plataforma de venda ou o relatório do cliente, desconta reembolsos, estornos e chargebacks pela regra do contrato, respeita a janela de garantia antes de considerar a venda definitiva, monta o demonstrativo e envia para o aceite do cliente. Só depois do aceite inclui o valor na cobrança. Existe porque variável cobrado sem base conferida vira briga, e variável esquecido é receita que some. Resultado: demonstrativo aceito pelo cliente e cobrança emitida, com qualquer divergência tratada antes de faturar.",
+      "gatilho": "Fim da janela de garantia de cada lançamento e fechamento do mês dos contratos com parte variável.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cláusula de remuneração variável do contrato (base, percentual, meta, janela de garantia, teto)",
+        "Relatório oficial de vendas, reembolsos e estornos da plataforma ou do cliente",
+        "Registro de leads e vendas atribuídos no CRM e no Painel"
+      ],
+      "saidas": [
+        "Demonstrativo de remuneração variável com memória de cálculo e fontes",
+        "Aceite do cliente registrado com data",
+        "Cobrança do variável emitida pelo FIN-02 ou FIN-04",
+        "Divergência registrada com proposta de acerto quando o cliente contesta"
+      ],
+      "capacidades": [
+        "Leitura de relatórios de plataformas de venda e de pagamento",
+        "Leitura do Painel, do CRM e dos contratos",
+        "Envio de demonstrativo ao contato financeiro pelo canal aprovado",
+        "Escrita no cadastro de cobrança e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova o acordo quando o cliente contesta o cálculo ou quando o valor passa do limite escrito no Manual."
+    },
+    {
+      "id": "FIN-21",
+      "nome": "Renegociar custos e taxas dos fornecedores da própria agência",
+      "descricao": "Compara e renegocia o que a agência paga para funcionar: planos de ferramentas (mensal ou anual, faixa de uso, número de usuários), taxas do intermediador de pagamento e do banco, tarifas de Pix, boleto e cartão, honorários do contador e seguros. Levanta o gasto dos últimos 12 meses, pesquisa preço de mercado e alternativas, calcula a economia anual e redige o pedido de desconto ou a proposta de troca. Usa os achados do TEC-02 (ferramenta sem uso) e do FIN-12 (aumento de preço), mas é aqui que a negociação acontece. Freelancers e parceiros de produção seguem no PES-15. Existe porque custo fixo sobe em silêncio e ninguém pede desconto. Resultado: lista de economias com valor anual de cada uma e pedido ou proposta já redigidos, para o dono só dizer sim e assinar quando precisar.",
+      "gatilho": "Todo trimestre e 60 dias antes de cada renovação anual de contrato com fornecedor.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Inventário de ferramentas e contratos de fornecedores com data de renovação",
+        "Gasto por fornecedor nos últimos 12 meses (FIN-14)",
+        "Taxas efetivas pagas por meio de recebimento (FIN-06)",
+        "Achados de uso do TEC-02 e alertas de preço do FIN-12",
+        "Preços públicos e propostas de alternativas"
+      ],
+      "saidas": [
+        "Lista de oportunidades com economia anual estimada e risco da troca",
+        "Pedido de desconto ou proposta de troca redigido para cada item",
+        "Resultado de cada negociação registrado, com novo preço e data de vigência"
+      ],
+      "capacidades": [
+        "Leitura do Painel financeiro e do inventário de ferramentas",
+        "Pesquisa na web de preços e alternativas",
+        "Envio de e-mail a fornecedor pelo canal aprovado",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova troca de fornecedor, mudança de plano que muda o valor do contrato e assina o que exigir assinatura."
+    },
+    {
+      "id": "FIN-22",
+      "nome": "Capturar comprovantes de despesas pagas pelo dono fora do fluxo",
+      "descricao": "Registra o gasto da agência que o dono paga na rua com cartão pessoal, Pix próprio ou dinheiro: deslocamento até cliente, almoço de negócio, compra emergencial de chip ou equipamento, taxa de cartório. Recebe a foto do comprovante ou o áudio do dono, extrai data, valor, fornecedor e motivo, pede a nota fiscal ao estabelecimento quando falta, classifica no plano de contas e liga a despesa ao cliente quando for custo de entrega. Faz uma varredura semanal do extrato pessoal só quando o dono autorizar compartilhá-lo e aponta gasto da agência sem comprovante. Existe porque despesa sem documento não deduz, some da margem e obriga o dono a juntar papel à mão. Resultado: cada despesa classificada com comprovante anexado, reembolso ao dono incluído no próximo lote de pagamentos (FIN-12) e documentação pronta para o contador.",
+      "gatilho": "Quando o dono manda foto, arquivo ou áudio de um gasto; varredura semanal do extrato pessoal autorizado.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Foto ou arquivo do comprovante, ou áudio do dono descrevendo o gasto",
+        "Extrato pessoal que o dono autorizou compartilhar",
+        "Plano de contas gerencial e regra de reembolso do Manual"
+      ],
+      "saidas": [
+        "Despesa lançada e classificada com comprovante anexado",
+        "Reembolso ao dono incluído no lote de contas a pagar",
+        "Lista semanal de gastos sem comprovante para o dono completar",
+        "Documentação do mês entregue ao contador pelo FIN-16"
+      ],
+      "capacidades": [
+        "Leitura de imagem e transcrição de áudio",
+        "Leitura do extrato pessoal compartilhado, só leitura",
+        "Escrita no Painel financeiro e no lote de contas a pagar",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "O dono confirma se um gasto duvidoso é da agência ou pessoal e faz o pagamento do reembolso."
+    },
+    {
+      "id": "FIN-23",
+      "nome": "Blindar a cobrança contra golpe em nome da agência",
+      "descricao": "Impede que cliente pague a golpista que manda boleto ou Pix falso em nome da agência (o TEC-10 cuida da fraude que chega à agência; este cuida da que chega ao cliente). Comunica a cada cliente na entrada e uma vez por ano o canal oficial de cobrança: de onde a cobrança sai, nome do recebedor, chave Pix e banco, e o aviso de que isso nunca muda por mensagem. Dá ao cliente um jeito rápido de confirmar se uma cobrança é verdadeira, com resposta em poucos minutos no horário comercial. Quando um cliente relata cobrança suspeita, confere contra o cadastro, confirma o golpe, avisa os demais clientes, orienta o registro de ocorrência e aciona o banco emissor do boleto ou da chave. Existe porque o golpe usa o nome da agência e o prejuízo cai na relação com o cliente. Resultado: nenhum cliente pagando a golpista sem ter recebido o alerta, e cada tentativa registrada com o aviso enviado e o protocolo no banco.",
+      "gatilho": "Entrada de cliente novo, envio anual do aviso e relato de cobrança suspeita por cliente ou alerta do TEC-10.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dados oficiais de recebimento da agência (recebedor, banco, chave Pix, remetente das cobranças)",
+        "Lista de contatos financeiros dos clientes",
+        "Cópia da cobrança suspeita enviada pelo cliente"
+      ],
+      "saidas": [
+        "Aviso do canal oficial enviado a cada cliente, com data registrada no Dossiê",
+        "Resposta de confirmação ao cliente sobre a cobrança suspeita",
+        "Alerta aos demais clientes quando o golpe é confirmado",
+        "Ocorrência registrada com protocolo do banco e orientação dada ao cliente"
+      ],
+      "capacidades": [
+        "Leitura do cadastro de cobrança e das cobranças emitidas",
+        "Envio de mensagem ao contato financeiro pelo canal aprovado",
+        "Escrita no Dossiê do cliente, no Diário e no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova o texto do alerta em massa aos clientes e é ele quem fala com o banco quando o contato exige o titular da conta."
+    }
+  ]
+}

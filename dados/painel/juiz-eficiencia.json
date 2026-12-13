@@ -1,0 +1,45 @@
+{
+  "notas": [
+    {
+      "desenho": 1,
+      "nota": 3,
+      "justificativa": "São 51 papéis, 12 deles chefes que só distribuem fila e cobram prazo, e com 6 papéis por cliente a carteira de 25 passa de 190 instâncias. Um post simples cruza Planejamento, Conteúdo, Criação, Operações, Jurídico e Atendimento, com escalada em quatro degraus. Há sobreposição explícita: Chefe de Operações e Coordenador geral cobram as mesmas filas, e o Chefe de Dados ainda confere número que já tem revisor. O próprio desenho admite que a camada de chefes consome execução sem entregar nada ao cliente."
+    },
+    {
+      "desenho": 2,
+      "nota": 6,
+      "justificativa": "A célula reduz passagem no que é rotina do cliente (pauta, operação de mídia, lead) e o estúdio compartilhado evita replicar ofícios caros como vídeo, web e rastreamento. O custo aparece no outro lado: 5 papéis por cliente dão cerca de 125 instâncias, e um estrategista dedicado por cliente é desperdício para PME de contrato pequeno. O Coordenador do estúdio é mais um degrau entre a célula e o especialista, e o próprio desenho reconhece que o coordenador geral não dá conta de 25 gerentes de conta."
+    },
+    {
+      "desenho": 3,
+      "nota": 5.5,
+      "justificativa": "Escala bem em instâncias (só 4 papéis por cliente) e traz controle de fluxo de verdade: limite de trabalho em andamento, puxada e via expressa com cota. Mas são 37 papéis e oito estações, e a separação entre Montador de campanhas e Operador de mídia, e entre Construtor e Expedidor, cria passagens que não compram segurança proporcional ao atraso. Triador, Controlador de fluxo e Diretor de criação somam três camadas de coordenação para um trabalho que muitas vezes é um post."
+    },
+    {
+      "desenho": 4,
+      "nota": 7,
+      "justificativa": "É o único que trata coordenação como custo: 11 fichas, quatro agentes do plano à publicação e no máximo três degraus até o dono, com separação só onde a segurança exige. Não ganha nota mais alta porque, com 25 clientes, o A05 vira um generalista pesado demais (texto, design, vídeo e social no mesmo contexto) e o A09 junta qualidade e conformidade num juiz só. O A04 também mede o resultado do próprio plano, o que enfraquece a independência que ele promete. A base está certa, mas precisa de duas ou três divisões pontuais."
+    },
+    {
+      "desenho": 5,
+      "nota": 4,
+      "justificativa": "A ideia de travar permissão na ferramenta é excelente, mas o organograma pesa demais: 16 papéis por cliente passam de 400 instâncias, com três vigias replicados por cliente quando um vigia por domínio cobriria a carteira inteira. Cada otimização diária de mídia vira ordem escrita, revisão e aplicação por outro agente, o que deixa lento justamente o trabalho que precisa ser rápido. As quatro portas fixas valem para risco alto e são excesso para peça de baixo risco."
+    },
+    {
+      "desenho": 6,
+      "nota": 4.5,
+      "justificativa": "Acordar especialista só quando há cartão é a escolha certa de custo, e a disciplina de alertas (gravidade, deduplicação, confirmação de que o sinal normalizou) é a melhor do painel. Só que são 46 papéis e 22 por cliente, inclusive quatro revisores por cliente, o que leva a mais de 570 instâncias. Oito sentinelas mais Despachante e Plantonista formam uma camada de vigilância maior que muita linha de entrega, e o Sentinela de Prazos repete o que o próprio Quadro já faz."
+    }
+  ],
+  "melhor": 4,
+  "enxertos": [
+    "Desenho 4, base enxuta de generalistas com separação só onde a segurança obriga: usar como esqueleto do organograma final, dividindo primeiro o A05 pela edição de vídeo (o próprio desenho aponta) e separando conformidade de qualidade no A09. Vale porque mantém poucas passagens e poucas fichas para montar.",
+    "Desenho 5, Guardião de acessos e limites gravando tetos nas próprias plataformas (gasto por conta, envios por dia, escrita só para um executor por sistema): a trava continua valendo com agente parado ou enganado, sem custar nenhuma coordenação extra.",
+    "Desenho 6, especialista que só roda quando há cartão, com gravidade S1 a S4 e prazo por nível, mais junção de alertas da mesma causa num incidente único: corta execução ociosa e evita tempestade de alarme falso.",
+    "Desenho 6, laço fechado pelo sentinela que abriu o sinal: o cartão só fecha quando ele confirma que o indicador normalizou. É evidência de pronto sem criar agente novo.",
+    "Desenho 3, limite de trabalho em andamento, puxada pela estação seguinte e via expressa com cota (no máximo duas urgências por cliente por semana), com direito de recusar cartão de contrato incompleto: controla retrabalho e urgência falsa com regra, não com mais coordenador.",
+    "Desenho 2, instrução única por papel e só o Dossiê variando, com instância por cliente criada apenas para o que o contrato compra (atendente de leads só sob contrato) e dormindo entre gatilhos: mantém o custo proporcional à receita do cliente.",
+    "Desenho 3, Diagnosticador único servindo tanto ao diagnóstico de venda quanto ao diagnóstico de implantação: um agente atende dois fluxos e o cliente novo não é diagnosticado duas vezes.",
+    "Desenhos 4 e 3, revisão proporcional ao risco: biblioteca de respostas e modelos já aprovados (desenho 4) e amostragem para peça de baixo risco (desenho 3), deixando revisão integral só para mídia, conformidade e o que sai com dinheiro. Tira o revisor do papel de gargalo único."
+  ]
+}

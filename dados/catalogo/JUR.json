@@ -1,0 +1,537 @@
+{
+  "area": "JUR",
+  "nome": "Jurídico, contratos e conformidade",
+  "processos": [
+    {
+      "id": "JUR-01",
+      "nome": "Mapear as restrições legais do segmento e conferir o registro profissional do cliente",
+      "descricao": "Quando o lead é de segmento com regra própria (medicina, odontologia, psicologia, nutrição, fisioterapia, estética, advocacia, contabilidade, imóveis, crédito, alimentos, suplementos, bebida alcoólica, cursos com promessa de renda), levanta o que a norma do conselho, o Código de Defesa do Consumidor, o código de autorregulamentação publicitária e as políticas das plataformas proíbem ou condicionam: promessa de resultado, antes e depois, preço e desconto em saúde, depoimento de paciente, título de especialista, sensacionalismo, captação de clientela. Confere na consulta pública do conselho se o registro do profissional está ativo e se a especialidade que ele quer anunciar está registrada. Existe para que a proposta não venda o que não pode ser anunciado e para que o cliente não seja punido por anúncio feito pela agência. Resultado: ficha de restrições do cliente, com o que é proibido, o que é permitido com condição e o registro conferido, que entra na proposta e depois no Dossiê do cliente.",
+      "gatilho": "Lead qualificado marcado como segmento regulado, cliente ativo que pede serviço ou especialidade nova, ou profissional novo do cliente que vai aparecer nos anúncios.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Ramo, profissão e cidade do lead ou cliente",
+        "Nome e número de registro no conselho de cada profissional que será anunciado",
+        "Serviços e ofertas que o cliente quer divulgar",
+        "Matriz de restrições por segmento do Manual"
+      ],
+      "saidas": [
+        "Ficha de restrições do cliente com proibições, condições e fonte de cada regra",
+        "Print ou registro da consulta ao conselho com data, situação do registro e especialidades",
+        "Alerta no Quadro para vendas quando algo do que o lead pediu não pode ser oferecido"
+      ],
+      "capacidades": [
+        "Consulta pública aos cadastros dos conselhos profissionais",
+        "Leitura da matriz de restrições do Manual",
+        "Leitura e escrita no Dossiê do cliente",
+        "Escrita no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide se aceita cliente com registro irregular, especialidade não registrada ou oferta que a norma não permite anunciar."
+    },
+    {
+      "id": "JUR-02",
+      "nome": "Redigir a minuta do contrato e negociar as cláusulas",
+      "descricao": "A partir da proposta aceita, preenche o modelo vigente com partes, escopo por serviço e quantidade, o que não está incluído, valores, forma e dia de pagamento, vigência, fidelidade, aviso prévio, multa, índice e data de reajuste, verba de mídia paga direto pelo cliente na plataforma e fora da responsabilidade da agência, ausência de garantia de resultado, prazo e regra de aprovação de peças, propriedade das peças e dos arquivos, titularidade dos ativos digitais no nome do cliente, confidencialidade, foro e o anexo de tratamento de dados (cliente controlador, agência operadora, dados tratados, finalidade, prazo, suboperadores e aviso de incidente). Quando o cliente devolve com pedido de mudança ou manda o contrato dele, compara cláusula por cláusula com o modelo e classifica cada desvio como aceitável, aceitável com ajuste ou fora da alçada. Um revisor que não redigiu confere a minuta contra a proposta aceita. Resultado: minuta idêntica à proposta, com desvios do modelo marcados, pronta para o dono liberar.",
+      "gatilho": "Pedido de contrato aberto por vendas no aceite da proposta, ou contraproposta de cláusula recebida do cliente.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Proposta aceita na versão final e registro da negociação",
+        "Dados cadastrais da empresa contratante e do representante",
+        "Ficha de restrições do cliente",
+        "Modelo de contrato e anexo de dados vigentes do Manual",
+        "Contrato ou pedido de alteração enviado pelo cliente, quando houver"
+      ],
+      "saidas": [
+        "Minuta de contrato com anexo de tratamento de dados",
+        "Quadro comparativo de desvios em relação ao modelo, cada um com classificação e recomendação",
+        "Checklist de conferência contra a proposta assinado pelo revisor",
+        "Item na Fila do dono para liberar a minuta"
+      ],
+      "capacidades": [
+        "Editor de documentos com modelos e comparação de versões",
+        "Leitura do registro de vendas e da proposta",
+        "Leitura e escrita no Dossiê do cliente",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono libera toda minuta antes do envio e decide sobre qualquer cláusula fora do modelo, desconto de multa, mudança de foro ou limite de responsabilidade."
+    },
+    {
+      "id": "JUR-03",
+      "nome": "Coletar as assinaturas, conferir os poderes e arquivar o contrato",
+      "descricao": "Envia a minuta liberada pela plataforma de assinatura eletrônica, confere no cadastro público do CNPJ e no contrato social se quem assina tem poder para obrigar a empresa, cobra quem não assinou em 24, 48 e 72 horas, e arquiva a via final com o certificado de assinatura. Lança no Dossiê do cliente e na agenda de contratos as datas de início, fim de vigência, janela de aviso prévio, reajuste e fim de fidelidade, e avisa financeiro e onboarding. Existe porque trabalho iniciado sem contrato assinado é o caminho mais curto para calote e briga de escopo. Resultado: contrato assinado por todas as partes antes do primeiro dia de trabalho, com datas lançadas e áreas avisadas.",
+      "gatilho": "Minuta liberada pelo dono na Fila do dono.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Minuta liberada",
+        "Nome, e-mail e WhatsApp dos signatários",
+        "Consulta pública do CNPJ e quadro societário"
+      ],
+      "saidas": [
+        "Contrato assinado com certificado de assinatura arquivado no repositório de contratos",
+        "Datas-chave lançadas no Dossiê do cliente e na agenda de contratos",
+        "Aviso no Quadro para financeiro e onboarding com o link do contrato",
+        "Registro da conferência de poderes do signatário"
+      ],
+      "capacidades": [
+        "Plataforma de assinatura eletrônica (envio, lembrete e consulta de status)",
+        "Consulta pública de CNPJ e quadro societário",
+        "Repositório de documentos com controle de versão",
+        "Agenda de prazos contratuais",
+        "Envio de e-mail e WhatsApp da agência"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono assina pela agência e decide se o trabalho começa antes da assinatura do cliente quando houver atraso."
+    },
+    {
+      "id": "JUR-04",
+      "nome": "Formalizar contratos com freelancers, fornecedores e parceiros",
+      "descricao": "Prepara o contrato de quem presta serviço para a agência ou recebe por indicação: freelancer de edição, design, captação, locução e modelo, fornecedor de ferramenta, parceiro de indicação. Garante cessão dos direitos patrimoniais das peças para a agência repassar ao cliente, confidencialidade, proibição de usar dados e materiais de clientes fora da entrega, cláusula de suboperador de dados, pagamento por entrega e independência na forma de trabalho para não caracterizar vínculo de emprego. Para ferramentas, lê os termos de uso e a política de dados antes da contratação e registra onde os dados ficam guardados. Resultado: ninguém de fora toca em material ou dado de cliente sem contrato e termo de confidencialidade assinados.",
+      "gatilho": "Contratação de freelancer, fornecedor ou ferramenta nova aprovada, ou acordo de parceria de indicação fechado.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido de contratação com escopo, valor e prazo",
+        "Dados cadastrais do prestador",
+        "Termos de uso e política de dados da ferramenta, quando for o caso",
+        "Modelos de contrato de prestação, confidencialidade e parceria do Manual"
+      ],
+      "saidas": [
+        "Contrato de prestação ou parceria assinado e arquivado",
+        "Termo de confidencialidade e de suboperador assinado",
+        "Ficha da ferramenta com país de armazenamento, uso dos dados para treino e prazo de exclusão",
+        "Entrada na lista de suboperadores"
+      ],
+      "capacidades": [
+        "Editor de documentos com modelos",
+        "Plataforma de assinatura eletrônica",
+        "Repositório de documentos com controle de versão",
+        "Pesquisa na web em termos de uso e políticas públicas de fornecedores"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova contratação de ferramenta que guarda dado pessoal fora do país ou usa dado para treinar modelo, e qualquer contrato de parceria com comissão."
+    },
+    {
+      "id": "JUR-05",
+      "nome": "Redigir a política de privacidade e os textos de consentimento de sites e formulários",
+      "descricao": "Para cada site, landing page, formulário de lead, formulário instantâneo de anúncio e entrada de WhatsApp que a agência monta para o cliente ou para si, escreve o aviso de finalidade junto ao campo, o texto de consentimento para receber mensagens, a política de privacidade com controlador, contato do encarregado, dados coletados, finalidade, compartilhamento, prazo de guarda e direitos do titular, e o aviso de cookies coerente com as tags e pixels instalados. Confere se não há caixa já marcada nem pedido de dado que a finalidade não justifica (CPF em formulário de orçamento, dado de saúde sem necessidade). Resultado: página publicada só com política, aviso e consentimento conferidos, e versão registrada com data.",
+      "gatilho": "Página, formulário ou automação de captação nova ou alterada entra em revisão antes de publicar.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Link ou rascunho da página e lista de campos do formulário",
+        "Lista de pixels, tags e ferramentas que recebem os dados",
+        "Dados do controlador e contato do encarregado do cliente",
+        "Modelos de política e consentimento do Manual"
+      ],
+      "saidas": [
+        "Política de privacidade e aviso de cookies prontos para publicar",
+        "Textos de finalidade e consentimento por formulário",
+        "Lista de ajustes pedidos no formulário, quando houver campo excessivo ou caixa pré-marcada",
+        "Versão registrada no Dossiê do cliente com data e link"
+      ],
+      "capacidades": [
+        "Leitura de páginas publicadas e rascunhos",
+        "Editor de documentos com modelos",
+        "Leitura do inventário de tags e pixels",
+        "Escrita no Quadro e no Dossiê do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "JUR-06",
+      "nome": "Coletar e controlar as autorizações de imagem, voz, depoimento e uso de case",
+      "descricao": "Antes de captação ou de publicar peça com pessoa identificável, colhe o termo de quem aparece (sócio, funcionário, paciente, cliente final, modelo, criança com assinatura do responsável), com finalidade, canais, uso em anúncio pago, prazo e possibilidade de revogação. Inclui autorização específica quando a voz ou a imagem for usada para gerar conteúdo com IA, e autorização do cliente para a agência usar nome, marca, depoimento e números dele como case. Liga cada autorização às peças que a usam e avisa 30 dias antes do vencimento. Quando alguém revoga, lista as peças no ar e pede a retirada. Resultado: toda peça publicada aponta para uma autorização válida, e nenhuma revogação fica sem retirada.",
+      "gatilho": "Captação agendada, depoimento recebido, peça com pessoa identificável entrando em revisão, pedido de case pelo marketing da agência, ou revogação recebida.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pauta da captação ou peça com pessoas identificáveis",
+        "Nome e contato de quem aparece e do responsável legal quando for menor",
+        "Modelos de termo de imagem, voz, depoimento e case do Manual",
+        "Lista de peças publicadas por cliente"
+      ],
+      "saidas": [
+        "Termos assinados arquivados e ligados às peças no Quadro",
+        "Registro de validade de cada autorização com alerta 30 dias antes",
+        "Lista de peças a retirar quando há revogação ou vencimento, com prazo"
+      ],
+      "capacidades": [
+        "Plataforma de assinatura eletrônica com assinatura por celular",
+        "Repositório de documentos com controle de versão",
+        "Leitura do Quadro e da lista de peças publicadas",
+        "Envio de WhatsApp da agência"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "JUR-07",
+      "nome": "Emitir parecer de conformidade sobre peça, ação promocional ou material sensível",
+      "descricao": "Recebe a peça que a revisão de criação marcou como dúvida, toda peça de cliente de profissão regulamentada antes de anunciar, todo sorteio, concurso ou vale-brinde que o cliente quer rodar nas redes, e o material comercial da própria agência que cita resultado de cliente. Confere contra a ficha de restrições do cliente, a norma do conselho, o Código de Defesa do Consumidor, a autorregulamentação publicitária, a lei de promoções comerciais (que pede autorização federal prévia para sorteio e regulamento publicado) e a política da plataforma. Devolve liberado, liberado com ajuste com o trecho e a regra citados, ou barrado com o motivo e uma alternativa permitida escrita em linguagem simples para o atendimento explicar ao cliente. Resultado: parecer anexado ao cartão em até quatro horas úteis, e nenhuma peça regulada vai ao ar sem ele.",
+      "gatilho": "Cartão de peça ou ação entra no Quadro com marca de conformidade, vindo da revisão de criação, da mídia, do conteúdo ou do marketing da agência.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Peça final (texto, imagem, vídeo e legenda) ou descrição da ação promocional",
+        "Ficha de restrições do cliente",
+        "Matriz de restrições por segmento do Manual",
+        "Autorizações de imagem e depoimento ligadas à peça"
+      ],
+      "saidas": [
+        "Parecer com resultado, regra citada e trecho a ajustar, anexado ao cartão",
+        "Alternativa permitida redigida para o atendimento enviar ao cliente",
+        "Para sorteio, regulamento e lista do que falta para pedir a autorização, ou recomendação de trocar por ação sem sorteio"
+      ],
+      "capacidades": [
+        "Leitura de peças no Quadro (texto, imagem e vídeo)",
+        "Leitura da matriz de restrições e do Dossiê do cliente",
+        "Pesquisa na web em fontes oficiais",
+        "Escrita no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide quando o cliente insiste em publicar peça barrada, assumindo o risco por escrito, ou quando a agência deve recusar a execução."
+    },
+    {
+      "id": "JUR-08",
+      "nome": "Emitir aditivo em mudança de escopo, preço, prazo ou pausa",
+      "descricao": "Transforma em aditivo escrito toda mudança combinada em conversa ou reunião: serviço novo ou retirado, quantidade de peças, valor, desconto temporário, troca de vencimento, pausa do contrato, mudança de razão social ou de signatário. Confere se a mudança altera o anexo de dados (serviço novo que trata dado pessoal novo) e se o desconto tem data para acabar. Depois da assinatura, avisa financeiro com a data exata em que a cobrança muda e atualiza o Dossiê e a agenda de contratos. Existe porque escopo combinado no WhatsApp e nunca formalizado vira trabalho de graça ou cobrança contestada. Resultado: aditivo assinado e cobrança ajustada a partir da data certa.",
+      "gatilho": "Mudança aceita pelo cliente e aprovada pelo dono, registrada pelo atendimento ou por vendas.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Contrato vigente e aditivos anteriores",
+        "Registro da mudança combinada com data e quem aprovou",
+        "Modelo de aditivo do Manual"
+      ],
+      "saidas": [
+        "Aditivo assinado e arquivado junto ao contrato",
+        "Aviso ao financeiro com valor novo e data de início",
+        "Dossiê do cliente e agenda de contratos atualizados"
+      ],
+      "capacidades": [
+        "Editor de documentos com modelos",
+        "Plataforma de assinatura eletrônica",
+        "Repositório de documentos com controle de versão",
+        "Escrita no Quadro e no Dossiê do cliente"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono libera o aditivo antes do envio quando ele reduz valor, dá desconto ou muda multa e fidelidade."
+    },
+    {
+      "id": "JUR-09",
+      "nome": "Vigiar a vigência, o aviso prévio e o reajuste dos contratos",
+      "descricao": "Toda semana lê a agenda de todos os contratos, de clientes e de fornecedores, e olha os próximos 90 dias: fim de vigência, renovação automática, abertura e fechamento da janela de aviso prévio, data de reajuste anual com o índice acumulado do período, fim de desconto promocional e fim de fidelidade. Monta para cada caso a recomendação (renovar, reajustar, renegociar ou deixar vencer) com o valor calculado. Também confere se há cliente atendido sem contrato vigente ou com contrato vencido e trabalho em andamento. Resultado: aviso com 60 e 30 dias de antecedência e nenhum vencimento, reajuste ou renovação de fornecedor descoberto em cima da hora.",
+      "gatilho": "Toda segunda às 8h, sobre a agenda de contratos.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Agenda de contratos com datas-chave",
+        "Índice de reajuste previsto em cada contrato e valor acumulado do período",
+        "Lista de clientes ativos e de fornecedores pagos"
+      ],
+      "saidas": [
+        "Lista semanal de eventos contratuais dos próximos 90 dias",
+        "Proposta de reajuste ou renovação com valor calculado, 60 dias antes, para o atendimento e o dono",
+        "Alerta de cliente ativo sem contrato vigente"
+      ],
+      "capacidades": [
+        "Leitura da agenda de contratos e do repositório",
+        "Consulta pública de índices de preços",
+        "Leitura da lista de clientes ativos e de contas a pagar",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide se aplica o reajuste cheio, parcial ou nenhum, e se renova ou cancela contrato de fornecedor."
+    },
+    {
+      "id": "JUR-10",
+      "nome": "Formalizar o distrato e o encerramento do contrato",
+      "descricao": "Quando o cliente cancela ou a agência decide encerrar, calcula pelo contrato a data final com o aviso prévio, a multa devida ou dispensada e os valores em aberto, e redige o termo de encerramento com quitação, entrega dos arquivos combinados, remoção da agência de todas as contas, páginas e ferramentas do cliente, devolução ou eliminação dos dados pessoais tratados como operadora e o destino do uso do case. Acompanha a lista de encerramento até cada item ter evidência. Resultado: distrato assinado e lista de encerramento cumprida, com print da remoção de acessos e termo de eliminação ou devolução de dados.",
+      "gatilho": "Pedido de cancelamento registrado pelo atendimento ou decisão do dono de encerrar o contrato.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Contrato, aditivos e histórico de pagamentos",
+        "Pedido de cancelamento com data em que chegou",
+        "Mapa de ativos e acessos do cliente",
+        "Lista de bases e arquivos com dado pessoal do cliente"
+      ],
+      "saidas": [
+        "Cálculo de data final, multa e saldo conferido",
+        "Termo de distrato assinado",
+        "Lista de encerramento com evidência por item",
+        "Termo de devolução ou eliminação de dados"
+      ],
+      "capacidades": [
+        "Editor de documentos com modelos",
+        "Plataforma de assinatura eletrônica",
+        "Leitura do Dossiê, do mapa de ativos e do financeiro",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide se cobra ou dispensa a multa, aprova o termo antes do envio e aprova a eliminação definitiva dos dados."
+    },
+    {
+      "id": "JUR-11",
+      "nome": "Atender pedido de titular de dados dentro do prazo",
+      "descricao": "Recebe pedido de confirmação, acesso, correção, portabilidade, exclusão ou oposição feito por qualquer pessoa em qualquer canal da agência, ou repassado pelo CRM ou por um cliente. Registra a data de chegada, confirma a identidade sem pedir mais dado do que o necessário, descobre se a agência é controladora (dados da própria agência) ou operadora (dados do cliente), localiza os dados em todas as ferramentas e prepara a resposta. Quando a agência é operadora, encaminha ao cliente controlador no mesmo dia com o levantamento pronto. Conta o prazo legal todo dia, inclusive fim de semana, e escala três dias antes do fim. Resultado: pedido respondido em até 15 dias com protocolo, e exclusão executada só depois da aprovação.",
+      "gatilho": "Pedido de titular recebido por e-mail, WhatsApp, formulário, rede social ou repasse de cliente; contagem diária do prazo às 9h.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Mensagem do pedido com data e canal",
+        "Registro de operações de tratamento",
+        "Acesso de leitura às bases de leads, CRM, planilhas e ferramentas"
+      ],
+      "saidas": [
+        "Protocolo do pedido com data e prazo",
+        "Levantamento de onde estão os dados da pessoa",
+        "Minuta de resposta ao titular ou encaminhamento ao cliente controlador",
+        "Registro do que foi feito e de quando foi respondido"
+      ],
+      "capacidades": [
+        "Leitura das caixas de entrada e canais da agência",
+        "Busca nas bases de leads, CRM e planilhas",
+        "Envio de e-mail da agência",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova a resposta final e toda exclusão definitiva de dado."
+    },
+    {
+      "id": "JUR-12",
+      "nome": "Responder a incidente de segurança com dados pessoais",
+      "descricao": "Diante de lista de leads enviada ao grupo errado, planilha com link público, acesso indevido a conta, celular perdido com conversas de clientes ou vazamento em ferramenta, segue o roteiro do Manual: pede a contenção imediata à tecnologia (fechar link, trocar acesso, revogar sessão), levanta que dados, de quantas pessoas e de qual cliente foram expostos, avalia se há risco ou dano relevante, avisa o cliente controlador e prepara as minutas de comunicação à autoridade e aos titulares dentro do prazo da norma da autoridade nacional, hoje de três dias úteis. Aciona o Plantão a qualquer hora. Resultado: relatório do incidente com linha do tempo, dados afetados, decisão do dono, comunicações feitas e medidas para não repetir.",
+      "gatilho": "Suspeita ou confirmação de exposição de dado pessoal, em qualquer dia e horário.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Relato da suspeita com hora, canal e o que foi visto",
+        "Registro de operações de tratamento",
+        "Contatos dos clientes controladores",
+        "Roteiro de incidente do Manual"
+      ],
+      "saidas": [
+        "Pedido de contenção registrado com hora e evidência",
+        "Avaliação de risco com dados e pessoas afetadas",
+        "Aviso ao cliente controlador e minutas de comunicação à autoridade e aos titulares",
+        "Relatório final do incidente com medidas corretivas e responsáveis"
+      ],
+      "capacidades": [
+        "Plantão para alerta urgente ao dono",
+        "Leitura dos registros de acesso das ferramentas",
+        "Editor de documentos com modelos",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide se comunica à autoridade e aos titulares, aprova o texto e fala pessoalmente com o cliente afetado."
+    },
+    {
+      "id": "JUR-13",
+      "nome": "Conduzir disputas e notificações, recebidas ou enviadas",
+      "descricao": "Abre um caso para cada notificação extrajudicial, reclamação em órgão de defesa do consumidor ou site de reclamação, denúncia em conselho profissional contra peça de cliente, aviso de violação de direito autoral ou de marca nas plataformas, citação judicial, e para cada notificação que a agência precisa enviar (cliente inadimplente depois que a régua de cobrança acabou, cópia de material da agência, uso indevido da marca). Preserva as provas com data, junta contrato, conversas e peças, calcula o prazo de resposta, redige a minuta e indica quando acionar advogado externo. Avisos de remoção e citações com prazo curto disparam o Plantão mesmo de madrugada e no fim de semana. Resultado: cada caso com prazo, provas, minuta e decisão do dono, sem prazo perdido.",
+      "gatilho": "Documento formal, aviso de plataforma ou reclamação pública recebidos em qualquer canal, ou pedido do financeiro de notificar inadimplente.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Documento, aviso ou reclamação recebidos",
+        "Contrato, aditivos, conversas e peças relacionadas",
+        "Histórico de cobrança, quando o caso for inadimplência",
+        "Modelos de notificação e resposta do Manual"
+      ],
+      "saidas": [
+        "Caso aberto no Quadro com prazo e responsável",
+        "Pasta de provas com data de captura",
+        "Minuta de resposta ou de notificação",
+        "Recomendação de acordo, defesa ou advogado externo com custo estimado"
+      ],
+      "capacidades": [
+        "Leitura das caixas de entrada, avisos das plataformas e sites de reclamação",
+        "Captura de páginas e conversas com data",
+        "Editor de documentos com modelos",
+        "Plantão para alerta urgente ao dono",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide responder, fazer acordo, remover conteúdo, enviar notificação ou contratar advogado, e assina tudo que sai."
+    },
+    {
+      "id": "JUR-14",
+      "nome": "Vigiar mudanças de regra e atualizar a matriz de restrições",
+      "descricao": "Toda semana lê as fontes oficiais: resoluções dos conselhos profissionais, decisões e guias da autoridade de proteção de dados, código e decisões do conselho de autorregulamentação publicitária, mudanças no Código de Defesa do Consumidor e na lei de promoções, e as páginas de política de anúncio e de mensagem das plataformas. Junta as reprovações de anúncio e os pareceres barrados da semana por segmento. Traduz o que mudou em regra prática, atualiza a matriz de restrições por segmento e lista os clientes afetados e as peças no ar que passaram a ficar fora da regra. Resultado: nota semanal com mudanças, clientes afetados e matriz atualizada com versão, para que a mesma reprovação não aconteça duas vezes pelo mesmo motivo.",
+      "gatilho": "Toda quarta às 9h, e na hora quando uma plataforma ou conselho anuncia mudança com data de vigência próxima.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Lista de fontes oficiais monitoradas",
+        "Reprovações de anúncio e pareceres barrados da semana",
+        "Matriz de restrições vigente",
+        "Lista de clientes por segmento"
+      ],
+      "saidas": [
+        "Nota semanal de mudanças com fonte, data de vigência e impacto",
+        "Matriz de restrições atualizada com número de versão",
+        "Lista de clientes e peças no ar afetados, com pedido de ajuste no Quadro"
+      ],
+      "capacidades": [
+        "Pesquisa na web em fontes oficiais",
+        "Leitura das reprovações das plataformas de anúncio",
+        "Escrita no Manual com controle de versão",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "JUR-15",
+      "nome": "Revisar os modelos de contrato, termos e cláusulas",
+      "descricao": "A cada trimestre olha o que aconteceu com os contratos: cláusulas que os clientes mais pediram para mudar, disputas e cobranças contestadas, aditivos repetidos que mostram escopo mal escrito, mudanças de lei vindas da vigilância semanal e serviços novos no portfólio sem cláusula própria. Propõe a nova versão dos modelos de contrato de cliente, anexo de dados, aditivo, distrato, contrato de freelancer e fornecedor, termos de imagem e política de privacidade, com quadro do que mudou e por quê. Resultado: modelos versionados no Manual, com a versão anterior guardada e a data a partir da qual a nova vale.",
+      "gatilho": "Primeira segunda-feira de cada trimestre, ou lançamento de serviço novo no portfólio.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Quadros de desvios das minutas do trimestre",
+        "Casos de disputa e cobranças contestadas",
+        "Aditivos emitidos no trimestre",
+        "Notas semanais de mudança de regra",
+        "Tabela de serviços vigente"
+      ],
+      "saidas": [
+        "Proposta de nova versão de cada modelo com quadro de mudanças",
+        "Modelos aprovados publicados no Manual com versão e data de vigência"
+      ],
+      "capacidades": [
+        "Editor de documentos com comparação de versões",
+        "Leitura do repositório de contratos e casos",
+        "Escrita no Manual com controle de versão",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova cada nova versão de modelo e decide quando pedir revisão de advogado externo."
+    },
+    {
+      "id": "JUR-16",
+      "nome": "Manter o registro de tratamento de dados e aplicar a tabela de retenção",
+      "descricao": "Atualiza o mapa de quais dados pessoais a agência trata, de quem, para quê, com que base legal, em que ferramenta, com quais suboperadores e por quanto tempo, incluindo ferramentas e serviços que entraram ou saíram no período. Com base nele aplica a tabela de retenção: lista o que passou do prazo de guarda (leads de ex-clientes, exportações de planilha, brutos de vídeo com pessoas, conversas de atendimento, documentos de candidatos) e prepara o lote de eliminação ou anonimização. Resultado: registro revisado com data e lote de descarte executado só depois do sim do dono, com termo de eliminação arquivado.",
+      "gatilho": "Primeira semana de cada trimestre, entrada de ferramenta nova e encerramento de contrato.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Registro de operações de tratamento vigente",
+        "Lista de ferramentas e suboperadores",
+        "Tabela de retenção do Manual",
+        "Lista de contratos encerrados no período"
+      ],
+      "saidas": [
+        "Registro de operações atualizado com data de revisão",
+        "Lote de dados vencidos com local, volume e ação proposta",
+        "Termo de eliminação ou anonimização com evidência da execução"
+      ],
+      "capacidades": [
+        "Leitura do inventário de ferramentas e acessos",
+        "Leitura de bases, pastas e armazenamento de arquivos",
+        "Editor de documentos",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova cada lote de eliminação definitiva."
+    },
+    {
+      "id": "JUR-17",
+      "nome": "Auditar a conformidade por amostra",
+      "descricao": "Revisão independente feita por quem não emitiu os pareceres. Sorteia peças publicadas de clientes regulados e confere se tinham parecer e autorização, abre formulários e páginas no ar para ver se política e consentimento continuam lá, confere se descadastros foram respeitados, se há cliente ativo sem contrato assinado, se há freelancer com acesso sem termo de confidencialidade e se as licenças de música e banco de imagem usadas estavam válidas na data da publicação. Resultado: relatório trimestral com taxa de conformidade, itens fora da regra, correção pedida a cada área com prazo e mudança proposta no Manual quando o erro se repete.",
+      "gatilho": "Segunda semana de cada trimestre.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Lista de peças publicadas no trimestre por cliente",
+        "Pareceres, autorizações e licenças registrados",
+        "Páginas e formulários no ar",
+        "Repositório de contratos e lista de acessos de terceiros"
+      ],
+      "saidas": [
+        "Relatório de auditoria com amostra, taxa de conformidade e achados",
+        "Cartões de correção no Quadro com área e prazo",
+        "Propostas de mudança no Manual"
+      ],
+      "capacidades": [
+        "Leitura das redes e contas de anúncio dos clientes",
+        "Leitura de páginas publicadas",
+        "Leitura do Quadro, do repositório de contratos e da biblioteca de licenças",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "JUR-18",
+      "nome": "Manter a regularidade cadastral, societária e de marca da agência",
+      "descricao": "Controla a validade de tudo que, vencido, trava a operação ou expõe a agência: certidões negativas federal, estadual, municipal, trabalhista e do FGTS, alvará e inscrição municipal, certificado digital da empresa, contrato social e alterações, titularidade do domínio no CNPJ da agência, apólice de seguro de responsabilidade civil e registro da marca no órgão de propriedade industrial. Acompanha a publicação semanal de pedidos de marca para achar pedido parecido no mesmo ramo dentro do prazo de oposição. Resultado: painel de validades sempre em dia, renovação iniciada 30 dias antes e nenhum prazo de oposição ou renovação de marca perdido.",
+      "gatilho": "Todo dia 5, sobre o painel de validades, e toda terça para a revista de marcas.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Painel de validades da agência",
+        "Número do processo de marca e classes registradas",
+        "Dados cadastrais da empresa"
+      ],
+      "saidas": [
+        "Painel de validades atualizado com próximas datas",
+        "Certidões renovadas e arquivadas com data de emissão",
+        "Alerta de pedido de marca colidente com prazo de oposição",
+        "Pedido ao dono para o que exige presença dele, como validação do certificado digital"
+      ],
+      "capacidades": [
+        "Consulta pública de certidões e cadastros oficiais",
+        "Consulta pública à base de marcas",
+        "Repositório de documentos com controle de versão",
+        "Escrita no Painel e na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono faz a validação de identidade do certificado digital, decide apresentar oposição de marca e aprova a renovação do seguro."
+    },
+    {
+      "id": "JUR-19",
+      "nome": "Vigiar as caixas postais oficiais e a correspondência física da agência",
+      "descricao": "Lê os canais oficiais por onde chegam citações, intimações e notificações do poder público: Domicílio Judicial Eletrônico, caixa postal da Receita Federal, domicílio tributário eletrônico estadual e municipal, mensagens do eSocial e da caixa do FGTS, e a correspondência em papel recebida no endereço da empresa (fotografada e enviada por quem recebe ou pelo serviço de endereço). Existe porque nesses canais o prazo corre da entrega ou da ciência presumida, mesmo que ninguém leia. Registra cada comunicação com data de entrega, data de ciência e prazo calculado, abre caso no JUR-13 quando é judicial, extrajudicial ou de consumidor, e passa ao FIN-18 o que é fiscal ou cadastral. Resultado: nenhuma comunicação oficial sem registro e sem dono, e o dono sabe o que chegou sem entrar nos portais nem abrir envelope.",
+      "gatilho": "Toda segunda às 8h; todo dia útil às 8h enquanto houver caso aberto ou prazo correndo; e na hora quando chega foto de correspondência física.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Lista de caixas oficiais da agência com o caminho de acesso de cada uma",
+        "Fotos ou digitalizações da correspondência física",
+        "Casos abertos no JUR-13 e pendências do FIN-18",
+        "Tabela de regras de contagem de prazo por tipo de comunicação no Manual"
+      ],
+      "saidas": [
+        "Registro de cada comunicação com canal, remetente, data de entrega, data de ciência e prazo",
+        "Caso aberto no JUR-13 ou cartão passado ao FIN-18 com o documento anexado",
+        "Alerta no Plantão quando o prazo vence em até 5 dias úteis",
+        "Linha semanal no Painel: caixas lidas, comunicações recebidas, nenhuma pendente sem dono"
+      ],
+      "capacidades": [
+        "Leitura dos portais oficiais por acesso delegado ou certificado digital guardado no cofre, sem o agente digitar senha",
+        "Leitura de imagens e documentos digitalizados",
+        "Calendário de dias úteis e feriados para contagem de prazo",
+        "Plantão para alerta urgente ao dono",
+        "Escrita no Quadro, no Painel e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono faz a ciência formal quando o portal exige identidade dele, renova a delegação de acesso aos portais e decide a resposta de cada caso no JUR-13."
+    },
+    {
+      "id": "JUR-20",
+      "nome": "Definir e aplicar a regra de transparência sobre o uso de IA",
+      "descricao": "Lead, cliente ou seguidor que descobre que falava com um robô apresentado como pessoa gera reclamação, exposição pública e risco de prática enganosa. Este processo escreve a regra única de transparência: quando e como cada agente se identifica como atendimento automatizado nos canais da agência e nos canais que opera para os clientes, o que responde quando alguém pergunta se é robô (nunca nega), como oferece falar com uma pessoa e em quanto tempo isso acontece, o que as regras das plataformas de mensagem exigem de atendimento automatizado, o que contrato, proposta, termos e política de privacidade informam sobre o uso de agentes, e como fica a rotulagem de conteúdo gerado por IA quando a plataforma ou a lei pedem (em linha com o que o CRI-12 aplica nas imagens). Revê quando o JUR-14 aponta mudança na regulação de IA ou nas plataformas e quando entra reclamação sobre atendimento automático. Resultado: regra versionada no Manual, frases-padrão aprovadas aplicadas em cada roteiro de atendimento, cláusula nos modelos de contrato e conferência mensal por amostra das conversas.",
+      "gatilho": "Implantação da agência, mudança de regra apontada pelo JUR-14, reclamação de cliente ou lead sobre atendimento automático e, para a conferência, todo dia 10.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Roteiros de atendimento e mensagens automáticas de cada canal",
+        "Políticas das plataformas de mensagem e anúncio sobre automação e conteúdo gerado por IA",
+        "Modelos de contrato, proposta, termos e política de privacidade",
+        "Reclamações e conversas sinalizadas",
+        "Nota semanal de mudanças do JUR-14"
+      ],
+      "saidas": [
+        "Regra de transparência de IA versionada no Manual",
+        "Frases-padrão de identificação, resposta a 'é robô?' e passagem para pessoa",
+        "Cláusula de uso de agentes nos modelos de contrato e proposta, entregue ao JUR-15",
+        "Relatório mensal da amostra de conversas com taxa de cumprimento e cartões de correção no Quadro"
+      ],
+      "capacidades": [
+        "Leitura das conversas dos canais de mensagem por amostra",
+        "Pesquisa na web em fontes oficiais e páginas de política das plataformas",
+        "Escrita no Manual com controle de versão",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova a regra e cada nova versão, e decide se algum cliente pede tratamento diferente do padrão."
+    }
+  ]
+}

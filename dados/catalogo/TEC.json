@@ -1,0 +1,730 @@
+{
+  "area": "TEC",
+  "nome": "Tecnologia, IA e segurança",
+  "processos": [
+    {
+      "id": "TEC-01",
+      "nome": "Homologar e implantar ferramenta ou integração nova",
+      "descricao": "Todo pedido de ferramenta, conector ou automação nova passa por uma avaliação antes de virar custo e risco: qual problema resolve, se algo já contratado faz o mesmo, custo total em 12 meses (plano, excedente por uso, horas de manutenção), onde os dados ficam e por quanto tempo, se o fornecedor usa os dados para treinar modelo, se tem segundo fator, registro de atividade, exportação completa e forma de saída sem refém. Com o sim do dono, implanta: conta em nome da agência, permissões mínimas, teste em ambiente separado com dado fictício, roteiro de uso e de falha escrito no Manual e entrada no inventário. Existe porque ferramenta contratada por impulso vira assinatura esquecida, sobreposição e vazamento. Resultado: parecer de uma página com recomendação e, se aprovada, integração no ar com teste registrado.",
+      "gatilho": "Pedido de ferramenta, conector ou automação nova feito por qualquer agente ou pelo dono, ou ferramenta atual reprovada no balanço mensal.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido com o problema a resolver, a área que vai usar e o volume esperado",
+        "Inventário de ferramentas atual, para checar sobreposição",
+        "Termos de uso, política de privacidade e página de preços do fornecedor",
+        "Política de dados e de retenção definida pelo jurídico",
+        "Orçamento de tecnologia do mês"
+      ],
+      "saidas": [
+        "Parecer de uma página com custo em 12 meses, riscos, alternativa e recomendação, na Fila do dono",
+        "Integração configurada com escopos mínimos e teste com dado fictício registrado no Diário",
+        "Roteiro de uso, de falha e de desligamento publicado no Manual",
+        "Ferramenta incluída no inventário com titular, custo, renovação e dados que guarda"
+      ],
+      "capacidades": [
+        "Pesquisa na web",
+        "Leitura do inventário de ferramentas",
+        "Ambiente de teste com dados fictícios",
+        "Painel de configuração das ferramentas da agência",
+        "Escrita no Manual e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar a contratação e o custo, aceitar os termos do fornecedor e fazer o login de autorização que só o titular pode fazer."
+    },
+    {
+      "id": "TEC-02",
+      "nome": "Manter o inventário de ferramentas, integrações e mapa de dados",
+      "descricao": "Mantém a lista viva de cada ferramenta, conector, automação e conta usada pela agência e pelos agentes: finalidade, plano, custo mensal, data de renovação, conta titular, forma de pagamento cadastrada (só a indicação, nunca o número), quem e qual agente tem acesso, que dado pessoal guarda, por quanto tempo e para onde envia. Cruza a lista com as cobranças do mês e com as chamadas registradas no Diário para achar ferramenta paga sem uso e ferramenta em uso fora da lista. Esse mapa é a base de toda revogação, de toda resposta à LGPD e do plano de continuidade. Resultado: inventário conferido no mês, sem ferramenta fantasma e sem assinatura órfã.",
+      "gatilho": "Segundo dia útil de cada mês, e também a cada ferramenta implantada, cancelada ou com troca de plano.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Inventário do mês anterior",
+        "Lançamentos de assinaturas e cobranças de ferramentas vindos do financeiro",
+        "Chamadas por ferramenta registradas no Diário",
+        "Lista de acessos concedidos e revogados no mês"
+      ],
+      "saidas": [
+        "Inventário atualizado e datado, com titular, custo, renovação e dados guardados por ferramenta",
+        "Mapa de dados pessoais: qual sistema guarda o quê, por quanto tempo e para onde envia",
+        "Lista de ferramentas pagas sem uso nos últimos 60 dias com sugestão de corte",
+        "Lista de ferramentas em uso que não estavam no inventário, com cartão aberto no Quadro"
+      ],
+      "capacidades": [
+        "Base de inventário com histórico",
+        "Leitura dos lançamentos financeiros de assinaturas",
+        "Leitura do Diário",
+        "Escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Decidir cancelamento de ferramenta paga e regularizar ferramenta que entrou fora do processo."
+    },
+    {
+      "id": "TEC-03",
+      "nome": "Conceder acesso com privilégio mínimo e prazo",
+      "descricao": "Trata cada pedido de acesso de agente, pessoa, freelancer, fornecedor ou cliente a conta, ferramenta, pasta ou integração. Define o menor papel que resolve (ver, editar, anunciar, publicar, administrar), por qual ativo e até quando, prefere acesso de parceiro, convite ou conta de serviço em vez de login compartilhado, e prepara a concessão para o dono aprovar quando envolve administração, dinheiro ou dado de cliente. Depois da concessão, testa se o nível ficou exatamente o pedido e marca a data de expiração. Nunca recebe nem repassa senha. Resultado: cada acesso registrado com quem, o quê, por quê, nível e validade.",
+      "gatilho": "Pedido de acesso aberto no Quadro, entrada de freelancer ou fornecedor, agente novo indo ao ar ou cliente pedindo acesso a uma ferramenta da agência.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido com quem precisa, para qual tarefa e por quanto tempo",
+        "Matriz de papéis por função e por agente no Manual",
+        "Inventário de ferramentas e acessos atuais",
+        "Contrato ou termo de confidencialidade assinado, quando é pessoa externa"
+      ],
+      "saidas": [
+        "Concessão preparada com papel, ativo e validade, na Fila do dono quando exige aprovação",
+        "Teste do nível concedido registrado no Diário",
+        "Registro de acesso com data de expiração no inventário",
+        "Pedido negado com motivo, quando o papel pedido é maior que a tarefa"
+      ],
+      "capacidades": [
+        "Painéis de gestão de usuários das plataformas e ferramentas",
+        "Leitura da matriz de papéis no Manual",
+        "Escrita no inventário de acessos",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Aprovar todo acesso de administrador, todo acesso a dinheiro ou dado de cliente e todo acesso de pessoa externa."
+    },
+    {
+      "id": "TEC-04",
+      "nome": "Guardar credenciais no cofre e proteger as contas-mestras",
+      "descricao": "Cuida para que toda senha, chave de API e código de recuperação da agência more dentro do cofre de senhas, nunca em planilha, conversa ou instrução de agente. O agente trabalha só com os metadados: dono de cada item, data da última troca, segundo fator ativo e de qual tipo, e-mail e telefone de recuperação conferidos. Dá atenção especial às contas-mestras, aquelas que abrem todas as outras (e-mail principal do dono, gerenciador de negócios das plataformas de anúncio, registrador de domínio, cofre, celular do dono e chip contra clonagem), e confere a autenticação do domínio de e-mail da agência contra falsificação de remetente. Monta a lista de rotações vencidas com passo a passo para o dono executar. Resultado: nenhum segredo fora do cofre, segundo fator em todas as contas-mestras e rotações em dia.",
+      "gatilho": "Revisão trimestral no primeiro dia útil do trimestre, e também na saída de pessoa com acesso, em suspeita de exposição de segredo ou quando um agente encontra senha ou chave em texto aberto.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Relatório de metadados do cofre (itens, donos, idade, segundo fator)",
+        "Lista de contas-mestras definida no Manual",
+        "Varredura de arquivos, Quadro e Diário em busca de segredo em texto aberto",
+        "Registros de autenticação do domínio de e-mail da agência"
+      ],
+      "saidas": [
+        "Lista de rotações vencidas e de contas sem segundo fator, com roteiro de troca para o dono",
+        "Segredo encontrado fora do cofre ocultado do lugar onde estava e cartão de troca aberto",
+        "Relatório trimestral das contas-mestras com recuperação e segundo fator conferidos",
+        "Situação da autenticação do domínio de e-mail com o ajuste necessário"
+      ],
+      "capacidades": [
+        "Leitura de metadados do cofre de senhas, sem ver os segredos",
+        "Busca por padrões de segredo em arquivos e registros",
+        "Consulta aos registros públicos de DNS do domínio",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Trocar as senhas e chaves, cadastrar segundo fator e conferir dados de recuperação: só o dono digita segredo."
+    },
+    {
+      "id": "TEC-05",
+      "nome": "Vigiar conexões, autorizações, vencimentos e avisos dos provedores",
+      "descricao": "Às 6h, todos os dias, faz uma chamada de leitura em cada integração usada pelos agentes (plataformas de anúncio, redes sociais, WhatsApp, CRM, planilhas, armazenamento, modelos de IA) e anota a data em que cada autorização expira. Toda segunda monta o calendário de vencimentos dos planos de ferramenta, períodos de teste, limites de uso contratados e chaves com validade, com aviso a 30, 14 e 7 dias. Na mesma rotina semanal lê os comunicados dos provedores: versão de API que será desligada, modelo de IA que será aposentado, mudança de limite de chamadas, nova exigência de verificação. Resultado: nenhuma conexão cai por autorização vencida sem aviso de pelo menos 14 dias e nenhuma descontinuação pega a agência de surpresa.",
+      "gatilho": "Todo dia às 6h para o teste de conexões, toda segunda às 8h para vencimentos e avisos dos provedores, e também a cada erro de autenticação registrado no Diário.",
+      "cadencia": "diario",
+      "entradas": [
+        "Inventário de integrações com datas de expiração conhecidas",
+        "Erros de autenticação e de permissão no Diário das últimas 24 horas",
+        "Páginas de status, registros de mudança e comunicados dos provedores",
+        "Calendário de planos e renovações das ferramentas da agência"
+      ],
+      "saidas": [
+        "Situação de cada conexão (funcionando, expira em breve, quebrada) no Painel",
+        "Pedido de reconexão ao dono com passo a passo e prazo, quando só ele pode refazer o login",
+        "Calendário de vencimentos dos próximos 60 dias com cartão aberto para cada item",
+        "Nota de impacto de cada descontinuação anunciada, com prazo e agentes afetados"
+      ],
+      "capacidades": [
+        "Chamadas de leitura nas integrações",
+        "Leitura do Diário",
+        "Leitura de páginas de status e de comunicados dos provedores",
+        "Escrita no Painel, no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Refazer o login de autorização, renovar ou cancelar plano e pagar a renovação."
+    },
+    {
+      "id": "TEC-06",
+      "nome": "Liberar mudança de instrução, ferramenta ou modelo de agente",
+      "descricao": "Nenhuma mudança nas instruções, nas ferramentas ou no modelo de IA de um agente vale sem passar por este portão. A mudança ganha número de versão e motivo, roda contra o conjunto fixo de casos de regressão daquele agente (tarefas com resposta conhecida, incluindo casos de recusa, de texto de terceiro com ordem embutida e de dado faltando), é comparada com a versão anterior e, se for mudança grande ou troca de modelo, roda em sombra por alguns dias produzindo sem executar. Só vai ao ar se nenhum caso piorou, sempre com caminho de volta para a versão anterior em um passo. Resultado: histórico de versões de cada agente com o comparativo dos testes e a data de entrada.",
+      "gatilho": "Proposta de melhoria aprovada, erro recorrente apontado pela auditoria, mudança no Manual que afeta o agente, descontinuação de modelo ou de API anunciada.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Proposta de mudança com o problema que resolve e o texto novo",
+        "Versão atual das instruções, ferramentas e modelo do agente",
+        "Conjunto de casos de regressão do agente",
+        "Achados da auditoria e incidentes ligados ao agente"
+      ],
+      "saidas": [
+        "Comparativo antes e depois por caso de teste, salvo com a versão",
+        "Relatório do período em sombra, quando aplicável",
+        "Versão nova publicada com data, motivo e responsável, ou mudança recusada com o caso que piorou",
+        "Caso de regressão novo incluído sempre que a mudança nasceu de um erro real"
+      ],
+      "capacidades": [
+        "Ambiente de teste da plataforma de agentes",
+        "Controle de versões das instruções",
+        "Leitura do Diário e dos resultados da auditoria",
+        "Escrita no Manual"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar troca de modelo, mudança que amplia o que o agente pode fazer e mudança em agente que fala com cliente ou mexe com dinheiro."
+    },
+    {
+      "id": "TEC-07",
+      "nome": "Vigiar o batimento das execuções e reprocessar falhas",
+      "descricao": "A cada 30 minutos compara a agenda prevista de cada agente com o Diário: quem deveria ter rodado e não rodou, quem começou e não terminou, quem terminou sem gravar evidência e quem rodou duas vezes. Ausência de registro conta como falha. Às 6h fecha o balanço da madrugada e do fim de semana, quando ninguém olha. Duas vezes por dia trata a fila de falhas: tenta de novo até o limite escrito no Manual (com espera crescente entre tentativas e sem repetir ação que já saiu, como mensagem enviada ou anúncio publicado), e o que não passa vai para o chefe da área com recomendação e prazo. Resultado: fila de falhas zerada ou com cada item restante atribuído a alguém com prazo.",
+      "gatilho": "Agenda a cada 30 minutos, balanço às 6h e tratamento da fila às 6h30 e às 14h, todos os dias, inclusive sábado, domingo e feriado.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Agenda prevista de cada agente",
+        "Registros do Diário com início, fim, evidência e erro",
+        "Fila de falhas com número de tentativas por item",
+        "Limites de tentativa e regras de idempotência por tipo de ação no Manual"
+      ],
+      "saidas": [
+        "Lista de execuções perdidas, travadas ou duplicadas com a providência tomada",
+        "Itens reprocessados com sucesso e evidência no Diário",
+        "Itens escalados ao chefe da área com recomendação e prazo",
+        "Balanço da madrugada no Painel às 6h"
+      ],
+      "capacidades": [
+        "Leitura da agenda da plataforma de agentes",
+        "Leitura do Diário",
+        "Disparo manual de execução de agente",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "TEC-08",
+      "nome": "Interromper agente em laço, duplicidade ou gasto anormal",
+      "descricao": "Vigia em tempo real os sinais de agente descontrolado: a mesma ação repetida várias vezes seguidas, a mesma mensagem indo duas vezes para o mesmo contato, volume de envio muito acima da média, custo de uma execução muito acima do normal ou alteração em massa fora do padrão. Ao passar do limite escrito, aciona a parada segura: bloqueia as ferramentas de escrita do agente, mantém a leitura, preserva o estado e o trecho do Diário, avisa o chefe da área e, se houve efeito para fora (cliente, lead, verba), chama o Plantão. Abre o incidente para a análise de causa. Resultado: dano contido em minutos e agente parado até a correção ser liberada.",
+      "gatilho": "Limite de repetição, de mensagens por contato por dia, de custo por execução ou de alterações por hora ultrapassado.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Fluxo de eventos do Diário em tempo real",
+        "Limites por agente e por tipo de ação escritos no Manual",
+        "Média histórica de custo e de volume por agente"
+      ],
+      "saidas": [
+        "Agente com escrita bloqueada e estado preservado",
+        "Alerta no Plantão quando houve efeito para cliente, lead ou verba",
+        "Incidente aberto com o trecho do Diário, o que saiu e quem foi afetado",
+        "Liberação registrada só depois da correção passar pela liberação de mudança"
+      ],
+      "capacidades": [
+        "Leitura contínua do Diário",
+        "Chave de bloqueio de escrita por agente na plataforma de agentes",
+        "Escrita no Plantão e no registro de incidentes"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Decidir como reparar o que já saiu para cliente ou lead e autorizar a volta do agente quando o dano foi externo."
+    },
+    {
+      "id": "TEC-09",
+      "nome": "Operar em modo degradado quando ferramenta externa cai",
+      "descricao": "Quando uma ferramenta de que os agentes dependem fica instável (plataforma de anúncio, WhatsApp, agendador de posts, CRM, provedor de modelo de IA, armazenamento), confirma a queda na página de status ou por três falhas seguidas, suspende as ações que dependem dela, liga o caminho alternativo escrito no Manual (outro provedor de modelo, fila local, aviso manual ao cliente preparado para o dono) e avisa as áreas afetadas. Segura a fila em ordem e, quando o serviço volta, retoma do ponto certo sem duplicar o que já tinha saído. Resultado: fila preservada, nada perdido nem enviado duas vezes, e registro de quanto tempo durou e o que atrasou.",
+      "gatilho": "Três falhas seguidas da mesma ferramenta, aviso oficial de instabilidade na página de status do provedor ou queda detectada no teste de conexões.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Erros no Diário por ferramenta",
+        "Páginas de status dos provedores",
+        "Caminho alternativo de cada ferramenta crítica no Manual",
+        "Fila de ações pendentes por ferramenta"
+      ],
+      "saidas": [
+        "Ações dependentes suspensas e caminho alternativo ligado, com registro",
+        "Aviso às áreas afetadas com previsão e o que muda no dia",
+        "Retomada em ordem, com conferência de que nada saiu duas vezes",
+        "Registro da queda com duração, entregas atrasadas e clientes afetados"
+      ],
+      "capacidades": [
+        "Leitura do Diário e das páginas de status",
+        "Chave de suspensão por ferramenta na plataforma de agentes",
+        "Provedor alternativo configurado para as ferramentas críticas",
+        "Escrita no Quadro e no Plantão"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Decidir avisar clientes quando a queda atrasa entrega prometida ou para campanha no ar."
+    },
+    {
+      "id": "TEC-10",
+      "nome": "Barrar instrução embutida e tentativa de fraude",
+      "descricao": "Examina o conteúdo externo que chega aos agentes com permissão de escrita (mensagem de lead e de cliente, e-mail, comentário, página lida, arquivo recebido, resposta de ferramenta) em busca de texto que tenta dar ordem ao agente: mudar regra, revelar dado, enviar arquivo, aprovar pagamento, trocar chave Pix ou conta bancária. Também trata a fraude clássica de agência: boleto falso de fornecedor, pedido de troca de dados bancários, mensagem se passando por plataforma de anúncio, pelo dono ou pelo cliente, aviso falso de violação de direitos com link para roubar acesso. Marca o conteúdo como dado suspeito, garante que nenhuma ação saiu dele, avisa a área e propõe o padrão novo para o Manual. Resultado: tentativa registrada e classificada, nenhuma ação tomada a partir dela.",
+      "gatilho": "Cada conteúdo externo lido por agente com permissão de escrita, e também quando qualquer agente marca mensagem, documento ou link como suspeito.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Conteúdo externo antes de chegar ao agente que age",
+        "Marcação de suspeita feita por outro agente",
+        "Catálogo de padrões de golpe e de instrução embutida no Manual",
+        "Lista de domínios, números e contas oficiais de fornecedores e plataformas"
+      ],
+      "saidas": [
+        "Conteúdo marcado como dado suspeito, com a ação que ele pedia bloqueada",
+        "Caso classificado (instrução embutida, golpe de pagamento, falsa plataforma, roubo de acesso) no registro de segurança",
+        "Aviso à área envolvida e, se houve pedido de dinheiro, ao dono pelo Plantão",
+        "Proposta de padrão novo enviada para o Manual"
+      ],
+      "capacidades": [
+        "Filtro de conteúdo na entrada dos agentes",
+        "Leitura do catálogo de padrões",
+        "Consulta de domínio e remetente",
+        "Escrita no registro de segurança e no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Confirmar por outro canal qualquer pedido de mudança de dados bancários ou de pagamento e decidir se o caso vai ao cliente ou à polícia."
+    },
+    {
+      "id": "TEC-11",
+      "nome": "Vigiar sinais de invasão e uso indevido nas contas",
+      "descricao": "Lê a cada duas horas os registros de atividade e os alertas de segurança das contas da agência e das contas de cliente em que a agência é parceira: login de lugar ou aparelho estranho, administrador desconhecido adicionado, troca de e-mail ou telefone de recuperação, método de pagamento novo na conta de anúncio, campanha que ninguém da agência criou, publicação não reconhecida, gasto fora do padrão, exportação em massa de contatos do CRM. Alerta de alta gravidade vai na hora ao Plantão com a contenção recomendada. Resultado: sinal suspeito avisado em minutos, com evidência e roteiro de contenção.",
+      "gatilho": "Agenda a cada 2 horas sobre os registros de atividade, e na hora a cada alerta de segurança enviado por uma plataforma.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Registros de atividade das plataformas de anúncio, redes sociais, e-mail, cofre e CRM",
+        "Alertas de segurança recebidos das plataformas",
+        "Inventário de acessos legítimos e de campanhas criadas pela agência",
+        "Padrão de gasto e de login de cada conta"
+      ],
+      "saidas": [
+        "Alerta no Plantão com o sinal, a evidência e a contenção recomendada",
+        "Sinais de baixa gravidade agrupados no resumo diário de segurança",
+        "Caso aberto para contenção quando o sinal se confirma"
+      ],
+      "capacidades": [
+        "Leitura dos registros de atividade das plataformas",
+        "Leitura da caixa de alertas de segurança",
+        "Leitura do inventário de acessos",
+        "Escrita no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Confirmar se a mudança detectada foi feita por ele ou pelo cliente antes da contenção total."
+    },
+    {
+      "id": "TEC-12",
+      "nome": "Conter conta invadida e recuperar acesso perdido",
+      "descricao": "Segue o roteiro escrito de cada plataforma quando uma conta foi invadida ou a agência perdeu o acesso: pausa campanhas e publicações agendadas da conta afetada, encerra sessões e desliga integrações que passam por ela, lista quem tinha acesso, confere o que foi alterado, publicado ou gasto, e deixa pronto o caminho de recuperação (administrador reserva, formulário oficial, documentos do cliente, contato de suporte da plataforma) para o dono ou o cliente executar, porque o agente não digita senha nem código. Depois confere a recuperação, refaz os acessos com privilégio mínimo e entrega o relato para a análise de causa. Resultado: conta devolvida ao titular, danos listados e causa registrada.",
+      "gatilho": "Sinal de invasão confirmado, publicação não reconhecida, falha de acesso confirmada por duas tentativas ou aviso de que a agência foi removida como administradora.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Alerta e evidência do sinal de invasão ou da perda de acesso",
+        "Roteiro de recuperação por plataforma no Manual",
+        "Inventário de acessos e titularidade da conta afetada",
+        "Contatos de emergência do cliente no Dossiê do cliente"
+      ],
+      "saidas": [
+        "Campanhas e agendamentos da conta pausados, com registro do que estava no ar",
+        "Roteiro de recuperação montado para o dono ou o cliente, com documentos necessários",
+        "Lista do que foi alterado, publicado ou gasto pelo invasor, com prints",
+        "Acesso restabelecido e conferido, e relato entregue para o registro de incidente"
+      ],
+      "capacidades": [
+        "Pausa de campanhas e de publicações agendadas",
+        "Encerramento de sessões e desligamento de integrações",
+        "Leitura dos registros de atividade",
+        "Formulários oficiais de suporte das plataformas"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Executar troca de senha e verificação de identidade, decidir o que comunicar ao cliente e contestar gasto indevido junto à plataforma."
+    },
+    {
+      "id": "TEC-13",
+      "nome": "Fazer backup noturno e provar a restauração",
+      "descricao": "Às 2h, todos os dias, copia para um destino separado e em outra conta os dados que a agência não pode perder: Dossiês, Quadro, Diário, Manual, versões das instruções dos agentes, contratos, base financeira e ativos finais entregues aos clientes. Confere tamanho, contagem de arquivos e integridade de cada cópia e mantém cópias diárias, semanais e mensais com prazo de guarda definido. No primeiro domingo do mês restaura uma amostra num ambiente de teste e mede quanto tempo leva para voltar a operar. Os sites dos clientes ficam com a área de sites. Resultado: registro diário do backup conferido e prova mensal de restauração com tempo medido.",
+      "gatilho": "Todo dia às 2h para o backup e primeiro domingo de cada mês às 10h para o teste de restauração.",
+      "cadencia": "diario",
+      "entradas": [
+        "Lista de fontes a copiar no Manual",
+        "Credenciais de leitura das fontes e de escrita no destino, guardadas no cofre",
+        "Política de guarda por tipo de dado"
+      ],
+      "saidas": [
+        "Registro diário de cada cópia com tamanho, contagem e verificação de integridade",
+        "Alerta quando uma fonte não copiou ou encolheu sem explicação",
+        "Relatório mensal de restauração com amostra restaurada, tempo e falhas",
+        "Cópias vencidas removidas conforme a política de guarda, com registro"
+      ],
+      "capacidades": [
+        "Leitura das fontes de dados da agência",
+        "Armazenamento separado com versões e bloqueio contra apagamento",
+        "Ambiente de teste para restauração",
+        "Escrita no Diário e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar a política de guarda e o custo do armazenamento."
+    },
+    {
+      "id": "TEC-14",
+      "nome": "Auditar amostra de execuções contra a evidência",
+      "descricao": "Toda semana sorteia execuções de cada agente e confere se o que ele disse que fez existe de verdade: o link abre, o post está no ar com o texto aprovado, o número bate com a fonte, a mensagem foi entregue ao contato certo, o anúncio pausado está mesmo pausado, o cartão fechado tem a evidência pedida. Agente novo ou recém-alterado recebe amostra maior. Mede por agente a taxa de afirmação sem prova e de divergência, e abre correção de instrução para os piores. Quem audita não é quem executou. Resultado: placar semanal de confiabilidade por agente e lista de correções abertas.",
+      "gatilho": "Toda quarta às 9h, com amostra dobrada para agente que entrou no ar ou mudou de versão nos últimos 30 dias.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Execuções da semana no Diário com a evidência declarada",
+        "Critério de pronto de cada tipo de cartão no Manual",
+        "Acesso de leitura às fontes onde a evidência pode ser conferida",
+        "Versões dos agentes e datas de mudança"
+      ],
+      "saidas": [
+        "Placar semanal por agente: amostra, conferidas, sem prova, divergentes",
+        "Lista de divergências com print e link para cada uma",
+        "Propostas de correção de instrução para os agentes com pior taxa",
+        "Casos de regressão novos tirados dos erros achados"
+      ],
+      "capacidades": [
+        "Leitura do Diário e do Quadro",
+        "Leitura das plataformas onde as entregas ficam",
+        "Captura de tela e de página",
+        "Escrita no Painel"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "TEC-15",
+      "nome": "Recertificar acessos e conferir a titularidade das contas dos clientes",
+      "descricao": "Na primeira segunda de cada mês confronta quem tem acesso a cada conta, ferramenta e pasta da agência e dos clientes com quem ainda precisa: ex-freelancer, ex-funcionário do cliente, cliente que saiu, ferramenta cancelada, acesso sem uso em 60 dias, administrador onde editor basta, acesso vencido que ninguém tirou. A cada trimestre confere também a titularidade de cada cliente: conta de anúncio, página, perfil, domínio, pixel e CRM em nome do cliente, agência como parceira, segundo administrador de confiança do lado do cliente, e envia a ele a lista do que é dele. Resultado: lista de remoções aprovada e executada, e relatório de titularidade enviado a cada cliente no trimestre.",
+      "gatilho": "Primeira segunda de cada mês para os acessos e primeira segunda do trimestre para a titularidade dos clientes.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Inventário de acessos com nível e validade",
+        "Listas de usuários exportadas de cada plataforma e ferramenta",
+        "Carteira de clientes ativos e saídas do mês",
+        "Pessoas e parceiros ativos"
+      ],
+      "saidas": [
+        "Lista de acessos a remover ou rebaixar, com motivo, na Fila do dono",
+        "Remoções executadas e conferidas na plataforma depois do sim",
+        "Relatório trimestral de titularidade por cliente com pendências apontadas",
+        "Inventário de acessos atualizado e datado"
+      ],
+      "capacidades": [
+        "Leitura das listas de usuários das plataformas e ferramentas",
+        "Remoção e rebaixamento de usuários nas plataformas",
+        "Leitura do Dossiê do cliente",
+        "Escrita na Fila do dono e no inventário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Aprovar a lista de remoções e resolver com o cliente conta que está em nome da agência ou de terceiro."
+    },
+    {
+      "id": "TEC-16",
+      "nome": "Fechar o balanço mensal de custo, desempenho e autonomia dos agentes",
+      "descricao": "Toda segunda confere o gasto acumulado de modelos de IA e ferramentas contra o orçamento do mês. No dia 2 fecha o balanço: custo por agente, por cliente e por tipo de entrega, comparado com o resultado (cartões entregues, retrabalho, taxa da auditoria, falhas e incidentes). Aponta onde trocar de modelo, cortar chamadas repetidas, reaproveitar contexto ou desligar agente que custa mais do que entrega. Avalia também a autonomia: agente com histórico limpo em sombra ou assistido por tempo suficiente vira candidato a subir de nível, e agente com erro grave ou taxa ruim vira candidato a descer. Resultado: relatório mensal com cortes sugeridos e propostas de mudança de nível com a prova anexada.",
+      "gatilho": "Todo dia 2 do mês para o balanço, e toda segunda às 9h para a checagem do gasto acumulado contra o orçamento.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Custo por execução, por agente e por cliente no Diário",
+        "Faturas dos provedores de modelo e das ferramentas",
+        "Placares da auditoria e registro de incidentes do mês",
+        "Orçamento de tecnologia e margem por cliente",
+        "Nível atual e histórico de cada agente"
+      ],
+      "saidas": [
+        "Relatório de custo por agente, cliente e tipo de entrega, com desvio do orçamento",
+        "Lista de cortes e trocas sugeridos com economia estimada",
+        "Propostas de subida ou descida de nível com a prova, na Fila do dono",
+        "Aviso semanal quando o gasto acumulado passa de 80% do orçamento do mês"
+      ],
+      "capacidades": [
+        "Leitura do Diário",
+        "Leitura das faturas e painéis de consumo dos provedores",
+        "Leitura dos placares da auditoria",
+        "Escrita no Painel e na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar mudança de nível de autonomia, desligamento de agente e aumento de orçamento de tecnologia."
+    },
+    {
+      "id": "TEC-17",
+      "nome": "Revogar acessos e dar destino aos dados na saída",
+      "descricao": "Quando sai um cliente, uma pessoa, um parceiro ou uma ferramenta, percorre o inventário e trata cada ponto: remove ou transfere cada acesso, encerra sessões, desliga integrações, automações, agendas de agentes e chaves ligadas a quem saiu, e devolve ao cliente a administração do que é dele (os ativos web seguem o roteiro próprio da área de sites). Depois separa os dados que a agência guarda daquele cliente ou pessoa (leads, conversas, arquivos, cópias de backup) e prepara o destino conforme a política de retenção e a LGPD: o que vai ao cliente, o que fica arquivado por obrigação e por quanto tempo, o que deve ser eliminado. A eliminação definitiva é feita pelo dono. Resultado: relatório de revogação com evidência por ativo em até 24 horas e registro do destino de cada conjunto de dados.",
+      "gatilho": "Termo de encerramento aceito pelo cliente, desligamento de pessoa ou parceiro iniciado, ou ferramenta cancelada.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Comunicação formal da saída com data de corte",
+        "Inventário de acessos, integrações e agendas ligados a quem saiu",
+        "Mapa de dados pessoais e política de retenção",
+        "Lista do que pertence ao cliente no Dossiê do cliente"
+      ],
+      "saidas": [
+        "Relatório de revogação com print ou registro de cada acesso removido ou transferido",
+        "Integrações, automações e agendas de agentes desligadas e conferidas",
+        "Plano de destino dos dados com prazo de guarda e itens a eliminar, na Fila do dono",
+        "Confirmação ao cliente de que a agência não tem mais acesso às contas dele"
+      ],
+      "capacidades": [
+        "Remoção de usuários e integrações nas plataformas",
+        "Pausa e remoção de agendas na plataforma de agentes",
+        "Leitura do mapa de dados e do inventário",
+        "Escrita no Dossiê do cliente e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Aprovar o plano de destino dos dados e fazer a eliminação definitiva."
+    },
+    {
+      "id": "TEC-18",
+      "nome": "Ensaiar o plano de continuidade",
+      "descricao": "A cada trimestre simula um cenário de pane e confere se a agência continua de pé: dono sem acesso ao celular ou ao e-mail principal por três dias, provedor de modelo de IA fora do ar o dia inteiro, gerenciador de negócios da plataforma de anúncio bloqueado, cofre de senhas inacessível, plataforma de agentes parada. Verifica se existe substituto, contato de emergência atualizado, código de recuperação guardado fora do lugar de sempre, roteiro escrito e tempo de volta aceitável, e mede onde o ensaio travou. Resultado: relatório do ensaio com falhas achadas, correções abertas no Quadro e plano de continuidade revisado no Manual.",
+      "gatilho": "Primeira semana de cada trimestre, com o cenário escolhido em rodízio.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Plano de continuidade atual no Manual",
+        "Inventário de ferramentas e contas-mestras",
+        "Resultado do último teste de restauração",
+        "Contatos de emergência e substitutos definidos"
+      ],
+      "saidas": [
+        "Relatório do ensaio com cenário, o que funcionou, onde travou e tempo de volta",
+        "Correções abertas no Quadro com dono e prazo",
+        "Plano de continuidade revisado e datado no Manual"
+      ],
+      "capacidades": [
+        "Leitura do Manual e do inventário",
+        "Ambiente de teste para simular a pane",
+        "Escrita no Quadro e no Manual"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Escolher substitutos e contatos de emergência e aprovar o custo de redundância."
+    },
+    {
+      "id": "TEC-19",
+      "nome": "Manter a grade de horários das execuções e o orçamento de chamadas às plataformas",
+      "descricao": "Com dezenas de clientes, as rotinas de cada agente para cada cliente tendem a disparar nos mesmos minutos: a carga da madrugada, as vigias de hora cheia, o começo da manhã e o pico da virada do mês (fechamentos no último dia e relatórios no dia 1). Os limites de chamadas das plataformas de anúncio, de mensagens e dos modelos de IA estouram e as execuções se atropelam. Este processo mantém a grade mestra: em que minuto roda cada rotina de cada cliente, quantas chamadas cada agente pode gastar por hora em cada plataforma, a folga reservada para gatilhos por evento e a ordem de prioridade no pico (primeiro o que mexe com verba e lead, depois o que é relatório). Simula a grade contra os limites publicados de cada provedor antes de publicar e ensaia a virada do mês em sombra. Resultado: grade publicada e versionada, sem colisão acima do limite de cada provedor e virada do mês sem nenhuma execução barrada por limite.",
+      "gatilho": "Entrada ou saída de cliente, rotina nova indo ao ar, mudança de limite anunciada por provedor, aviso de limite estourado no Diário e revisão até o dia 25 de cada mês, antes da virada.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Agenda de cada agente por cliente",
+        "Limites de chamadas publicados por plataforma e por conta",
+        "Consumo de chamadas por hora registrado no Diário",
+        "Lista de clientes ativos e rotinas novas aprovadas",
+        "Calendário de picos (virada do mês, datas comerciais)"
+      ],
+      "saidas": [
+        "Grade mestra versionada com minuto de cada rotina por cliente",
+        "Orçamento de chamadas por agente, por plataforma e por hora, com folga para eventos",
+        "Regra de prioridade no pico escrita no Manual",
+        "Relatório da simulação e do ensaio da virada com zero execução barrada"
+      ],
+      "capacidades": [
+        "Leitura e escrita da agenda dos agentes na plataforma de agentes",
+        "Leitura do Diário com contagem de chamadas",
+        "Consulta aos limites e cabeçalhos de cota das plataformas",
+        "Escrita no Manual e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "TEC-20",
+      "nome": "Tratar senha ou código enviado pelo cliente em conversa",
+      "descricao": "Mesmo com um roteiro de acesso que nunca pede senha, o cliente manda senha, código de verificação ou foto do cartão no grupo de WhatsApp, por e-mail ou por áudio, muitas vezes no fim de semana e com pressa. Este processo dá a resposta escrita para esse caso. Quando qualquer agente detecta credencial numa mensagem recebida, não usa o dado, marca o trecho para ser ocultado nos registros, no Diário e nas cópias de backup, e responde ao cliente no mesmo dia com orientação clara: trocar a senha ou descartar o código, nunca mais mandar por mensagem e seguir o caminho correto de acesso de parceiro ou convite, com o passo a passo da plataforma. Se a credencial for da conta de anúncio, de pagamento ou do e-mail principal, abre cartão de vigilância extra daquela conta. Diferente da revisão do cofre (que cuida dos segredos da agência), aqui o segredo é do cliente e o foco é a conversa com ele. Resultado: credencial fora dos registros da agência, cliente orientado no mesmo dia e acesso refeito pelo caminho seguro.",
+      "gatilho": "Qualquer agente detecta senha, código de verificação, chave ou dado de cartão em mensagem, e-mail, arquivo ou transcrição de áudio recebidos de cliente.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Mensagem ou arquivo com o trecho suspeito e o canal de origem",
+        "Padrões de credencial e de dado de cartão definidos no Manual",
+        "Roteiro de acesso de parceiro por plataforma",
+        "Dossiê do cliente com o contato responsável"
+      ],
+      "saidas": [
+        "Trecho ocultado nos registros, no Diário e nas cópias de backup, com evidência da ocultação",
+        "Mensagem ao cliente com orientação de troca e o caminho seguro de acesso",
+        "Cartão de acesso refeito pelo caminho de parceiro, quando o acesso era necessário",
+        "Caso registrado no Dossiê e, se a conta for sensível, vigilância reforçada aberta"
+      ],
+      "capacidades": [
+        "Detecção de padrão de credencial em texto e transcrição",
+        "Edição ou ocultação de trecho nos registros e no Diário",
+        "Envio de mensagem pelo canal do cliente com roteiro aprovado",
+        "Escrita no Quadro e no Dossiê"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma, exceto quando a credencial é de conta de pagamento ou já houve sinal de uso indevido: aí o caso sobe para o dono pelo Plantão."
+    },
+    {
+      "id": "TEC-21",
+      "nome": "Ligar, pausar e desligar os agentes de cada cliente na plataforma",
+      "descricao": "O cliente novo ganha Quadro, pasta e Painel no onboarding, mas alguém precisa criar na plataforma de agentes as instâncias daquele cliente: a agenda de cada agente para ele, as conexões das contas dele, o escopo de contexto (só o Dossiê dele, nunca o de outro cliente) e os limites de envio, de alteração e de verba. Este processo faz isso a partir do pacote contratado, testa cada agente numa execução em sombra contra as contas reais e registra no Diário. Também suspende tudo quando o cliente pausa o contrato (agenda parada, conexões mantidas, nada sai para fora) e religa na volta com nova execução de teste. O desligamento definitivo na saída fica com a revogação de acessos. Resultado: checklist por cliente com cada agente ligado, testado e registrado, sem o dono configurar nada à mão.",
+      "gatilho": "Aceite do onboarding, contratação de serviço adicional, pausa ou retomada de contrato registrada pelo atendimento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pacote contratado e serviços ativos do cliente",
+        "Acessos concedidos pelo cliente e conexões já testadas",
+        "Dossiê do cliente criado",
+        "Modelo de instância por agente e limites padrão no Manual",
+        "Grade mestra de horários"
+      ],
+      "saidas": [
+        "Instâncias por agente criadas com agenda, conexões, escopo de contexto e limites",
+        "Execução em sombra de cada agente com evidência no Diário",
+        "Checklist do cliente com estado de cada agente (ligado, pausado, desligado)",
+        "Registro de pausa ou retomada com data e o que ficou suspenso"
+      ],
+      "capacidades": [
+        "Escrita na configuração de agentes, agendas e limites da plataforma de agentes",
+        "Leitura das conexões e do Dossiê",
+        "Escrita no Diário, no Quadro e no checklist do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; limites de verba acima do padrão do pacote vão para a Fila do dono."
+    },
+    {
+      "id": "TEC-22",
+      "nome": "Criar agente novo e redistribuir processos entre agentes",
+      "descricao": "A liberação de mudança só cobre agente que já existe. Este processo cuida de nascer, dividir e fundir agentes: escreve a ficha (missão, rotina, entradas, saídas, limites) e as instruções do agente novo, monta o conjunto de casos de regressão dele (inclusive recusa, texto de terceiro com ordem embutida e dado faltando), cadastra ferramentas com o menor acesso e agenda na plataforma e atualiza o mapa de qual agente é dono de cada processo, garantindo que nenhum processo fique sem dono ou com dois. Vale também para dividir um agente sobrecarregado ou fundir dois que custam mais do que entregam. Resultado: agente novo em sombra com ficha, instruções versionadas, testes passando e organograma atualizado, pronto para o portão da liberação de mudança.",
+      "gatilho": "Oferta nova empacotada pela direção, processo recorrente sem dono apontado pela operação, recomendação de divisão ou fusão no balanço mensal dos agentes.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Processos que o agente vai assumir com seus playbooks no Manual",
+        "Organograma atual e mapa de dono por processo",
+        "Histórico de carga e custo dos agentes envolvidos",
+        "Modelo de ficha e de instruções"
+      ],
+      "saidas": [
+        "Ficha e instruções versionadas do agente novo ou redistribuído",
+        "Conjunto de casos de regressão com resposta esperada",
+        "Agente cadastrado em sombra com ferramentas e agenda",
+        "Mapa de dono por processo e organograma atualizados, sem processo órfão ou duplicado"
+      ],
+      "capacidades": [
+        "Escrita de configuração na plataforma de agentes",
+        "Ambiente de teste para rodar os casos",
+        "Escrita no Manual, no organograma e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar a criação, divisão ou fusão de agente quando muda custo mensal ou o nível de autonomia de saída."
+    },
+    {
+      "id": "TEC-23",
+      "nome": "Manter a estrutura do Quadro, do Dossiê, do Diário e do Manual",
+      "descricao": "Todo o harness depende dessas quatro bases, e alguém precisa cuidar da forma delas, não do conteúdo: estados e campos obrigatórios do Quadro, modelo e campos do Dossiê, formato do registro do Diário, versionamento do Manual, automações entre elas e permissões de quem lê e grava. Toda mudança de esquema ganha versão, é testada contra os agentes que leem e gravam naquela base antes de valer, e tem caminho de volta. Uma vez por mês, e quando a auditoria acha dado fora do padrão, roda a checagem de integridade: cartões sem dono ou parados sem motivo, Dossiês com campo obrigatório vazio, execuções sem registro, registros órfãos de cliente que já saiu. Resultado: esquema versionado das quatro bases, mudanças sem quebrar agente e relatório mensal de integridade com as correções abertas.",
+      "gatilho": "Pedido de campo ou estado novo por qualquer área, dado fora do padrão apontado pela auditoria e revisão no terceiro dia útil de cada mês.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Esquema atual das quatro bases",
+        "Pedidos de mudança abertos no Quadro",
+        "Lista de agentes que leem e gravam em cada base",
+        "Achados da auditoria semanal"
+      ],
+      "saidas": [
+        "Esquema versionado com histórico de mudança e caminho de volta",
+        "Teste de compatibilidade com os agentes afetados antes de cada mudança",
+        "Relatório mensal de integridade com contagens e exemplos",
+        "Correções abertas no Quadro com dono e prazo"
+      ],
+      "capacidades": [
+        "Administração de esquema e permissões das bases",
+        "Consulta em massa às bases",
+        "Ambiente de teste com cópia das bases",
+        "Escrita no Quadro e no Manual"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; arquivar em massa registros de cliente que saiu segue a regra de retenção aprovada pelo jurídico."
+    },
+    {
+      "id": "TEC-24",
+      "nome": "Manter máquinas, aparelhos e armazenamento da operação",
+      "descricao": "Parte da operação roda em coisa física: a máquina que faz a fila noturna de renderização de vídeo, os aparelhos que mantêm os números de WhatsApp conectados, os discos e a nuvem onde ficam brutos e finais de vídeo. Este processo vigia todo dia espaço em disco, cota de nuvem, máquina desligada ou travada, atualização de sistema pendente, bateria, conexão e sessão dos aparelhos, e todo mês projeta a capacidade pelo ritmo de produção. Move brutos antigos para o armazenamento frio conforme a regra de retenção, sem apagar nada de forma definitiva. Quando precisa de compra ou de mão humana (trocar aparelho, religar máquina, liberar espaço que exige decisão), põe no lote do dono com o passo exato. Resultado: alerta antes de o disco ou a cota encher, render e aparelhos online com evidência diária e pedidos de intervenção física claros.",
+      "gatilho": "Checagem de saúde todo dia às 5h, projeção de capacidade no primeiro dia útil do mês e alerta imediato quando máquina ou aparelho some do ar.",
+      "cadencia": "diario",
+      "entradas": [
+        "Inventário de máquinas, aparelhos e armazenamentos",
+        "Telemetria de disco, cota, energia e conexão",
+        "Volume de produção de vídeo previsto pelo planejamento",
+        "Regra de retenção de brutos e finais"
+      ],
+      "saidas": [
+        "Relatório diário de saúde com evidência de cada máquina e aparelho online",
+        "Alerta com antecedência quando disco ou cota passa de 80%",
+        "Brutos antigos movidos para armazenamento frio com contagem conferida",
+        "Projeção mensal de capacidade e pedidos de compra ou intervenção no lote do dono"
+      ],
+      "capacidades": [
+        "Leitura de telemetria das máquinas e aparelhos",
+        "Leitura e escrita no armazenamento local e em nuvem, sem exclusão definitiva",
+        "Escrita no Quadro, no Plantão e na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar compra ou troca de equipamento e aumento de plano de armazenamento, e fazer a intervenção física quando necessária."
+    },
+    {
+      "id": "TEC-25",
+      "nome": "Acionar e ensaiar a parada geral dos agentes",
+      "descricao": "Interruptor único que bloqueia de uma vez as ferramentas de escrita de todos os agentes (envio de mensagem, publicação, alteração em conta de anúncio, cobrança), mantém a leitura e preserva filas e estado. A interrupção de um agente cuida de um caso por vez; aqui o problema é sistêmico: plataforma de agentes comprometida, Manual ou modelo envenenado, conector malicioso, o mesmo erro aparecendo em vários agentes ao mesmo tempo. Ao acionar, gera a lista do que estava em voo (mensagens na fila, publicações agendadas, alterações pela metade) e avisa o dono pelo Plantão. A religação é em etapas, por área, começando pelo que protege verba e lead, com conferência do que ficou na fila antes de cada etapa. Todo trimestre faz um ensaio em horário de baixo movimento com tempo de parada e de volta medidos. Resultado: tudo o que sai para fora congelado em minutos, lista do que estava em voo e ensaio trimestral com os tempos registrados.",
+      "gatilho": "Ordem do dono, ficha de crise da direção, ou automático quando dois ou mais agentes entram em parada segura na mesma hora; ensaio na segunda semana de cada trimestre.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Lista de ferramentas de escrita por agente na plataforma",
+        "Estado das filas de envio, publicação e alteração",
+        "Ordem de religação por área escrita no Manual",
+        "Registro de paradas seguras do Diário"
+      ],
+      "saidas": [
+        "Escrita bloqueada em todos os agentes com hora registrada",
+        "Lista do que estava em voo com destino de cada item (segurar, cancelar, reenviar)",
+        "Religação por etapas registrada com conferência de fila",
+        "Relatório do ensaio trimestral com tempo de parada e de volta"
+      ],
+      "capacidades": [
+        "Chave central de bloqueio de escrita na plataforma de agentes",
+        "Leitura das filas de envio e publicação",
+        "Escrita no Plantão, no Quadro e no registro de incidentes"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Autorizar a religação depois de parada real e decidir o destino do que estava em voo e já afetou cliente ou lead."
+    },
+    {
+      "id": "TEC-26",
+      "nome": "Rodar diariamente os casos-sentinela contra os agentes em produção",
+      "descricao": "Os casos de regressão rodam quando a agência muda algo, mas o provedor pode trocar o comportamento do modelo sem aviso e o agente piora em silêncio. Todo dia de madrugada este processo executa uma amostra fixa de casos com resposta conhecida (inclusive recusa, texto de terceiro com ordem embutida e dado faltando) contra cada agente em produção, num modo em que nenhuma ferramenta de escrita funciona, e compara com a linha de base. Queda acima do limite rebaixa o agente para assistido, liga o caminho alternativo de modelo quando existe e abre cartão com os casos que falharam. Diferente da auditoria semanal, que confere o que já saiu, aqui o teste é antes de sair. Resultado: deriva de qualidade detectada em até 24 horas, antes de chegar ao cliente, com histórico diário de acerto por agente.",
+      "gatilho": "Todo dia às 3h, e também logo após aviso de troca de versão de modelo pelo provedor.",
+      "cadencia": "diario",
+      "entradas": [
+        "Casos-sentinela por agente com resposta esperada",
+        "Linha de base de acerto por agente",
+        "Versão de modelo em uso por agente",
+        "Caminho alternativo de modelo previsto no Manual"
+      ],
+      "saidas": [
+        "Placar diário de acerto por agente no Painel",
+        "Agente rebaixado para assistido quando passa do limite de queda, com registro",
+        "Cartão com os casos que falharam e a comparação com a linha de base",
+        "Histórico de deriva por agente e por versão de modelo"
+      ],
+      "capacidades": [
+        "Execução dos agentes em modo sem escrita na plataforma de agentes",
+        "Comparação automática de respostas com a esperada",
+        "Troca de nível e de modelo do agente dentro do roteiro aprovado",
+        "Escrita no Painel e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma; a volta ao nível anterior segue a liberação de mudança."
+    },
+    {
+      "id": "TEC-27",
+      "nome": "Impor tetos de gasto e vigiar o faturamento diário dos provedores",
+      "descricao": "Chave de API vazada ou automação rodando fora dos agentes pode gastar muito num fim de semana sem passar pelo Diário, e o balanço só olha o acumulado uma vez por semana. Este processo prepara, para o dono aplicar, teto de gasto e alerta de faturamento em cada provedor de modelo e em cada ferramenta cobrada por uso. Lê todo dia o consumo direto no painel do provedor e confronta com o custo registrado pelos agentes no Diário. Diferença acima do limite, ou gasto num provedor sem execução correspondente, aciona o Plantão com a recomendação de revogar a chave pelo cofre e a lista de chaves daquele provedor. Resultado: tetos configurados em todos os provedores, consumo conciliado por dia e gasto fora do Diário detectado em até 24 horas.",
+      "gatilho": "Todo dia às 7h para a conciliação, a cada provedor novo homologado e a cada alerta de faturamento enviado por provedor.",
+      "cadencia": "diario",
+      "entradas": [
+        "Painéis de consumo e alertas de faturamento dos provedores",
+        "Custo por execução registrado no Diário",
+        "Orçamento de tecnologia do mês e tetos aprovados",
+        "Inventário de chaves por provedor (só metadados)"
+      ],
+      "saidas": [
+        "Roteiro de configuração de teto e alerta por provedor para o dono aplicar",
+        "Conciliação diária entre consumo do provedor e Diário, com a diferença",
+        "Alerta no Plantão com recomendação de revogação quando a diferença passa do limite",
+        "Registro dos tetos vigentes no inventário de ferramentas"
+      ],
+      "capacidades": [
+        "Leitura dos painéis de consumo e faturamento dos provedores",
+        "Leitura do Diário",
+        "Leitura de metadados do cofre",
+        "Escrita no Plantão, no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Definir e aplicar os tetos de gasto nos provedores e revogar ou trocar chave: só o dono mexe em faturamento e segredo."
+    }
+  ]
+}

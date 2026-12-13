@@ -1,0 +1,694 @@
+{
+  "area": "MID",
+  "nome": "Mídia paga",
+  "processos": [
+    {
+      "id": "MID-01",
+      "nome": "Auditar as contas de anúncio recebidas e emitir o laudo de partida",
+      "descricao": "Examina cada conta que o cliente já tinha nas plataformas de anúncio: estrutura, gasto e resultado dos últimos 12 meses, campanhas e anúncios que já funcionaram, públicos salvos, conjuntos de dados e eventos ligados, histórico de reprovações e restrições, qualidade da conta, forma de pagamento cadastrada, limites de gasto, quem tem acesso e com que papel. Existe porque herdar conta sem ler o histórico repete erro antigo, desperdiça aprendizado acumulado e esconde risco (administrador desconhecido, pagamento em nome de terceiro, restrição antiga). Resultado: laudo no Dossiê com o que manter, o que refazer, o que desligar e os riscos da conta, mais a referência de custo por resultado que vira linha de base das metas.",
+      "gatilho": "Acessos às contas de anúncio conferidos no onboarding, e quando o cliente traz uma conta ou plataforma nova no meio do contrato.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Acesso de leitura às contas de anúncio e ao gerenciador de negócios do cliente",
+        "Ficha de onboarding com oferta, cidade, metas e histórico contado pelo cliente",
+        "Relatórios ou prints de gestores anteriores, quando houver",
+        "Lista de pessoas e empresas com acesso informada pelo cliente"
+      ],
+      "saidas": [
+        "Laudo de auditoria no Dossiê com estrutura atual, gasto e custo por resultado dos últimos 12 meses por objetivo",
+        "Lista do que manter, refazer e desligar, com o motivo de cada item",
+        "Mapa de acessos com usuários, parceiros e papéis, marcando os desconhecidos",
+        "Lista de riscos (restrição, política, pagamento, rastreamento) com gravidade",
+        "Linha de base de custo por resultado entregue ao planejamento do cliente"
+      ],
+      "capacidades": [
+        "Leitura nas plataformas de anúncio e no gerenciador de negócios",
+        "Exportação de relatórios históricos das plataformas",
+        "Leitura e escrita no Dossiê do cliente"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Retirar acesso de usuário ou parceiro desconhecido e trocar a forma de pagamento ficam com o dono e o cliente, a partir do laudo."
+    },
+    {
+      "id": "MID-02",
+      "nome": "Estruturar contas, ativos e nomenclatura no padrão da agência",
+      "descricao": "Deixa cada conta pronta para operar: gerenciador de negócios com conta, página, perfil, número de WhatsApp, domínio e conjunto de dados ligados; papéis de acesso da agência com o menor privilégio que resolve; fuso horário e moeda corretos; campanhas, conjuntos e anúncios com nomes no padrão que deixa ler plataforma, objetivo, público, oferta, criativo e data pelo próprio nome. Existe porque estrutura bagunçada impede relatório automático, confunde as regras de otimização e atrasa a recuperação de conta bloqueada. Resultado: conta auditável e mapa da estrutura no Dossiê.",
+      "gatilho": "Laudo de auditoria concluído, cliente novo sem conta, linha de serviço nova ou auditoria que aponte estrutura fora do padrão.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Laudo de auditoria das contas (MID-01)",
+        "Padrão de nomenclatura e de estrutura do Manual",
+        "Domínio verificado e conjunto de dados configurados pela área de rastreamento",
+        "Convites de acesso aceitos pelo cliente"
+      ],
+      "saidas": [
+        "Ativos ligados no gerenciador, com print da tela de ativos",
+        "Campanhas e anúncios renomeados no padrão, conferidos por varredura automática dos nomes",
+        "Mapa da estrutura no Dossiê com contas, identificadores, ativos e papéis",
+        "Pendências que dependem do cliente abertas no Quadro com prazo"
+      ],
+      "capacidades": [
+        "Escrita nas plataformas de anúncio e no gerenciador de negócios dentro do papel concedido",
+        "Leitura e escrita no Dossiê do cliente e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Criar conta de anúncio nova, aceitar termos da plataforma e conceder ou retirar papel de administrador ficam com o dono ou o cliente; o agente entrega o passo a passo pronto."
+    },
+    {
+      "id": "MID-03",
+      "nome": "Construir e renovar públicos e exclusões",
+      "descricao": "Mantém nas plataformas os públicos de que o plano precisa: listas de clientes e de leads vindas do CRM (com base legal registrada e dado tratado conforme a LGPD), envolvimento com perfil e vídeos, visitantes do site, públicos semelhantes e exclusões de quem já comprou, de quem já é lead em aberto, de funcionários e de quem pediu para não receber contato. Confere tamanho mínimo para entregar, janela de dias e sobreposição entre públicos. Existe para não pagar para falar com quem já converteu e para que o remarketing não morra por lista velha. Resultado: públicos atualizados com data e tamanho registrados.",
+      "gatilho": "Todo dia 1 do mês, quando a base do CRM cresce acima do limite definido no Manual e quando o plano de mídia pede público novo.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Exportação de clientes e leads do CRM com base legal e pedidos de exclusão",
+        "Plano de mídia do mês com os públicos pedidos",
+        "Lista de exclusões fixas registrada no Dossiê",
+        "Eventos de site e de envolvimento disponíveis nas plataformas"
+      ],
+      "saidas": [
+        "Públicos criados ou atualizados com nome no padrão, tamanho e data no registro da conta",
+        "Exclusões aplicadas em todas as campanhas de aquisição, conferidas campanha a campanha",
+        "Alerta de público pequeno demais para entregar ou com sobreposição alta",
+        "Registro de que nenhuma lista enviada contém contato que pediu exclusão"
+      ],
+      "capacidades": [
+        "Escrita de públicos nas plataformas de anúncio",
+        "Leitura da exportação do CRM com os dados já transformados em hash",
+        "Leitura do Dossiê do cliente e escrita no registro da conta"
+      ],
+      "risco": "medio",
+      "decisao_humana": "A primeira vez que uma lista de clientes for enviada às plataformas exige autorização registrada do cliente sobre a base legal; o dono entra só se houver dúvida de LGPD."
+    },
+    {
+      "id": "MID-04",
+      "nome": "Montar as campanhas a partir do plano de mídia aprovado",
+      "descricao": "Traduz o plano de mídia do mês e os pedidos aprovados em campanhas prontas, ainda desligadas: objetivo e evento de otimização certos, estrutura de conjuntos, verba e datas, públicos e exclusões, região e raio, idade, posicionamentos, programação de horário alinhada ao atendimento do cliente, anúncios com as peças aprovadas no formato de cada plataforma (vídeo vertical com área segura para vídeo curto, anúncios de pesquisa e ativos para o buscador, peças com cara de conteúdo nativo para a plataforma de vídeo curto) e links com parâmetros de origem. Inclui o impulsionamento de publicação orgânica ou de criador com o código de autorização do dono do post, e a declaração de categoria especial quando a oferta envolve crédito, emprego, moradia ou tema social. Resultado: campanha montada e cartão movido para a revisão de pré-lançamento.",
+      "gatilho": "Plano de mídia do mês aprovado pelo cliente, pedido de campanha aprovado fora do ciclo, ou publicação orgânica acima do limite de desempenho indicada para impulsionar.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Plano de mídia e verba aprovados pelo cliente",
+        "Peças e textos aprovados vindos da criação, com especificação por formato",
+        "Públicos disponíveis (MID-03)",
+        "Páginas de destino, formulários e números de WhatsApp em funcionamento",
+        "Regras do Dossiê sobre o que o cliente pode e não pode prometer",
+        "Código de autorização do post, quando for impulsionamento"
+      ],
+      "saidas": [
+        "Campanhas, conjuntos e anúncios desligados, com nomes no padrão e identificadores anotados no cartão",
+        "Ficha da campanha com objetivo, evento, verba, datas, públicos, destino e parâmetros de origem",
+        "Cartão movido para revisão de pré-lançamento"
+      ],
+      "capacidades": [
+        "Escrita de campanhas desligadas nas plataformas de anúncio",
+        "Gerador de parâmetros de origem para links",
+        "Leitura do banco de ativos aprovados",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma, desde que verba e datas sigam o plano aprovado; valor fora do plano vira pedido de mudança de verba (MID-18)."
+    },
+    {
+      "id": "MID-05",
+      "nome": "Manter o catálogo de produtos dos anúncios de loja",
+      "descricao": "Para clientes com loja, confere todo dia o diagnóstico do catálogo usado nos anúncios dinâmicos e de compras: preço, preço promocional, estoque, foto, título, categoria e link batendo com o site, itens reprovados pela plataforma e conjuntos de produtos usados nas campanhas. Corrige o que é regra de feed e devolve ao cliente ou à área de sites o que é erro na própria loja. Existe porque produto esgotado ou com preço errado no anúncio gera gasto perdido e reclamação do comprador. Resultado: percentual de itens ativos e lista de erros tratados.",
+      "gatilho": "Diagnóstico diário do catálogo às 6h, alteração de preço ou estoque informada pelo cliente, início e fim de promoção.",
+      "cadencia": "diario",
+      "entradas": [
+        "Catálogo e diagnóstico nas plataformas de anúncio",
+        "Feed da loja ou planilha de produtos",
+        "Calendário de promoções do cliente"
+      ],
+      "saidas": [
+        "Percentual de itens aprovados e ativos no registro diário",
+        "Itens reprovados corrigidos ou devolvidos ao responsável com o motivo",
+        "Conjuntos de produtos atualizados (esgotados fora, itens em promoção dentro)",
+        "Alerta quando o feed passa mais de 24 horas sem atualizar"
+      ],
+      "capacidades": [
+        "Leitura e escrita de catálogo e de regras de feed nas plataformas",
+        "Leitura do site da loja",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "MID-06",
+      "nome": "Revisar a campanha antes de ativar",
+      "descricao": "Um revisor diferente de quem montou passa a lista de pré-lançamento com evidência: verba diária ou total e casa decimal, datas de início e fim, saldo ou cobrança válidos na conta, objetivo e evento de conversão, públicos e exclusões, região, idade, posicionamentos, link abrindo no celular, parâmetros de origem, formulário ou WhatsApp recebendo de fato, texto sem erro, peça igual à aprovada pelo cliente, promessa permitida pela política da plataforma e pelas regras de publicidade da profissão regulamentada, e categoria especial declarada quando cabe. Vale também para toda mudança de orçamento acima do limite do Manual. Resultado: campanha liberada com lista assinada e prints, ou devolvida com o item que falhou.",
+      "gatilho": "Cartão de campanha movido para pronto para lançar, ou mudança de orçamento acima do limite escrito.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Campanha montada e ficha da campanha (MID-04)",
+        "Plano e verba aprovados",
+        "Registro da aprovação das peças pelo cliente",
+        "Lista de pré-lançamento do Manual e regras de publicidade da profissão do cliente no Dossiê"
+      ],
+      "saidas": [
+        "Lista de pré-lançamento preenchida item a item, com print",
+        "Decisão de liberar ou devolver registrada no cartão",
+        "Lead de teste enviado e conferido no destino final"
+      ],
+      "capacidades": [
+        "Leitura nas plataformas de anúncio, incluindo a prévia dos anúncios",
+        "Navegador em visão de celular para testar destino e formulário",
+        "Leitura do CRM para conferir o lead de teste",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Campanha com verba acima do aprovado ou com promessa em área cinzenta de política ou de conselho profissional vai para a Fila do dono antes de ativar."
+    },
+    {
+      "id": "MID-07",
+      "nome": "Lançar a campanha e acompanhar os primeiros sete dias",
+      "descricao": "Ativa a campanha liberada e faz checagens com hora marcada: em 2 horas, aprovação dos anúncios e início de entrega; em 24 horas, gasto dentro do previsto, primeiro lead chegando ao CRM ou ao WhatsApp certo e evento de conversão registrado; em 72 horas, custo inicial contra a meta; no sétimo dia, decisão de manter, ajustar ou pausar. Não mexe na campanha durante a fase de aprendizado, salvo erro. Resultado: registro de lançamento com identificadores e as quatro checagens no cartão, com a decisão final.",
+      "gatilho": "Campanha liberada pela revisão de pré-lançamento (MID-06), na data e hora do plano.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Lista de pré-lançamento assinada",
+        "Ficha da campanha com metas de custo por resultado",
+        "Acesso ao CRM e ao registro de conversas para conferir a chegada dos leads"
+      ],
+      "saidas": [
+        "Identificadores da campanha e horário de ativação no Diário",
+        "Quatro checagens registradas no cartão com os números de cada uma",
+        "Decisão do sétimo dia (manter, ajustar ou pausar) com o motivo",
+        "Aviso ao atendimento do cliente de que a campanha está no ar"
+      ],
+      "capacidades": [
+        "Escrita de status nas plataformas de anúncio",
+        "Leitura do CRM",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma, porque a ativação já foi liberada; pausar no sétimo dia segue a regra do Manual."
+    },
+    {
+      "id": "MID-08",
+      "nome": "Vigiar o ritmo de gasto de hora em hora",
+      "descricao": "Compara a cada hora o gasto acumulado de cada conta e campanha com o previsto para aquele horário e com o teto diário e mensal do cliente, inclusive de madrugada, no fim de semana e no feriado. Pega orçamento digitado errado, campanha duplicada, regra automática que subiu verba e subentrega por anúncio parado. Pausa sozinho a campanha que passa do teto escrito e avisa; subentrega vira alerta para a otimização. Resultado: estouro ou subentrega detectado em até uma hora, e nenhum cliente acima da verba aprovada sem decisão registrada.",
+      "gatilho": "A cada hora cheia, todos os dias.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Gasto por hora das plataformas de anúncio",
+        "Tetos diário e mensal por cliente e por campanha registrados no Dossiê",
+        "Curva esperada de gasto por horário de cada conta"
+      ],
+      "saidas": [
+        "Registro horário de ritmo de gasto por conta",
+        "Campanha pausada com horário e motivo quando passa do teto",
+        "Alerta no Plantão quando o estouro passa do valor definido pelo dono",
+        "Alerta de subentrega encaminhado à otimização"
+      ],
+      "capacidades": [
+        "Leitura de gasto nas plataformas de anúncio",
+        "Escrita de status (pausar) nas plataformas",
+        "Envio de alerta no Plantão e escrita no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Liberar gasto acima do teto mensal aprovado fica com o dono, com a aprovação do cliente registrada."
+    },
+    {
+      "id": "MID-09",
+      "nome": "Vigiar saldo, cobrança e meio de pagamento das contas",
+      "descricao": "Confere todo dia o saldo pré-pago (Pix e boleto), boleto de recarga a vencer, limite de gasto da conta, cobrança recusada no cartão e dívida pendente em cada conta, e calcula quantos dias de veiculação o saldo cobre. Prepara o aviso ao cliente com o valor sugerido e o passo exato para recarregar, com reforço na quinta para cobrir o fim de semana e antes de feriado prolongado. O agente nunca paga, nunca digita dado de pagamento e nunca pede cartão por mensagem. Depois da recarga, confirma que as campanhas voltaram a veicular. Resultado: nenhuma campanha para por falta de pagamento sem aviso feito com três dias de antecedência.",
+      "gatilho": "Todo dia às 7h, na quinta com projeção até a segunda, e na hora em que a plataforma avisa falha de cobrança.",
+      "cadencia": "diario",
+      "entradas": [
+        "Saldo, limite e histórico de cobrança de cada conta",
+        "Gasto diário médio e verba restante do mês",
+        "Calendário de feriados nacionais e locais",
+        "Contato financeiro do cliente registrado no Dossiê"
+      ],
+      "saidas": [
+        "Tabela diária de dias de saldo restantes por conta",
+        "Aviso ao cliente com valor, prazo e passo a passo, entregue ao atendimento para envio",
+        "Confirmação de retomada da entrega depois da recarga",
+        "Alerta no Plantão quando a conta de um cliente parou por pagamento"
+      ],
+      "capacidades": [
+        "Leitura de faturamento e saldo nas plataformas de anúncio",
+        "Modelos aprovados de aviso de recarga",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Pagar e recarregar é sempre do cliente; o dono decide como agir com cliente que deixa a conta parada por falta de pagamento repetidas vezes."
+    },
+    {
+      "id": "MID-10",
+      "nome": "Vigiar a saúde das contas, páginas e anúncios",
+      "descricao": "Varre a cada hora o status de revisão de cada anúncio, a qualidade e as restrições de cada conta, página, perfil e gerenciador, avisos de política, verificação de anunciante pendente, limite de gasto imposto pela plataforma e queda de entrega por anúncio limitado. Repete a checagem até duas horas depois de todo anúncio novo. Existe porque reprovação e restrição costumam chegar de madrugada e ninguém percebe até o lead parar. Resultado: reprovação ou restrição vira cartão em no máximo uma hora, com a regra citada pela plataforma.",
+      "gatilho": "A cada hora, todos os dias, e até duas horas depois de cada anúncio novo subir.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Status de revisão e de entrega dos anúncios",
+        "Painel de qualidade e de restrições das contas, páginas e perfis",
+        "Lista de contas ativas e identificadores no Dossiê"
+      ],
+      "saidas": [
+        "Cartão de incidente por reprovação ou restrição, com print e a regra citada",
+        "Painel de saúde por conta (ativa, limitada, restrita)",
+        "Alerta no Plantão quando conta, página ou gerenciador cai",
+        "Lista de verificações pendentes com o prazo dado pela plataforma"
+      ],
+      "capacidades": [
+        "Leitura de status e qualidade nas plataformas de anúncio",
+        "Escrita no Quadro e envio de alerta no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "MID-11",
+      "nome": "Tratar reprovação, restrição e bloqueio de conta",
+      "descricao": "Identifica a política apontada, corrige a peça, o texto ou o destino e pede revisão pelo canal oficial quando é anúncio. Quando é conta, página, perfil ou gerenciador restrito, reúne o motivo alegado, o histórico, os documentos e o texto de contestação, e deixa tudo pronto para o dono ou o cliente protocolar, porque a plataforma exige identidade. Ao mesmo tempo prepara a alternativa permitida (conta reserva, outro formato, outra promessa) e passa ao atendimento o aviso ao cliente com prazo realista. Acompanha a resposta e reabre se o pedido for negado sem fundamento. Resultado: anúncio de volta ao ar, ou recurso protocolado e acompanhado com a veiculação mantida pelo plano alternativo.",
+      "gatilho": "Cartão de incidente aberto pela vigilância de saúde (MID-10) ou aviso direto da plataforma.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cartão de incidente com print e regra citada",
+        "Políticas vigentes da plataforma e regras da profissão do cliente",
+        "Histórico da conta e documentos do cliente guardados no Dossiê",
+        "Plano de contingência do cliente (MID-22)"
+      ],
+      "saidas": [
+        "Anúncio corrigido e reenviado com o identificador da nova revisão",
+        "Dossiê do recurso (motivo, provas, texto) pronto na Fila do dono quando exige identidade",
+        "Aviso ao cliente com prazo realista entregue ao atendimento",
+        "Registro do desfecho e da lição aprendida no Manual"
+      ],
+      "capacidades": [
+        "Escrita de anúncios e pedidos de revisão nas plataformas",
+        "Leitura das centrais de política das plataformas",
+        "Leitura e escrita no Dossiê, no Quadro e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Protocolar recurso que pede identidade, ativar conta reserva e aceitar termos ficam com o dono ou o cliente; mudar a promessa do anúncio precisa da aprovação do cliente."
+    },
+    {
+      "id": "MID-12",
+      "nome": "Pausar a veiculação quando o destino ou o atendimento falha",
+      "descricao": "Quando a página de destino cai, o formulário dá erro, o WhatsApp do anúncio desconecta, a oferta vence, o produto esgota, a agenda do cliente lota ou a loja fecha por feriado, férias ou imprevisto, pausa ou reduz os anúncios que apontam para lá e religa quando a situação volta, conferindo a primeira entrega. Existe para que a verba não leve gente para lugar nenhum nem gere lead que ninguém atende. Resultado: horário de pausa e de retomada registrados, com o gasto evitado estimado.",
+      "gatilho": "Alerta de página fora do ar, formulário com falha, número desconectado, oferta expirada, ou aviso do cliente sobre agenda cheia, estoque zerado, férias ou fechamento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Alertas de disponibilidade de páginas, formulários e números vindos da área de sites e do CRM",
+        "Avisos do cliente recebidos pelo atendimento",
+        "Mapa de quais anúncios apontam para cada destino"
+      ],
+      "saidas": [
+        "Anúncios pausados ou reduzidos com horário e motivo no Diário",
+        "Retomada registrada com a checagem da primeira entrega",
+        "Estimativa do gasto evitado durante a pausa"
+      ],
+      "capacidades": [
+        "Escrita de status e orçamento nas plataformas de anúncio",
+        "Leitura dos alertas de disponibilidade",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Pausa que passe de 72 horas sobe para o dono decidir o destino da verba não gasta."
+    },
+    {
+      "id": "MID-13",
+      "nome": "Otimizar as campanhas em veiculação",
+      "descricao": "Na segunda cedo lê o que as campanhas fizeram no fim de semana ou feriado (gasto, custo por resultado, anúncios pausados por regra, leads sem resposta) e corrige antes das 9h. Na terça e na quinta de manhã aplica as regras do Manual sobre os números dos últimos dias: pausa anúncio e conjunto acima do custo limite quando já há volume para decidir, redistribui verba para o que converte dentro do teto, sobe orçamento em degraus que não derrubam o aprendizado, ajusta lances, horários e posicionamentos, e registra cada mudança com motivo e efeito esperado. Não mexe em sexta nem em véspera de feriado, salvo emergência. Resultado: registro de alterações por conta e efeito medido na semana seguinte.",
+      "gatilho": "Segunda às 6h (revisão do fim de semana e do primeiro dia útil depois de feriado), terça e quinta às 8h, e alerta de desempenho vindo da área de dados.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Números por campanha, conjunto e anúncio dos últimos 3, 7 e 14 dias",
+        "Metas e limites de custo por resultado do plano",
+        "Qualidade dos leads por campanha (MID-15)",
+        "Regras de otimização e limites de verba do agente no Manual"
+      ],
+      "saidas": [
+        "Registro de alterações por conta, cada uma com motivo e efeito esperado",
+        "Resumo do fim de semana no cartão de cada conta",
+        "Efeito das mudanças da semana anterior medido e anotado",
+        "Pedido de mudança de verba quando a recomendação passa do limite"
+      ],
+      "capacidades": [
+        "Leitura e escrita de orçamento, lances, status e segmentação nas plataformas",
+        "Leitura do Painel e do CRM",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma dentro do limite escrito; o que passa dele vira pedido de mudança de verba (MID-18)."
+    },
+    {
+      "id": "MID-14",
+      "nome": "Minerar termos de pesquisa e manter as negativas",
+      "descricao": "Lê os termos reais que acionaram os anúncios de pesquisa e das campanhas automáticas que mostram termos, bloqueia os irrelevantes (emprego, grátis, curso, concorrente fora do escopo, outra cidade, serviço que o cliente não presta), promove a palavra-chave os que convertem e mantém listas de negativas compartilhadas por nicho. Existe porque no buscador o desperdício mora em termo ruim que ninguém olhou. Resultado: negativas atualizadas, termos promovidos e gasto em termo ruim medido na semana.",
+      "gatilho": "Toda segunda pela manhã, e todo dia na primeira semana de campanha de pesquisa nova.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Relatório de termos de pesquisa por campanha",
+        "Lista de serviços, cidades e exclusões do Dossiê",
+        "Listas de negativas compartilhadas por nicho no Manual"
+      ],
+      "saidas": [
+        "Negativas adicionadas por campanha e nas listas compartilhadas, com data",
+        "Termos promovidos a palavra-chave com o histórico de conversão",
+        "Gasto em termos bloqueados na semana, comparado com a semana anterior"
+      ],
+      "capacidades": [
+        "Leitura de relatórios de termos e escrita de palavras-chave e negativas na plataforma de pesquisa",
+        "Escrita no Diário"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "MID-15",
+      "nome": "Conferir o sinal de conversão e a qualidade dos leads por campanha",
+      "descricao": "Do lado da mídia, confere toda semana se os eventos de conversão chegam às plataformas sem duplicidade e com boa correspondência, se o número de leads informado pela plataforma bate com o que chegou ao CRM e ao WhatsApp (vazamento de lead), se os eventos de lead qualificado e venda devolvidos pelo CRM estão sendo recebidos, e qual campanha traz lead que vira conversa, agendamento e venda. Passa à área de rastreamento o que está quebrado. Existe porque otimizar por lead barato que não compra queima verba. Resultado: tabela de qualidade por campanha e divergências abertas no Quadro com dono.",
+      "gatilho": "Toda quarta pela manhã, e quando a diferença entre leads da plataforma e do CRM passa de 10% em um dia.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Relatório de eventos e qualidade de correspondência nas plataformas",
+        "Leads por origem e etapa no CRM",
+        "Mapa de eventos de conversão esperados por cliente"
+      ],
+      "saidas": [
+        "Tabela semanal por campanha com leads na plataforma, leads no CRM, taxa de qualificação e vendas",
+        "Divergências de rastreamento abertas no Quadro para a área de rastreamento",
+        "Recomendação de troca de evento de otimização quando o dado sustenta"
+      ],
+      "capacidades": [
+        "Leitura de eventos e diagnósticos de conjuntos de dados nas plataformas",
+        "Leitura do CRM por origem e etapa",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "MID-16",
+      "nome": "Rodar testes de criativo, público e oferta nas contas",
+      "descricao": "Executa a agenda de testes do plano: escreve antes a hipótese, a variável única que muda, a verba, a duração e o critério de vitória; monta o teste com a ferramenta de teste da plataforma ou com divisão controlada; não mexe durante o período; e encerra na data com veredito escrito e grau de confiança. O aprendizado entra no Dossiê e no registro de aprendizados e vira insumo da pauta de criação. Resultado: um veredito por teste, com números.",
+      "gatilho": "Abertura de rodada a cada 15 dias, conforme a agenda de testes do plano do cliente.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Agenda de testes e hipóteses do plano do cliente",
+        "Peças e variações aprovadas pela criação",
+        "Verba reservada para teste no plano de mídia"
+      ],
+      "saidas": [
+        "Ficha do teste com hipótese, variável, verba, duração e critério escritos antes de rodar",
+        "Veredito com números e grau de confiança na data marcada",
+        "Aprendizado registrado no Dossiê e enviado como insumo à criação"
+      ],
+      "capacidades": [
+        "Ferramentas de teste das plataformas de anúncio",
+        "Planilha ou calculadora de significância",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Teste com oferta nova (desconto, condição, preço) precisa da aprovação do cliente registrada antes de rodar."
+    },
+    {
+      "id": "MID-17",
+      "nome": "Detectar fadiga de criativo e encomendar reposição",
+      "descricao": "Acompanha por peça a frequência, a queda da taxa de clique e da retenção dos vídeos e a subida do custo por resultado. Ao cruzar o limite do Manual, abre pedido para a criação com contrato completo: o que funcionou, o que cansou, ângulo sugerido, formatos, quantidade e prazo. Garante estoque mínimo de peças aprovadas e ainda não usadas por conta, para a campanha nunca ficar sem anúncio bom. Resultado: cartão de criação aberto antes de o custo disparar e estoque de peças conferido.",
+      "gatilho": "Toda quarta, e alerta de frequência ou de queda de clique acima do limite do Manual.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Métricas por anúncio dos últimos 7 e 28 dias",
+        "Limites de fadiga do Manual",
+        "Estoque de peças aprovadas no banco de ativos"
+      ],
+      "saidas": [
+        "Lista de peças em fadiga com os números que justificam",
+        "Cartão de pedido para a criação com contrato completo e prazo",
+        "Contagem de peças em estoque por conta, com alerta quando abaixo do mínimo"
+      ],
+      "capacidades": [
+        "Leitura de métricas por anúncio nas plataformas",
+        "Leitura do banco de ativos",
+        "Escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "MID-18",
+      "nome": "Projetar o fechamento do mês e pedir mudança de verba",
+      "descricao": "Calcula para cada conta quanto já gastou, quanto falta e qual verba diária fecha o mês exatamente no valor aprovado, considerando os dias restantes, feriados e datas de pico. Ajusta orçamentos dentro do limite escrito. Quando o resultado pede aumentar, cortar ou remanejar além do limite, ou a projeção desvia mais de 10%, monta o pedido com número atual, projeção, risco e o texto de aprovação para o cliente, e só executa depois do sim do dono e da aprovação do cliente registrados. Resultado: projeção registrada e nenhum desvio de fechamento sem decisão.",
+      "gatilho": "Toda segunda e nos dias 10, 20 e 25 de cada mês, e quando a otimização recomenda mudança acima do limite.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Gasto acumulado por conta e campanha",
+        "Verba aprovada do mês e limites de remanejamento do Manual",
+        "Calendário de feriados e de datas comerciais do cliente",
+        "Recomendações de mudança vindas da otimização"
+      ],
+      "saidas": [
+        "Projeção de fechamento por conta com a verba diária recomendada",
+        "Orçamentos ajustados dentro do limite, registrados no Diário",
+        "Pedido de mudança de verba na Fila do dono com números, risco e texto para o cliente",
+        "Execução da mudança registrada depois das duas aprovações"
+      ],
+      "capacidades": [
+        "Leitura de gasto e escrita de orçamento nas plataformas de anúncio",
+        "Planilha de projeção",
+        "Escrita na Fila do dono, no Quadro e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Toda mudança de verba fora do limite escrito precisa do sim do dono e da aprovação registrada do cliente."
+    },
+    {
+      "id": "MID-19",
+      "nome": "Auditar as alterações feitas nas contas",
+      "descricao": "Lê o registro de atividade de cada conta e cruza com o Quadro e o Diário: mudança sem cartão correspondente (cliente mexeu, regra automática agiu, outro usuário ou parceiro entrou, alguém da agência agiu fora do processo) vira alerta. Confere também a lista de usuários e parceiros com acesso e aponta quem é novo. Existe porque mudança sem autor conhecido é a origem de estouro de verba e de perda de conta. Resultado: toda alteração de orçamento, status, público e acesso com autor e motivo conhecidos.",
+      "gatilho": "Todo dia às 8h.",
+      "cadencia": "diario",
+      "entradas": [
+        "Registro de atividade das contas de anúncio",
+        "Cartões do Quadro e execuções do Diário do dia anterior",
+        "Lista de acessos esperados no Dossiê"
+      ],
+      "saidas": [
+        "Relatório diário de alterações conciliadas e não conciliadas por conta",
+        "Alerta por alteração sem autor conhecido, com o que mudou antes e depois",
+        "Lista de acessos novos ou inesperados"
+      ],
+      "capacidades": [
+        "Leitura do registro de atividade e dos usuários das contas",
+        "Leitura do Quadro e do Diário",
+        "Escrita no Quadro e envio de alerta no Plantão"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Retirar acesso de terceiro desconhecido fica com o dono e o cliente."
+    },
+    {
+      "id": "MID-20",
+      "nome": "Executar a mídia das datas comerciais e dos picos de venda",
+      "descricao": "Para cada data do calendário comercial aprovado (Black Friday, Dia das Mães, Natal, abertura de carrinho de infoprodutor, data própria do cliente), cumpre os marcos de mídia de trás para frente: públicos de aquecimento e estrutura prontos a 21 dias, campanhas montadas e revisadas a 10, aquecimento no ar a 7, verba de pico aprovada de antemão. Da véspera ao dia seguinte, vigia gasto, destino, pagamento e entrega a cada 30 minutos, e desliga no horário certo para não anunciar oferta vencida. Resultado: campanha no ar na data, cada marco com evidência no Quadro e registro de meia em meia hora no pico.",
+      "gatilho": "21 dias antes de cada data marcada no calendário comercial do cliente; plantão reforçado da véspera ao dia seguinte.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Calendário comercial e plano da data aprovados pelo cliente",
+        "Oferta, peças e páginas da data",
+        "Verba de pico aprovada"
+      ],
+      "saidas": [
+        "Marcos de 21, 10 e 7 dias cumpridos com evidência no Quadro",
+        "Registro de meia em meia hora durante o pico",
+        "Campanhas da data desligadas no horário de fim da oferta, com print",
+        "Balanço da data com gasto, resultado e lições para o próximo ano"
+      ],
+      "capacidades": [
+        "Leitura e escrita nas plataformas de anúncio",
+        "Leitura dos alertas de destino e de pagamento",
+        "Escrita no Quadro, no Diário e no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "A verba extra de pico e a oferta da data precisam estar aprovadas pelo cliente e pelo dono antes do primeiro marco."
+    },
+    {
+      "id": "MID-21",
+      "nome": "Virar o mês nas contas e conciliar o gasto do mês fechado",
+      "descricao": "No último dia do mês às 23h e no dia 1 às 6h aplica as verbas do novo mês, redefine os limites de gasto das contas, encerra anúncios de oferta vencida, troca datas e preços nos textos e confere se nada ficou rodando com a verba antiga. No fechamento, concilia o gasto de cada plataforma por conta e campanha com a verba aprovada e com as faturas e recibos emitidos pelas plataformas, explicando cada diferença. Entrega os números fechados à área de dados e ao financeiro. Resultado: lista conferida por conta até as 8h do dia 1 e planilha de conciliação do mês.",
+      "gatilho": "Último dia do mês às 23h e dia 1 às 6h.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Plano de mídia e verba aprovados do novo mês",
+        "Gasto final do mês por conta e campanha",
+        "Faturas e recibos disponíveis nas plataformas",
+        "Lista de ofertas com data de validade"
+      ],
+      "saidas": [
+        "Lista de virada conferida por conta com print dos orçamentos novos",
+        "Anúncios de oferta vencida desligados",
+        "Planilha de conciliação com gasto, verba aprovada, fatura e diferença explicada",
+        "Números fechados entregues à área de dados e ao financeiro"
+      ],
+      "capacidades": [
+        "Leitura e escrita de orçamentos e limites nas plataformas de anúncio",
+        "Leitura de faturas e recibos nas plataformas",
+        "Planilha de conciliação",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Gasto acima da verba aprovada no mês fechado vai para a Fila do dono com proposta de como tratar com o cliente."
+    },
+    {
+      "id": "MID-22",
+      "nome": "Manter a estrutura reserva e o plano de contingência",
+      "descricao": "Confere se cada cliente tem conta de anúncio reserva com histórico, segundo administrador do lado do cliente, domínio verificado, conjunto de dados compartilhado, públicos que dá para recriar e cópia da estrutura das campanhas ativas, e testa a recolocação de uma campanha. Existe porque bloqueio de conta tira o cliente do ar por semanas quando não há plano. Resultado: plano de contingência por cliente no Dossiê, testado e capaz de recolocar campanhas no ar em horas.",
+      "gatilho": "Agenda trimestral e fim do onboarding de cada cliente de mídia.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Mapa da estrutura e dos acessos do cliente (MID-02)",
+        "Lista de públicos e eventos usados nas campanhas ativas",
+        "Histórico de incidentes de conta do cliente"
+      ],
+      "saidas": [
+        "Plano de contingência no Dossiê com passos, responsáveis e tempo estimado",
+        "Cópia exportada da estrutura das campanhas ativas, com data",
+        "Resultado do teste de recolocação registrado",
+        "Pendências de reserva (conta, administrador, domínio) abertas no Quadro"
+      ],
+      "capacidades": [
+        "Leitura e exportação de estrutura nas plataformas de anúncio",
+        "Leitura do gerenciador de negócios",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Criar conta reserva e nomear administrador são do dono ou do cliente; o agente entrega o passo a passo pronto."
+    },
+    {
+      "id": "MID-23",
+      "nome": "Absorver mudanças de produto das plataformas de anúncio e aplicar na carteira",
+      "descricao": "Traduz em ação nas contas da carteira as mudanças de produto das plataformas: tipo de campanha novo, opção de segmentação retirada, janela de atribuição alterada, formato descontinuado, exigência nova de verificação ou de configuração. A mudança técnica de integração, a regra jurídica e o impacto no negócio ficam com outras áreas; aqui o foco é o que muda na operação de mídia. Avalia o efeito em cada tipo de conta, testa numa conta piloto, propõe a mudança no Manual de mídia e lista as contas e campanhas a migrar com prazo. Existe porque mudança ignorada vira queda de resultado sem explicação ou campanha desligada na data de corte. Resultado: nota de impacto, teste piloto registrado e migração concluída na carteira antes da data de corte da plataforma.",
+      "gatilho": "Comunicado oficial de plataforma, variação inexplicada no mesmo indicador em várias contas ao mesmo tempo, e leitura semanal das novidades das plataformas.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Comunicados, notas de versão e central de ajuda das plataformas de anúncio",
+        "Indicadores das contas da carteira para detectar variação simultânea",
+        "Manual de mídia vigente",
+        "Lista de contas e campanhas ativas por tipo e objetivo"
+      ],
+      "saidas": [
+        "Nota de impacto com o que muda, contas afetadas, data de corte e recomendação",
+        "Teste piloto registrado no Diário com antes e depois",
+        "Proposta de mudança no Manual de mídia",
+        "Cartões de migração no Quadro por conta, com prazo anterior à data de corte",
+        "Confirmação de migração concluída por conta, com evidência"
+      ],
+      "capacidades": [
+        "Leitura de comunicados e documentação das plataformas de anúncio",
+        "Leitura e escrita nas plataformas de anúncio",
+        "Leitura do Painel",
+        "Escrita no Quadro, no Diário e no Manual"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar mudança no Manual que altera a forma de operar todas as contas ou que exige gasto de teste fora da verba aprovada; migração rotineira dentro do Manual não precisa do dono."
+    },
+    {
+      "id": "MID-24",
+      "nome": "Operar os anúncios patrocinados dentro de marketplaces e apps de delivery",
+      "descricao": "Gere a mídia paga interna de plataformas onde o cliente vende, como destaque em app de delivery, anúncio de produto em marketplace e impulsionamento em plataforma de agendamento: campanhas e cupons da própria plataforma, lance, verba diária, horários de pico e corte quando a cozinha, a agenda ou o estoque não acompanham. Existe porque para restaurante, loja e serviço com agenda esse canal costuma vender mais barato que rede social e fica sem dono. Resultado: gasto, pedidos e custo por pedido dessas campanhas no Painel, comparáveis com as outras plataformas, sem estouro de verba e sem anúncio rodando com operação parada.",
+      "gatilho": "Plano de mídia que inclui marketplace ou app de delivery, promoção aberta pela plataforma, e leitura diária nos horários de pico.",
+      "cadencia": "diario",
+      "entradas": [
+        "Plano de mídia aprovado com verba por plataforma",
+        "Acesso ao painel de anúncios do marketplace ou app, concedido pelo cliente",
+        "Horário de funcionamento, capacidade da cozinha ou agenda e estoque informados pelo cliente",
+        "Regras de lance e corte do Manual de mídia"
+      ],
+      "saidas": [
+        "Campanhas e cupons configurados dentro da verba aprovada",
+        "Ajustes de lance, verba e horário registrados no Diário",
+        "Gasto, pedidos e custo por pedido por plataforma lançados no Painel",
+        "Pausas por falta de capacidade ou estoque registradas com motivo e religação"
+      ],
+      "capacidades": [
+        "Leitura e escrita no painel de anúncios de marketplaces e apps de delivery",
+        "Leitura do Dossiê do cliente",
+        "Escrita no Painel, no Diário e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aderir a promoção ou cupom que reduz a margem do cliente ou cria custo fora da verba aprovada; ajuste de lance e pausa dentro do limite escrito não precisa do dono."
+    },
+    {
+      "id": "MID-25",
+      "nome": "Bloquear lead falso e tráfego inválido e pedir reembolso",
+      "descricao": "Defende as contas contra robô preenchendo formulário, clique de concorrente, lead com telefone inexistente ou repetido e tráfego de origem suspeita. Vigia picos de clique sem conversa, leads com padrão de robô e dados repetidos, pede à área de sites proteção nos formulários (campo isca, verificação de telefone, limite por origem), exclui posicionamentos, sites parceiros, faixas de endereço e públicos suspeitos, tira os leads falsos do sinal de conversão devolvido às plataformas e monta o pedido de crédito por tráfego inválido onde a plataforma aceita. Complementa a conferência semanal de qualidade de leads com resposta no mesmo dia. Existe porque lead falso queima verba, polui o CRM, ensina o algoritmo errado e faz o cliente achar que a agência entrega lixo. Resultado: ataque contido no mesmo dia, leads falsos marcados e valor contestado registrado.",
+      "gatilho": "Pico de cliques ou leads fora do padrão, alerta de lead inválido vindo do CRM, e varredura diária das contas com formulário e pesquisa.",
+      "cadencia": "diario",
+      "entradas": [
+        "Leads recebidos com origem, horário e dados de contato",
+        "Métricas de clique, conversão e posicionamento por campanha",
+        "Relatórios de tráfego inválido das plataformas",
+        "Regras de detecção do Manual de mídia"
+      ],
+      "saidas": [
+        "Alerta do ataque com evidência e campanhas afetadas",
+        "Exclusões de posicionamentos, origens e públicos aplicadas e registradas",
+        "Leads falsos marcados no CRM e retirados do sinal devolvido às plataformas",
+        "Pedido de proteção de formulário aberto para a área de sites no Quadro",
+        "Pedido de crédito por tráfego inválido montado, com valor contestado e resultado registrado"
+      ],
+      "capacidades": [
+        "Leitura e escrita nas plataformas de anúncio",
+        "Leitura e marcação de leads no CRM",
+        "Escrita no Quadro, no Diário e no Dossiê"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Enviar a contestação formal quando a plataforma exige identidade do titular, e pausar campanha inteira de cliente com alto volume; exclusões e marcação de lead falso dentro do Manual não precisam do dono."
+    },
+    {
+      "id": "MID-26",
+      "nome": "Manter o status de parceiro e os canais de suporte das plataformas de anúncio",
+      "descricao": "Quando uma conta é bloqueada no sábado ou um anúncio fica preso em revisão às vésperas de uma data forte, o que resolve rápido é o suporte prioritário que a agência só tem enquanto mantém o status de parceiro nas plataformas (certificações em dia, gasto mínimo gerido, gerente de conta ativo). Todo mês confere os requisitos de cada programa de parceiro, as certificações a renovar, os contatos ativos e o roteiro de abertura de chamado por plataforma, e registra o tempo de resposta de cada chamado aberto no período. Avisa com antecedência quando um requisito vai cair e encomenda o estudo de certificação ou a correção. Resultado: status de parceiro mantido, lista de contatos e caminhos de suporte atualizada para o tratamento de bloqueio (MID-11) e para a área de tecnologia usarem, e nenhum requisito vencido de surpresa.",
+      "gatilho": "Agenda mensal, certificação ou requisito a menos de 30 dias do vencimento, e chamado de suporte encerrado.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Requisitos vigentes dos programas de parceiro de cada plataforma",
+        "Gasto gerido no período por plataforma, somado da carteira",
+        "Lista de certificações com titular e data de vencimento",
+        "Histórico de chamados de suporte com abertura, resposta e desfecho"
+      ],
+      "saidas": [
+        "Situação do status de parceiro por plataforma com requisitos cumpridos e em risco",
+        "Alerta antecipado no Quadro para cada requisito ou certificação perto de vencer",
+        "Lista de contatos, gerentes de conta e roteiro de abertura de chamado atualizada no Manual de mídia",
+        "Tempo médio de resposta de suporte por plataforma lançado no Painel"
+      ],
+      "capacidades": [
+        "Leitura dos painéis de parceiro das plataformas de anúncio",
+        "Leitura do gasto consolidado da carteira",
+        "Escrita no Manual, no Quadro, no Painel e no Diário"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Fazer prova de certificação em nome próprio, aceitar termos do programa de parceiro e decidir se vale gastar para cumprir requisito mínimo ficam com o dono; o acompanhamento e os alertas não precisam dele."
+    },
+    {
+      "id": "MID-27",
+      "nome": "Rodar campanhas de recrutamento de pessoal para o cliente",
+      "descricao": "Restaurante, loja com várias unidades e clínica contratam com frequência (garçom, vendedora, recepcionista) e pedem a divulgação da vaga à agência que já opera os anúncios. Anúncio de vaga tem regra própria nas plataformas (categoria especial que limita idade, gênero e raio de segmentação) e na lei (sem critério discriminatório no texto, dados de candidato tratados conforme a LGPD). Monta o anúncio e o formulário de candidatura com texto revisado pelo jurídico, declara a categoria especial, encaminha cada candidato ao responsável do cliente sem guardar currículo além do prazo combinado e mantém a verba separada da verba de venda. Resultado: candidaturas por vaga e custo por candidato registrados à parte dos indicadores comerciais, sem reprovação de conta por política de emprego.",
+      "gatilho": "Pedido do cliente para divulgar vaga, dentro do escopo do contrato ou como avulso já orçado e aceito.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Descrição da vaga, local, salário ou faixa e responsável pela seleção no cliente",
+        "Verba de recrutamento aprovada, separada da verba de venda",
+        "Texto do anúncio e do formulário revisados pelo jurídico",
+        "Prazo de retenção dos dados de candidato combinado com o cliente"
+      ],
+      "saidas": [
+        "Campanha de vaga publicada com a categoria especial declarada e identificador registrado",
+        "Formulário de candidatura com aviso de privacidade e encaminhamento ao responsável do cliente",
+        "Candidaturas e custo por candidato por vaga lançados no Painel em linha própria",
+        "Registro de descarte dos dados de candidato ao fim do prazo combinado"
+      ],
+      "capacidades": [
+        "Escrita de campanhas e formulários nas plataformas de anúncio",
+        "Envio de candidatos ao responsável do cliente por canal combinado",
+        "Escrita no Painel, no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aceitar o avulso e o valor, e liberar verba de recrutamento fora do contrato ficam com o dono; o texto da vaga precisa do sim do cliente."
+    }
+  ]
+}

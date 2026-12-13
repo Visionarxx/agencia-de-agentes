@@ -1,0 +1,45 @@
+{
+  "notas": [
+    {
+      "desenho": 1,
+      "nota": 3,
+      "justificativa": "São 51 fichas, 12 chefes e 6 papéis por cliente, o que com 25 clientes passa de 190 instâncias para um dono só montar, testar e manter. A escada de escalada é clara (agente, chefe, coordenador geral, dono), mas ela tem quatro degraus e onze chefes que só distribuem fila e viram ponto de falha cada um. A estimativa de 8 a 12 itens por dia na Fila do dono não leva em conta que 25 clientes multiplicam peças sensíveis e primeiras campanhas, e o próprio desenho admite que os 30 minutos deixam de fechar com a carteira crescendo."
+    },
+    {
+      "desenho": 2,
+      "nota": 5,
+      "justificativa": "A célula modelo criada pelo engenheiro a partir de instrução única versionada é o jeito certo de escalar cliente sem escrever prompt novo, e o chefe de gabinete que devolve item incompleto protege o tempo do dono. O problema é o volume: 34 fichas e 5 instâncias por cliente dão perto de 155 agentes com 25 clientes, e o próprio desenho reconhece que 25 células é exatamente o ponto em que o coordenador geral deixa de dar conta. Cinco agentes respondem direto ao dono, o que dilui a quem ele recorre quando algo quebra."
+    },
+    {
+      "desenho": 3,
+      "nota": 5.5,
+      "justificativa": "A linha de montagem é fácil de entender e de enxergar (em que estação o cartão está, onde trava), e é o único desenho que manda ligar por fases e escreve a estação reserva de cada agente que cai. Mesmo assim são 37 fichas, muitas passagens para uma peça simples, e o Controlador de fluxo é relógio único da operação. A escada de escalada é concreta, com prazos em minutos e horas, mas o dono responde a quatro agentes e precisa entender dez departamentos para manter isso de pé."
+    },
+    {
+      "desenho": 4,
+      "nota": 7,
+      "justificativa": "É o único que uma pessoa consegue montar e manter: 11 fichas, separações só onde a segurança obriga, escalada de no máximo três degraus e quatro interlocutores diretos com papéis que não se confundem (coordenação, revisão, dinheiro, sistema). Tem quadro de contingência escrito agente por agente, o que responde de forma direta a quem recorrer quando algo cai. Perde pontos porque com 25 clientes o A09 vira juiz único e gargalo de tudo que sai, o A05 junta texto, arte e vídeo com risco real de queda de qualidade, e o A01 acumula coordenação e mesa do dono sem reserva."
+    },
+    {
+      "desenho": 5,
+      "nota": 4,
+      "justificativa": "A trava gravada na própria plataforma pelo Guardião é a melhor ideia de segurança do painel, porque funciona mesmo com agente parado ou enganado. Só que partir cada ofício em quem decide, confere, aplica e vigia gera 31 fichas e 16 papéis por cliente, mais de 400 instâncias com 25 clientes, impossível de manter sozinho. As duas linhas de comando separadas (entrega e controle) deixam o dono em dúvida sobre quem chamar quando um problema cruza as duas."
+    },
+    {
+      "desenho": 6,
+      "nota": 3.5,
+      "justificativa": "Tem os melhores mecanismos de incidente (gravidade S1 a S4, Plantonista que só pausa, alerta agrupado por causa, laço que só fecha quando o sentinela confirma), mas exige fila de eventos, avisos de várias plataformas e temporizador externo que um dono sozinho dificilmente monta e mantém. São 46 fichas e 22 papéis por cliente, mais de 550 instâncias com 25 clientes. Evento perdido é falha silenciosa, e diagnosticar por que nada acordou é o tipo de problema que um dono não técnico não consegue resolver."
+    }
+  ],
+  "melhor": 4,
+  "enxertos": [
+    "Desenho 4, núcleo de 11 fichas com separação só onde a segurança obriga: usar como espinha do organograma final e só dividir um agente quando o Diário provar gargalo (começando pela edição de vídeo do A05 e por instâncias paralelas do revisor A09), porque cada ficha a mais é manutenção que cai no colo do dono.",
+    "Desenho 4, quadro de contingência por agente (sem revisor nada sai, sem gestor de mídia vale o teto da plataforma, sem atendente entra a mensagem automática): dá ao dono uma resposta pronta para cada queda, sem precisar pensar às 3h da manhã.",
+    "Desenho 5, Guardião de acessos e limites que grava tetos dentro das próprias ferramentas (gasto por conta de anúncio, envios por dia, acesso só de leitura): a trava vale mesmo com o agente parado, com erro ou enganado por texto de terceiro, e reduz o que o dono precisa vigiar.",
+    "Desenhos 2 e 6, batimento externo sem IA (temporizador fora dos agentes) que chama o Plantão se o próprio vigia parar: fecha a pergunta de quem vigia o vigia sem criar mais um agente para manter.",
+    "Desenho 2, A01 chefe de gabinete como porteiro da Fila do dono: junta itens em lote, devolve ao agente o que chega sem recomendação, prazo e ação padrão segura, e mede todo mês o tempo do dono por tipo de decisão para propor o que vira regra no Manual. É o que mantém os 30 minutos de pé quando a carteira cresce.",
+    "Desenho 6, A10 Plantonista de contenção com uma única permissão (pausar em qualquer sistema e registrar como desfazer) mais gravidade S1 a S4 com prazo e agrupamento de alertas da mesma causa num incidente só: o dono só é acordado pelo que ninguém consegue conter.",
+    "Desenho 2, célula modelo com instrução única versionada por papel (só o Dossiê muda) somada à regra do desenho 3 de mudança no Manual com casos de teste e sombra antes de promover: cliente novo não gera prompt novo e mudança de instrução não quebra a operação em produção.",
+    "Desenho 3, ligar a agência por fases (primeiro entrega e operação contínua de um cliente, depois comercial e sustentação) com autonomia por prova do desenho 2 (célula nova 30 dias em N1, sobe por papel com auditoria limpa): torna a montagem viável para uma pessoa e impede que tudo quebre ao mesmo tempo."
+  ]
+}

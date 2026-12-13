@@ -1,0 +1,470 @@
+{
+  "area": "ONB",
+  "nome": "Onboarding e implantação",
+  "processos": [
+    {
+      "id": "ONB-01",
+      "nome": "Receber e conferir a passagem de vendas",
+      "descricao": "Recebe de vendas tudo o que o cliente já contou e tudo o que foi prometido: serviços e entregáveis contratados, valores, prazos combinados, dores, metas, objeções, concessões feitas na negociação, quem decide, quem aprova, quem paga e pontos de atenção. Confere o pacote contra o contrato assinado e contra o portfólio: promessa que não está no contrato, prazo que a capacidade não cobre ou serviço que a agência não vende vira pendência e volta para vendas antes de seguir. Existe para o cliente nunca repetir o que já disse e para a implantação não herdar promessa sem dono. Resultado: Dossiê do cliente aberto com os campos da venda preenchidos, lista de lacunas e de divergências, e a passagem marcada como aceita pelos dois lados no Quadro.",
+      "gatilho": "Contrato assinado e primeiro pagamento confirmado pelo financeiro, a qualquer hora, inclusive fim de semana. Se só um dos dois aconteceu, o processo abre em espera e avisa vendas.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Contrato assinado com escopo, valores, vigência e anexos",
+        "Confirmação do primeiro pagamento vinda do financeiro",
+        "Registro da venda: notas do diagnóstico, gravação ou transcrição das reuniões, proposta enviada e mensagens trocadas",
+        "Portfólio de serviços e regras de escopo vigentes no Manual",
+        "Capacidade disponível por linha de serviço no Quadro"
+      ],
+      "saidas": [
+        "Dossiê do cliente criado com oferta, metas, dores, objeções, pessoas e promessas registradas com a fonte de cada uma",
+        "Lista de divergências entre venda, contrato e portfólio, cada uma com responsável e prazo",
+        "Cartão de implantação aberto no Quadro com data de assinatura como dia zero",
+        "Registro de aceite da passagem por vendas e por implantação"
+      ],
+      "capacidades": [
+        "Leitura do contrato assinado e do registro comercial",
+        "Leitura e escrita no Dossiê do cliente",
+        "Escrita no Quadro",
+        "Leitura do Manual de portfólio e escopo",
+        "Transcrição de áudio e vídeo de reunião"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide quando a venda prometeu algo fora do contrato ou do portfólio: cumprir como cortesia, formalizar em aditivo ou corrigir a expectativa com o cliente."
+    },
+    {
+      "id": "ONB-02",
+      "nome": "Dar boas-vindas e combinar canais e papéis",
+      "descricao": "No mesmo dia da assinatura o cliente recebe uma mensagem de boas-vindas que diz o que acontece nos próximos sete dias, quem fala com ele, por qual canal, em que horário a agência responde e o que ele precisa separar. Abre o canal oficial de atendimento (em geral um grupo de WhatsApp com nome padrão) e pergunta quem do lado do cliente decide, quem aprova conteúdo e anúncio, quem cuida do operacional e quem recebe cobrança. Existe porque o silêncio logo depois do pagamento é onde nasce o arrependimento, e porque aprovação sem dono definido trava todo o mês. Resultado: boas-vindas enviada, canal aberto e mapa de contatos e papéis gravado no Dossiê.",
+      "gatilho": "Passagem de vendas aceita. Assinatura fora do horário comercial recebe a boas-vindas automática em até uma hora e a conversa humana no próximo dia útil.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dossiê com nome do negócio, contatos e serviços contratados",
+        "Modelo de boas-vindas por tipo de contrato (recorrente ou projeto) no Manual",
+        "Cronograma previsto dos primeiros sete dias",
+        "Horário de atendimento e prazos de resposta da agência"
+      ],
+      "saidas": [
+        "Mensagem de boas-vindas enviada com registro de entrega e leitura",
+        "Canal oficial do cliente criado, com nome padrão e descrição fixada",
+        "Mapa de pessoas do cliente com papel de cada uma (decisor, aprovador, operacional, financeiro) e contato preferido",
+        "Combinados de comunicação registrados no Dossiê (horário, prazo de resposta, canal de urgência)"
+      ],
+      "capacidades": [
+        "Envio de mensagem e criação de grupo em WhatsApp comercial",
+        "Leitura e escrita no Dossiê do cliente",
+        "Agendamento de envio fora do horário",
+        "Leitura do Manual de modelos de mensagem"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ONB-03",
+      "nome": "Abrir o plano de implantação e a estrutura do cliente",
+      "descricao": "Monta no Quadro o plano de implantação a partir do modelo de cada serviço contratado (contrato recorrente completo, só tráfego, só conteúdo, site ou projeto avulso), com cartões, responsáveis, dependências e datas até o primeiro lançamento. No mesmo passo cria a estrutura do cliente dentro da agência: pasta de arquivos com as subpastas padrão, Painel do cliente vazio, cartões recorrentes previstos para depois da implantação e reuniões fixas sugeridas. Existe para que nada da implantação dependa de memória e para que cada área saiba o que lhe cabe e até quando. Resultado: cronograma com data de partida definida e estrutura do cliente pronta para receber dados.",
+      "gatilho": "Passagem de vendas aceita e boas-vindas enviada.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dossiê com serviços contratados e prazos prometidos",
+        "Modelos de plano de implantação por serviço no Manual",
+        "Capacidade e fila de cada área no Quadro",
+        "Feriados e datas comerciais do nicho do cliente"
+      ],
+      "saidas": [
+        "Plano de implantação no Quadro com cartões, donos, dependências e datas de cada marco",
+        "Data prevista do primeiro lançamento registrada no Dossiê",
+        "Pasta do cliente criada com estrutura padrão e permissões só para quem precisa",
+        "Painel do cliente criado e ligado ao Dossiê, ainda sem fontes de dados"
+      ],
+      "capacidades": [
+        "Escrita no Quadro",
+        "Criação de pastas e controle de permissão em armazenamento de arquivos",
+        "Criação de painel de indicadores",
+        "Leitura do Manual de implantação"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma, salvo quando a capacidade não cobre o prazo prometido: aí o dono escolhe entre priorizar este cliente, renegociar a data ou acionar parceiro."
+    },
+    {
+      "id": "ONB-04",
+      "nome": "Coletar briefing, materiais e provas em formato leve",
+      "descricao": "Envia o briefing do negócio já preenchido com o que se sabe da venda e das páginas públicas do cliente (perfil, site, avaliações, anúncios ativos na biblioteca pública), para ele só confirmar e completar. Aceita resposta por áudio, foto ou texto solto e transcreve tudo. Cobre produtos e serviços, preços, margem, ticket, diferenciais, público, concorrentes, sazonalidade, capacidade de atendimento, objeções comuns e o que o cliente não quer de jeito nenhum. Na mesma coleta pede logo em boa resolução, fotos, vídeos, manual de marca, depoimentos, resultados comprováveis e catálogo, e pergunta se o profissional é de profissão regulamentada (registro no conselho). Resultado: briefing completo no Dossiê, materiais organizados na pasta com origem e direito de uso anotados, e lacunas listadas.",
+      "gatilho": "Boas-vindas enviada.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dossiê com o que veio da venda",
+        "Páginas públicas do cliente e anúncios ativos visíveis na biblioteca pública de anúncios",
+        "Questionário padrão de briefing no Manual, com versão por nicho",
+        "Lista padrão de materiais de marca"
+      ],
+      "saidas": [
+        "Briefing respondido e transcrito no Dossiê, com a fonte de cada resposta",
+        "Materiais de marca e provas na pasta do cliente, cada um com origem e autorização de uso anotadas",
+        "Registro de profissão regulamentada, conselho e restrições de publicidade no Dossiê",
+        "Lista de lacunas com o que é bloqueante e o que pode esperar"
+      ],
+      "capacidades": [
+        "Leitura de páginas públicas e da biblioteca pública de anúncios",
+        "Transcrição de áudio",
+        "Envio e recebimento de mensagem em WhatsApp comercial",
+        "Leitura e escrita no Dossiê e na pasta do cliente"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ONB-05",
+      "nome": "Mapear os ativos digitais e quem é dono de cada um",
+      "descricao": "Antes de pedir qualquer acesso, levanta todos os ativos que a agência vai tocar: portfólio empresarial da Meta, contas de anúncio, páginas e perfis, conta de anúncios do Google e do TikTok, perfil de empresa no Google, domínio, hospedagem, site, gerenciador de tags, pixel e conjunto de dados, analytics, CRM e número de WhatsApp comercial. Para cada um registra quem é o titular, quem administra, se há agência anterior ou ex-funcionário com acesso, e se o ativo está no nome do cliente. Existe porque conta de anúncio no nome de terceiro, domínio registrado pelo sobrinho e página com um só administrador são as causas mais comuns de cliente refém. Resultado: mapa de ativos com titularidade, administradores e riscos, que define o roteiro de acessos.",
+      "gatilho": "Plano de implantação aberto. Repete a conferência quando o cliente contrata serviço novo.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Briefing e lista de canais informados pelo cliente",
+        "Páginas públicas, registro público do domínio e perfil de empresa no Google",
+        "Lista de serviços contratados para saber quais ativos importam"
+      ],
+      "saidas": [
+        "Mapa de ativos no Dossiê com titular, administradores, situação e risco de cada um",
+        "Lista de ativos que não estão no nome do cliente ou têm um só administrador",
+        "Lista de ativos que ainda não existem e precisam ser criados pelo cliente"
+      ],
+      "capacidades": [
+        "Consulta pública de registro de domínio",
+        "Leitura de páginas públicas e do perfil de empresa no Google",
+        "Leitura e escrita no Dossiê do cliente"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide como tratar ativo que pertence a terceiro (agência anterior, sócio que saiu, parente), porque envolve conversa delicada e pode afetar o prazo do contrato."
+    },
+    {
+      "id": "ONB-06",
+      "nome": "Guiar a liberação de acessos e conferir cada um",
+      "descricao": "Manda ao cliente um roteiro por ativo com o passo exato na tela dele, em texto curto com imagem, para conceder acesso de parceiro ou convite à agência. Nunca pede senha nem código de verificação. Confere de hora em hora os convites recebidos, aceita os que estão dentro do escopo, testa o nível concedido (ver, editar, anunciar, publicar) e refaz o pedido quando o convite expira ou veio com permissão errada. Pede também que o cliente mantenha um segundo administrador de confiança do lado dele. Resultado: inventário de acessos com nível concedido, data do teste e evidência, e nenhum ativo crítico pendente sem motivo registrado.",
+      "gatilho": "Mapa de ativos pronto. Verificação de convites a cada hora até o inventário fechar.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Mapa de ativos com o que precisa de acesso e em que nível",
+        "Guias de liberação por plataforma no Manual, com data da última revisão",
+        "Dados da conta da agência em cada plataforma para o cliente convidar"
+      ],
+      "saidas": [
+        "Roteiros de liberação enviados ao cliente, um por ativo",
+        "Inventário de acessos no Dossiê com nível, data do teste e print ou identificador como evidência",
+        "Lista de convites expirados, recusados ou com nível errado e o novo pedido feito"
+      ],
+      "capacidades": [
+        "Acesso de parceiro nas plataformas de anúncio, redes sociais, analytics e gerenciador de tags",
+        "Envio de mensagem em WhatsApp comercial",
+        "Leitura e escrita no Dossiê do cliente",
+        "Registro de evidência com captura de tela"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova aceitar acesso acima do necessário, aceitar acesso em conta que não é do cliente e qualquer caso em que a plataforma peça vínculo de documento ou dado pessoal dele."
+    },
+    {
+      "id": "ONB-07",
+      "nome": "Recuperar contas e ativos travados",
+      "descricao": "Trata os casos em que o ativo existe mas o cliente não manda nele: conta de anúncio presa no portfólio da agência anterior, página sem administrador ativo, perfil hackeado, conta desativada por política, perfil de empresa no Google reivindicado por outra pessoa, domínio vencendo no nome de terceiro. Abre o procedimento oficial de recuperação ou de transferência de cada plataforma, prepara a mensagem que o cliente manda à agência anterior pedindo a liberação e acompanha os prazos de resposta. Quando a recuperação não é viável no prazo, propõe criar ativo novo e o que se perde com isso. Resultado: cada ativo travado recuperado, transferido ou substituído, com histórico do pedido registrado.",
+      "gatilho": "Ativo marcado como travado no mapa ou acesso que não sai depois de duas tentativas guiadas.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Mapa de ativos com a situação de cada um",
+        "Procedimentos oficiais de recuperação e transferência por plataforma no Manual",
+        "Documentos que o cliente precisa apresentar, enviados por ele direto à plataforma"
+      ],
+      "saidas": [
+        "Pedido de recuperação ou transferência aberto em cada plataforma, com número de protocolo",
+        "Mensagem pronta para o cliente enviar à agência anterior ou ao antigo administrador",
+        "Decisão registrada para cada ativo: recuperado, transferido ou substituído por novo, com o impacto anotado"
+      ],
+      "capacidades": [
+        "Acesso às centrais de ajuda e formulários oficiais das plataformas",
+        "Leitura e escrita no Dossiê do cliente",
+        "Envio de mensagem em WhatsApp comercial",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide abrir mão de um ativo e criar outro do zero (perde histórico, seguidores ou aprendizado da conta) e aprova qualquer contato direto da agência com a agência anterior."
+    },
+    {
+      "id": "ONB-08",
+      "nome": "Controlar o relógio da implantação e cobrar pendências",
+      "descricao": "Todo dia às 9h confere cada implantação aberta contra os marcos: acessos e materiais completos até o dia 5, diagnóstico até o dia 5, reunião de partida até o dia 7, primeira entrega no ar até o dia 14 e balanço no dia 30. Do lado do cliente, cobra o que falta com lembrete curto e o passo a passo junto, mudando o tom e o canal a cada tentativa. Do lado da agência, cobra a área dona do cartão atrasado. Pendência do cliente sem resposta em cinco dias úteis sobe para o atendimento e depois para o dono. Resultado: lista de pendências atualizada todo dia, cobranças enviadas com registro, e cada atraso com motivo e nova data.",
+      "gatilho": "Todo dia útil às 9h enquanto houver implantação aberta. Sábado faz só a leitura e guarda as cobranças para segunda.",
+      "cadencia": "diario",
+      "entradas": [
+        "Plano de implantação e cartões no Quadro",
+        "Lista de lacunas do briefing e inventário de acessos",
+        "Histórico de cobranças anteriores ao cliente",
+        "Escada de escalada do Manual"
+      ],
+      "saidas": [
+        "Lista de pendências do dia por cliente, separada entre o que depende do cliente e o que depende da agência",
+        "Cobranças enviadas ao cliente com registro de entrega",
+        "Cartões atrasados marcados no Quadro com motivo e nova data",
+        "Escaladas registradas quando o prazo estourou"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Envio de mensagem em WhatsApp comercial",
+        "Leitura do Dossiê do cliente",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma no dia a dia. Atraso que muda a data prometida de lançamento vai para o dono decidir se avisa o cliente pessoalmente."
+    },
+    {
+      "id": "ONB-09",
+      "nome": "Enviar o boletim de implantação",
+      "descricao": "Enquanto a implantação não termina, o cliente recebe no fim do dia útil uma mensagem curta com o que ficou pronto, o que está em andamento e o que depende dele, com a próxima data importante. Dia sem novidade não gera boletim vazio: o envio pula e o próximo explica. Existe porque cliente novo sem notícia imagina que nada está acontecendo. Termina quando a implantação é encerrada e a operação normal assume a comunicação.",
+      "gatilho": "Todo dia útil às 17h durante a implantação, depois da rotina de pendências.",
+      "cadencia": "diario",
+      "entradas": [
+        "Cartões concluídos e em andamento da implantação no Quadro",
+        "Pendências do lado do cliente",
+        "Modelo de boletim e tom de voz combinado no Dossiê"
+      ],
+      "saidas": [
+        "Boletim enviado no canal oficial do cliente, com registro de entrega",
+        "Cópia do boletim gravada no histórico do Dossiê"
+      ],
+      "capacidades": [
+        "Leitura do Quadro",
+        "Envio de mensagem em WhatsApp comercial",
+        "Escrita no Dossiê do cliente"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ONB-10",
+      "nome": "Fazer o diagnóstico inicial e registrar o marco zero",
+      "descricao": "Levanta o ponto de partida do cliente em cada frente contratada: perfil e conteúdo, histórico de anúncios, site e velocidade, rastreamento existente, avaliações, presença nas respostas de IA e, principalmente, como o negócio atende lead hoje (inclui um teste de cliente oculto no WhatsApp medindo tempo e qualidade da resposta). As áreas especialistas mandam suas leituras técnicas e este processo consolida. Junto congela o marco zero: números dos últimos 90 dias (leads, custo por lead, vendas e faturamento informados pelo cliente, seguidores, investimento), para que todo relatório futuro compare com o antes. Resultado: diagnóstico de uma página em linguagem simples com três prioridades e marco zero gravado no Painel.",
+      "gatilho": "Acessos mínimos de leitura liberados, com meta de conclusão até o dia 5 após a assinatura.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Inventário de acessos com leitura liberada",
+        "Leituras técnicas enviadas pelas áreas de mídia, sites e rastreamento, CRM e conteúdo",
+        "Números de vendas e faturamento informados pelo cliente",
+        "Modelo de diagnóstico no Manual"
+      ],
+      "saidas": [
+        "Diagnóstico de uma página sem jargão, com o ponto de partida e três prioridades justificadas",
+        "Marco zero registrado no Painel do cliente com data, fonte e período de cada número",
+        "Registro do teste de cliente oculto com tempo de resposta e prints",
+        "Lista de riscos encontrados (conta com restrição, pixel quebrado, avaliação negativa sem resposta)"
+      ],
+      "capacidades": [
+        "Leitura das contas de anúncio, analytics, perfis e site",
+        "Ferramenta de teste de velocidade de página",
+        "Envio de mensagem em WhatsApp para o teste de cliente oculto",
+        "Escrita no Painel e no Dossiê do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma. O dono só é chamado se o diagnóstico mostrar que a meta vendida não é alcançável com o orçamento do cliente."
+    },
+    {
+      "id": "ONB-11",
+      "nome": "Entregar a primeira vitória na primeira semana",
+      "descricao": "Escolhe, a partir do diagnóstico, uma melhoria visível, rápida e de baixo risco que o cliente perceba antes do primeiro relatório: corrigir horário e telefone no perfil de empresa no Google, arrumar o link da bio, pôr botão de WhatsApp no site, criar resposta de saudação no WhatsApp comercial, responder avaliações antigas. Abre o cartão para a área que executa, confere a evidência e conta ao cliente o que mudou. Existe porque a primeira semana define a confiança do contrato. Resultado: uma melhoria no ar em até sete dias, com antes e depois registrado.",
+      "gatilho": "Diagnóstico inicial concluído.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Diagnóstico inicial com lista de correções rápidas",
+        "Acessos de edição já liberados",
+        "Lista de vitórias rápidas aprovadas no Manual, por nicho"
+      ],
+      "saidas": [
+        "Cartão da vitória rápida concluído no Quadro com evidência de antes e depois",
+        "Mensagem ao cliente explicando o que mudou e por quê"
+      ],
+      "capacidades": [
+        "Escrita no Quadro",
+        "Leitura dos ativos do cliente para conferir a mudança",
+        "Envio de mensagem em WhatsApp comercial"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma, desde que a melhoria esteja na lista aprovada do Manual. Qualquer outra passa pelo dono."
+    },
+    {
+      "id": "ONB-12",
+      "nome": "Fechar o Dossiê do cliente e validar com ele",
+      "descricao": "Consolida briefing, materiais, mapa de ativos, diagnóstico e combinados num Dossiê completo, com os campos obrigatórios preenchidos: oferta, público, cidade, tom de voz, provas, restrições legais e de conselho, palavras e temas proibidos, concorrentes, metas e quem aprova o quê. Um revisor independente confere que nada foi inventado e que cada afirmação tem fonte. Depois o cliente recebe um resumo de uma página para responder se aquilo é mesmo o negócio dele. Existe porque todo agente da operação vai trabalhar a partir desse Dossiê. Resultado: Dossiê marcado como validado, com data e confirmação do cliente.",
+      "gatilho": "Briefing completo e diagnóstico concluído.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Briefing, materiais, mapa de ativos e inventário de acessos",
+        "Diagnóstico inicial e marco zero",
+        "Lista de campos obrigatórios do Dossiê no Manual"
+      ],
+      "saidas": [
+        "Dossiê completo com todos os campos obrigatórios e fonte de cada informação",
+        "Parecer do revisor independente com as correções feitas",
+        "Resumo de uma página enviado ao cliente e confirmação dele registrada"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente",
+        "Envio de mensagem em WhatsApp comercial",
+        "Escrita no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "ONB-13",
+      "nome": "Conferir a prontidão para o primeiro lançamento",
+      "descricao": "Abre para cada área os cartões de configuração de partida e confere a evidência de cada um antes de liberar o primeiro lançamento: domínio verificado, pixel e API de conversões disparando, eventos testados, conta de anúncio com forma de pagamento cadastrada pelo próprio cliente no nome dele e limite de gasto definido, dados fiscais para as notas das plataformas, WhatsApp comercial com etiquetas e saudação, CRM recebendo lead de teste, calendário editorial com acesso de publicação. A agência nunca digita cartão nem dado de pagamento: manda o passo a passo e o cliente faz. Resultado: lista de prontidão com evidência item a item e liberação registrada para o lançamento.",
+      "gatilho": "Acessos de edição liberados e Dossiê validado, até o dia 12 após a assinatura.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Lista de prontidão por serviço contratado no Manual",
+        "Inventário de acessos e mapa de ativos",
+        "Evidências enviadas pelas áreas de mídia, sites e rastreamento, CRM e conteúdo"
+      ],
+      "saidas": [
+        "Lista de prontidão preenchida com print, identificador ou teste de cada item",
+        "Confirmação de que a forma de pagamento da mídia está no nome do cliente e com limite definido",
+        "Registro de lead de teste percorrendo do anúncio ao CRM",
+        "Liberação para o primeiro lançamento gravada no Quadro"
+      ],
+      "capacidades": [
+        "Leitura das contas de anúncio, gerenciador de tags, analytics e CRM",
+        "Ferramenta de teste de eventos de conversão",
+        "Leitura e escrita no Quadro",
+        "Envio de mensagem em WhatsApp comercial"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide liberar o lançamento com item pendente (por exemplo rastreamento incompleto) e aprova o limite de gasto inicial quando ele foge do orçamento combinado."
+    },
+    {
+      "id": "ONB-14",
+      "nome": "Preparar e conduzir a reunião de partida",
+      "descricao": "Prepara a pauta e o material da reunião de partida: diagnóstico de uma página, plano dos primeiros 30 dias, o que esperar em 30, 60 e 90 dias com números realistas, o que depende do cliente, quem aprova o quê e em quanto tempo, calendário de reuniões e de relatórios. Agenda no horário do cliente, manda lembrete na véspera e uma hora antes, grava e transcreve com autorização. Logo depois envia a ata com expectativas e combinados para o cliente confirmar por escrito. Existe para que meta, prazo e papel fiquem aceitos antes de o dinheiro de mídia começar a girar. Resultado: reunião feita até o dia 7 e ata confirmada pelo cliente.",
+      "gatilho": "Diagnóstico concluído, com meta de reunião até o dia 7 após a assinatura.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Diagnóstico inicial e marco zero",
+        "Plano de implantação e data prevista do lançamento",
+        "Mapa de pessoas e papéis do cliente",
+        "Agenda do dono e do cliente"
+      ],
+      "saidas": [
+        "Pauta e material da reunião enviados ao dono na véspera",
+        "Convite com lembretes enviados ao cliente",
+        "Ata com metas, expectativas, prazos de aprovação e combinados, confirmada por escrito pelo cliente",
+        "Combinados gravados no Dossiê e cartões novos abertos no Quadro"
+      ],
+      "capacidades": [
+        "Leitura e escrita na agenda",
+        "Videochamada com gravação e transcrição",
+        "Envio de mensagem em WhatsApp comercial",
+        "Leitura e escrita no Dossiê e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono conduz a reunião ou decide delegar, e valida as metas de 30, 60 e 90 dias antes de elas serem apresentadas ao cliente."
+    },
+    {
+      "id": "ONB-15",
+      "nome": "Fazer o balanço de 30 dias e passar o cliente para a operação",
+      "descricao": "No dia 30 compara o que foi prometido com o que foi entregue, mede o tempo até a primeira entrega no ar e pergunta ao cliente, em duas perguntas, como foi a implantação. Confere que nada ficou pendente e faz a passagem formal para o atendimento e para a estratégia do cliente: Dossiê validado, acessos conferidos, marco zero, combinados e alertas. Existe para que a implantação tenha fim claro e o cliente não caia num vazio entre o começo e a rotina. Resultado: implantação encerrada no Quadro, nota de satisfação registrada e passagem aceita pela operação.",
+      "gatilho": "Dia 30 após a assinatura ou lista de prontidão fechada com primeira entrega no ar, o que vier depois.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Ata da reunião de partida e promessas registradas na passagem de vendas",
+        "Plano de implantação com datas previstas e reais",
+        "Dossiê validado e inventário de acessos"
+      ],
+      "saidas": [
+        "Balanço de 30 dias com prometido contra entregue e tempo de cada marco",
+        "Resposta do cliente à pesquisa de implantação",
+        "Passagem para atendimento e estratégia aceita no Quadro",
+        "Cartão de implantação encerrado com evidências anexadas"
+      ],
+      "capacidades": [
+        "Leitura do Quadro, do Dossiê e do Painel",
+        "Envio de pesquisa curta pelo WhatsApp comercial",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide o que fazer quando a nota de satisfação vem baixa ou quando alguma promessa da venda não foi cumprida no prazo."
+    },
+    {
+      "id": "ONB-16",
+      "nome": "Tratar implantação travada ou desistência no começo",
+      "descricao": "Cuida da exceção: cliente que some depois de pagar, que não libera acesso por mais de dez dias úteis, que descobre que não tem orçamento de mídia ou que pede para desistir na primeira semana. Reúne o histórico de cobranças, o que já foi entregue e o que o contrato diz sobre início de vigência, pausa e cancelamento, e prepara para o dono as opções com recomendação: nova data de partida, pausa formal, ajuste de escopo ou encerramento. Existe para que contrato parado não consuma capacidade nem vire cobrança sem entrega. Resultado: decisão do dono registrada e aplicada, com o cliente informado e o Quadro ajustado.",
+      "gatilho": "Pendência bloqueante sem resposta há dez dias úteis, pedido de desistência ou aviso do cliente de que não pode seguir.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Histórico de cobranças e respostas do cliente",
+        "Contrato com cláusulas de vigência, pausa e cancelamento",
+        "Registro do que já foi entregue e do esforço gasto",
+        "Situação de pagamento informada pelo financeiro"
+      ],
+      "saidas": [
+        "Resumo da situação com opções e recomendação na Fila do dono",
+        "Decisão registrada no Dossiê e no Quadro",
+        "Mensagem ao cliente aprovada pelo dono e enviada",
+        "Aviso ao financeiro e ao jurídico quando a decisão mexe em cobrança ou contrato"
+      ],
+      "capacidades": [
+        "Leitura do contrato e do registro financeiro",
+        "Leitura e escrita no Quadro e no Dossiê",
+        "Escrita na Fila do dono",
+        "Envio de mensagem em WhatsApp comercial"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide pausar, remarcar, ajustar escopo, devolver valor ou encerrar, e aprova a mensagem enviada ao cliente."
+    },
+    {
+      "id": "ONB-17",
+      "nome": "Implantar serviço adicional em cliente ativo",
+      "descricao": "Quando um cliente que já está na casa contrata um serviço novo (passa a ter TikTok, ganha landing page, adiciona CRM e WhatsApp), roda uma implantação reduzida: só o que muda. Atualiza o mapa de ativos, pede os acessos novos, completa no Dossiê as informações que faltam para o serviço novo, confere a prontidão e avisa o cliente de quando começa. Não repete briefing nem reunião de partida inteira. Existe porque venda de expansão sem implantação vira entrega improvisada. Resultado: serviço novo com acessos, Dossiê e prontidão conferidos e data de início registrada.",
+      "gatilho": "Aditivo assinado ou contratação de serviço novo registrada pelo atendimento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Aditivo ou registro da contratação nova com escopo e prazo",
+        "Dossiê atual e inventário de acessos do cliente",
+        "Modelo de implantação do serviço contratado no Manual"
+      ],
+      "saidas": [
+        "Plano reduzido de implantação no Quadro",
+        "Mapa de ativos e inventário de acessos atualizados com evidência",
+        "Dossiê completado com o que o serviço novo exige",
+        "Data de início comunicada ao cliente"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro e no Dossiê",
+        "Acesso de parceiro nas plataformas do serviço novo",
+        "Envio de mensagem em WhatsApp comercial"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma, salvo os mesmos casos de acesso e titularidade que já vão ao dono na implantação completa."
+    },
+    {
+      "id": "ONB-18",
+      "nome": "Revisar os guias de acesso e o modelo de implantação",
+      "descricao": "Uma vez por mês testa os roteiros de liberação de acesso contra as telas atuais de cada plataforma (elas mudam sem aviso), corrige o que ficou velho e mede as implantações do mês: tempo médio até o acesso completo, até a reunião de partida e até a primeira entrega no ar, marcos que mais atrasam, perguntas do briefing que ninguém responde e motivos de travamento. Propõe mudanças no Manual com o dado que as justifica. Existe porque guia desatualizado é a causa mais comum de acesso que não sai. Resultado: guias revisados com data e proposta de mudança no Manual com evidência.",
+      "gatilho": "Primeiro dia útil de cada mês, e na hora em que um cliente relata que a tela não bate com o guia.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Guias de liberação de acesso por plataforma no Manual",
+        "Diário das implantações do mês com tempos e falhas",
+        "Respostas da pesquisa de implantação",
+        "Avisos de mudança publicados pelas plataformas"
+      ],
+      "saidas": [
+        "Guias de acesso revisados, cada um com data de teste e imagens novas quando a tela mudou",
+        "Relatório mensal de implantação com tempos, gargalos e satisfação",
+        "Propostas de mudança no Manual com o dado que justifica cada uma"
+      ],
+      "capacidades": [
+        "Leitura do Diário e do Quadro",
+        "Acesso às plataformas pela conta da agência para conferir as telas",
+        "Captura de tela",
+        "Escrita de proposta no Manual versionado"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "O dono aprova mudança de prazo de marco, de passo obrigatório ou de lista de vitórias rápidas no Manual."
+    }
+  ]
+}

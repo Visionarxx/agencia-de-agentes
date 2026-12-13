@@ -1,0 +1,630 @@
+{
+  "area": "CRI",
+  "nome": "Criação e produção",
+  "processos": [
+    {
+      "id": "CRI-01",
+      "nome": "Montar o kit de marca e o guia visual do cliente",
+      "descricao": "Na entrada do cliente, recolhe logo em todas as versões (horizontal, vertical, símbolo, fundo claro e escuro, vetor), paleta com códigos, fontes com licença, fotos, vídeos, depoimentos, peças antigas que funcionaram e as que o cliente não quer ver de novo. Quando o logo só existe em baixa resolução, redesenha em vetor fiel ao original e pede confirmação. Classifica tudo por tipo e por uso permitido, aponta o que falta produzir e escreve um guia visual de uma página: cores, fontes, tom das imagens, o que nunca fazer, exemplos certos e errados. Existe porque peça fora da marca é a causa mais comum de retrabalho no primeiro mês. Resultado: kit de marca completo no banco de ativos e guia visual gravado no Dossiê do cliente.",
+      "gatilho": "Formulário de entrada do cliente respondido e acessos recebidos. Reabre quando o cliente muda logo, paleta ou nome comercial.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Formulário de entrada e Dossiê do cliente com oferta, público e tom de voz",
+        "Arquivos de marca enviados pelo cliente ou baixados das redes e do site dele",
+        "Peças antigas com a indicação do que funcionou e do que o cliente rejeita",
+        "Referências visuais que o cliente admira e as que ele não quer parecer"
+      ],
+      "saidas": [
+        "Kit de marca no banco de ativos: logo em todas as versões e formatos, paleta, fontes e texturas",
+        "Guia visual de uma página no Dossiê, com regras de uso e exemplos certos e errados",
+        "Lista de lacunas (falta logo vetorizado, falta foto do dono, falta foto do espaço) com cartão para cada uma",
+        "Registro de quais fontes e imagens do cliente têm licença comprovada"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê do cliente",
+        "Editor de design com exportação em vetor e em imagem",
+        "Escrita no banco de ativos",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma na rotina. Criar identidade visual nova, quando o cliente não tem marca utilizável, é projeto à parte e passa pela proposta e pelo dono."
+    },
+    {
+      "id": "CRI-02",
+      "nome": "Manter modelos de peça e especificações técnicas por canal",
+      "descricao": "Mantém, para cada cliente, os modelos editáveis dos formatos que se repetem todo mês: post, carrossel, story, capa de Reels, anúncio estático em 1:1, 4:5 e 9:16, miniatura de vídeo longo, abertura e encerramento de vídeo, estilo de legenda queimada no vídeo. Mantém também a tabela de especificações de cada plataforma (medidas, zonas seguras onde a interface cobre a peça, duração, peso máximo do arquivo, proporção de texto na imagem) e atualiza quando a plataforma muda. Existe para que cada peça nova comece de uma base certa, e não do zero. Resultado: biblioteca de modelos por cliente e tabela de especificações versionada no Manual, com data da última conferência.",
+      "gatilho": "Kit de marca concluído para o cliente novo. Conferência das especificações no primeiro dia útil de cada trimestre e sempre que uma plataforma anuncia formato ou medida nova.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Kit de marca e guia visual do cliente",
+        "Lista de entregáveis recorrentes do pacote contratado",
+        "Documentação oficial de formatos das plataformas de anúncio e de redes",
+        "Peças recusadas no controle de qualidade por erro de formato"
+      ],
+      "saidas": [
+        "Modelos editáveis por cliente e por formato no banco de ativos, com nome padrão",
+        "Tabela de especificações por canal versionada no Manual, com fonte e data",
+        "Máscaras de zona segura para conferir peças de story, Reels e anúncio vertical",
+        "Aviso no Quadro para conteúdo e mídia quando uma especificação muda"
+      ],
+      "capacidades": [
+        "Editor de design e editor de vídeo com modelos reutilizáveis",
+        "Pesquisa na web em documentação oficial de plataformas",
+        "Escrita no banco de ativos",
+        "Escrita no Manual versionado"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-03",
+      "nome": "Manter a biblioteca de recursos licenciados",
+      "descricao": "Cuida das trilhas, efeitos sonoros, fontes, fotos e vídeos de banco, ícones e elementos gráficos que a agência pode usar em peças de cliente. Para cada item registra a origem, o tipo de licença, se vale para anúncio pago, se exige crédito, o prazo de validade e o comprovante. Organiza as trilhas por clima, ritmo e uso (fala por cima, vídeo curto, institucional). Bloqueia o uso de áudio em alta nas redes que não tem licença comercial e avisa quando uma assinatura de banco vai vencer. Existe porque música ou fonte sem licença derruba anúncio, gera notificação e pode virar processo. Resultado: biblioteca etiquetada com licença conferida e relatório mensal de itens vencendo.",
+      "gatilho": "Revisão no primeiro dia útil de cada mês. Também quando uma peça pede recurso que a biblioteca não tem ou quando uma plataforma notifica direito autoral.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Assinaturas e compras de bancos de mídia ativas, com os termos de licença",
+        "Pedidos de recurso que a biblioteca não tinha",
+        "Notificações de direito autoral recebidas pelas contas dos clientes",
+        "Regras de direitos de imagem e música definidas pelo jurídico"
+      ],
+      "saidas": [
+        "Biblioteca de recursos com origem, licença, uso permitido, validade e comprovante de cada item",
+        "Catálogo de trilhas por clima, ritmo, duração e uso",
+        "Relatório mensal de licenças vencendo e de recursos retirados de uso",
+        "Lista de peças no ar que usam recurso com licença vencida, com cartão de troca"
+      ],
+      "capacidades": [
+        "Acesso de leitura aos bancos de mídia contratados",
+        "Escrita no banco de ativos",
+        "Leitura do Manual com as regras do jurídico",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova contratar ou cancelar assinatura de banco de mídia, porque mexe em custo fixo."
+    },
+    {
+      "id": "CRI-04",
+      "nome": "Planejar a captação do mês",
+      "descricao": "Transforma os roteiros e a pauta aprovados em plano de gravação e de fotos para cada cliente: data e horário combinados, local, ordem das cenas para economizar troca de roupa e de cenário, lista de planos (aberto, fechado, detalhe, imagens de apoio), quem aparece, figurino, o que o cliente precisa preparar e o texto que cada pessoa vai falar. Quando o cliente grava sozinho, manda um guia simples de celular: luz de frente, aparelho na vertical na altura dos olhos, ambiente silencioso, falar olhando para a lente e sem ler. Junta os termos de autorização de imagem de quem vai aparecer, inclusive funcionários e pacientes. Confirma presença na véspera e no dia. Resultado: captação marcada, plano de gravação e termos enviados, com confirmação registrada no cartão.",
+      "gatilho": "Dia 20 de cada mês para marcar a captação do mês seguinte, ou roteiros do mês aprovados. Lembretes automáticos dois dias e um dia antes da data.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Roteiros e pauta do mês aprovados pelo cliente",
+        "Disponibilidade do cliente e do captador ou parceiro de filmagem",
+        "Lista de imagens de apoio que faltam no banco de ativos",
+        "Modelo de termo de autorização de imagem vigente do jurídico"
+      ],
+      "saidas": [
+        "Plano de gravação por cliente: ordem das cenas, lista de planos, figurino, local e horário",
+        "Guia de autogravação quando o cliente grava sozinho",
+        "Termos de autorização de imagem enviados para assinatura",
+        "Data marcada na agenda do cliente e do captador, com confirmação registrada no cartão"
+      ],
+      "capacidades": [
+        "Leitura do Quadro e do Dossiê do cliente",
+        "Leitura e escrita na agenda compartilhada",
+        "Envio de mensagem ao cliente pelo canal de atendimento com modelos aprovados",
+        "Assinatura eletrônica de documentos"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Captação com custo extra (deslocamento, locação, figurante, parceiro de filmagem fora da tabela) vai para a Fila do dono."
+    },
+    {
+      "id": "CRI-05",
+      "nome": "Receber, conferir e catalogar o material bruto",
+      "descricao": "Recebe fotos e vídeos brutos da captação ou enviados pelo cliente, faz cópia de segurança em dois lugares antes de qualquer edição e confere contra o plano de gravação: cena por cena, se existe, se o foco está certo, se o áudio está limpo, se está na proporção pedida, se a fala está completa e sem palavra cortada no fim. Separa o que serve, transcreve as falas, marca os melhores trechos e as imagens de apoio. No mesmo dia avisa o cliente só do que precisa regravar, com o motivo e um exemplo. Confere se toda pessoa que aparece tem termo de imagem assinado. Existe porque descobrir na edição que falta uma cena atrasa o mês inteiro. Resultado: material catalogado no banco de ativos, transcrição pronta e lista de faltas enviada no mesmo dia.",
+      "gatilho": "Chegada de material bruto no envio do cliente, na pasta compartilhada ou pelo captador.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Arquivos brutos de vídeo, áudio e foto",
+        "Plano de gravação e roteiros do mês",
+        "Termos de autorização de imagem assinados",
+        "Padrão de nomes e pastas do banco de ativos"
+      ],
+      "saidas": [
+        "Brutos copiados em dois lugares e catalogados por cliente, data e cena",
+        "Laudo de conferência: cenas recebidas, cenas faltando, problemas técnicos por arquivo",
+        "Transcrição das falas com marcação dos trechos aproveitáveis",
+        "Pedido de regravação ao cliente com o motivo e o exemplo, enviado no mesmo dia",
+        "Cartões de edição liberados no Quadro para o que está completo"
+      ],
+      "capacidades": [
+        "Armazenamento de arquivos com cópia de segurança",
+        "Transcrição automática de áudio",
+        "Leitura de metadados de vídeo e áudio",
+        "Escrita no banco de ativos e no Quadro",
+        "Envio de mensagem ao cliente com modelos aprovados"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-06",
+      "nome": "Triar pedidos de criação e controlar a cota contratada",
+      "descricao": "Toda peça entra na criação por um cartão com contrato de passagem: objetivo, canal e formato, texto aprovado ou briefing de texto, referência, prazo, cliente e para que campanha ou post serve. O processo devolve em até uma hora o cartão incompleto dizendo o que falta, confere se o material necessário existe, estima o esforço e encaixa na fila da criação por prioridade (anúncio reprovado no ar e peça de data marcada passam na frente). Também conta as peças entregues contra a quantidade contratada no pacote de cada cliente e avisa quando um pedido passa da cota, para virar extra cobrado ou troca de prioridade. Fora do horário comercial, só entra na fila de urgência o que tem verba rodando ou data que vence antes do próximo dia útil. Resultado: fila da criação ordenada, sem cartão incompleto, e saldo de cota por cliente visível no Painel.",
+      "gatilho": "Cartão de pedido de criação aberto por conteúdo, mídia, sites, atendimento ou marketing próprio. Varredura da fila de hora em hora em dia útil e a cada quatro horas no fim de semana.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Cartões de pedido de criação com o contrato de passagem",
+        "Pacote contratado de cada cliente com a quantidade de peças e vídeos por mês",
+        "Calendário editorial e calendário de campanhas",
+        "Capacidade disponível da criação (agentes e parceiros)"
+      ],
+      "saidas": [
+        "Cartões aceitos com estimativa de esforço e prazo de entrega confirmado",
+        "Cartões devolvidos com a lista exata do que falta",
+        "Fila da criação ordenada por prioridade e prazo",
+        "Saldo de cota por cliente no Painel e aviso ao atendimento quando um pedido passa da cota"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura do Dossiê e do pacote contratado do cliente",
+        "Escrita no Painel"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma na rotina. Entregar acima da cota sem cobrar é exceção e passa pela Fila do dono."
+    },
+    {
+      "id": "CRI-07",
+      "nome": "Produzir peças estáticas e carrosséis",
+      "descricao": "Cria as artes do calendário editorial e de apoio (post, carrossel, story, capa de Reels, destaque, banner de site, material impresso simples) a partir do cartão com objetivo, texto aprovado e formato, sempre partindo dos modelos do cliente. Usa foto real do cliente quando existe e respeita a hierarquia: uma ideia por peça, texto legível no celular, contraste suficiente, nada importante na zona coberta pela interface. Exporta em todos os tamanhos pedidos e guarda o arquivo editável com camadas nomeadas. Resultado: peças finais anexadas ao cartão, editável no banco de ativos e cartão enviado para o controle de qualidade.",
+      "gatilho": "Cartão de criação aceito na fila com contrato completo.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Cartão de criação com objetivo, texto aprovado, formato e prazo",
+        "Kit de marca, guia visual e modelos do cliente",
+        "Fotos e elementos do banco de ativos e da biblioteca licenciada",
+        "Referências indicadas no cartão"
+      ],
+      "saidas": [
+        "Peças finais em todos os tamanhos pedidos, com nome padrão",
+        "Arquivo editável com camadas nomeadas no banco de ativos",
+        "Registro no cartão dos recursos de banco usados e da licença de cada um",
+        "Cartão movido para o controle de qualidade"
+      ],
+      "capacidades": [
+        "Editor de design com modelos e exportação em lote",
+        "Leitura e escrita no banco de ativos",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-08",
+      "nome": "Escrever variações de texto de anúncio por ângulo",
+      "descricao": "Escreve os textos que vão dentro e em volta do criativo de anúncio: gancho falado ou escrito nos primeiros segundos, título, texto principal, descrição e chamada para ação, em ângulos diferentes (dor, desejo, prova, oferta, objeção respondida, urgência verdadeira). Respeita o limite de caracteres de cada plataforma, o tom de voz do Dossiê e as proibições do nicho, como promessa de cura, garantia de resultado e antes e depois em saúde, ou captação de clientela em advocacia. Cada variação ganha um código que acompanha o anúncio até a leitura de desempenho. Resultado: matriz de variações aprovada, com código, ângulo e limite de caracteres conferido.",
+      "gatilho": "Pedido de lote de criativos aberto pela mídia, rodada de teste programada ou renovação de criativos cansados.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Pedido da mídia com objetivo da campanha, público, oferta e quantidade de variações",
+        "Dossiê do cliente com oferta, provas, objeções e tom de voz",
+        "Repertório criativo com ganchos e ângulos que já venceram",
+        "Regras de publicidade da profissão do cliente registradas no Manual"
+      ],
+      "saidas": [
+        "Matriz de variações com código, ângulo, gancho, título, texto principal e chamada",
+        "Conferência de caracteres por plataforma registrada na matriz",
+        "Lista de afirmações que precisam de prova, com a fonte de cada uma no Dossiê",
+        "Cartão enviado para o controle de qualidade"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê e do Manual",
+        "Leitura do repertório criativo",
+        "Planilha ou quadro de variações",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Afirmação sem prova no Dossiê ou oferta nova que não está no contrato do cliente volta para o atendimento confirmar com o cliente."
+    },
+    {
+      "id": "CRI-09",
+      "nome": "Produzir o lote de criativos de anúncio para teste",
+      "descricao": "Monta o lote de criativos que a mídia vai testar: estáticos, carrosséis e vídeos curtos de anúncio combinando os ganchos e ângulos da matriz com imagens e cenas diferentes, em 1:1, 4:5 e 9:16, com o primeiro segundo forte, legenda para quem assiste sem som e a chamada visível antes do corte da plataforma. Varia uma coisa de cada vez quando o teste pede leitura limpa (mesmo vídeo com ganchos diferentes, mesma imagem com títulos diferentes). Dá a cada peça o nome padrão com cliente, ângulo, formato e versão, para que o desempenho possa ser lido por elemento. Resultado: lote completo anexado ao cartão da mídia, com a planilha de correspondência entre arquivo, variação de texto e hipótese testada.",
+      "gatilho": "Matriz de variações de texto aprovada e pedido de lote aberto pela mídia.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Matriz de variações de texto com códigos",
+        "Pedido da mídia com hipóteses de teste, posicionamentos e quantidade de peças",
+        "Material bruto catalogado e banco de ativos do cliente",
+        "Modelos de anúncio e tabela de especificações por canal"
+      ],
+      "saidas": [
+        "Lote de criativos em todos os formatos pedidos, com nome padrão por elemento",
+        "Planilha de correspondência entre arquivo, código de texto, ângulo e hipótese",
+        "Editáveis guardados no banco de ativos",
+        "Cartão enviado para o controle de qualidade e depois para a mídia"
+      ],
+      "capacidades": [
+        "Editor de design e editor de vídeo com exportação em lote",
+        "Leitura e escrita no banco de ativos",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-10",
+      "nome": "Editar vídeos curtos e gerar versões por plataforma",
+      "descricao": "Edita Reels, vídeos de TikTok, Shorts e stories a partir da transcrição e dos trechos marcados: corta erros, repetições e pausas sem comer o fim das palavras, escolhe o melhor take, troca o enquadramento a cada corte, coloca legenda sincronizada palavra a palavra, aplica trilha licenciada em volume baixo que não cobre a voz, efeitos sonoros variados, elementos da marca e capa. Só usa trechos em que a pessoa fala olhando para a câmera. Exporta nas proporções e durações de cada canal e confere o áudio do arquivo final. Resultado: vídeo final por formato com nome padrão, capa, registro da trilha usada e link no cartão.",
+      "gatilho": "Cartão de edição liberado com material bruto conferido e roteiro aprovado.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Material bruto catalogado com transcrição e trechos marcados",
+        "Roteiro aprovado e objetivo do vídeo",
+        "Modelos de edição do cliente (legenda, abertura, encerramento, capa)",
+        "Biblioteca de trilhas e efeitos licenciados"
+      ],
+      "saidas": [
+        "Vídeo final por formato e duração, com nome padrão",
+        "Capa do vídeo no tamanho de cada rede",
+        "Registro no cartão da trilha usada, do trecho e da licença",
+        "Projeto de edição guardado no banco de ativos",
+        "Cartão movido para o controle de qualidade"
+      ],
+      "capacidades": [
+        "Editor de vídeo com legenda automática e exportação em vários formatos",
+        "Transcrição automática de áudio",
+        "Leitura do banco de ativos e da biblioteca licenciada",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-11",
+      "nome": "Editar vídeos longos, institucionais e de página de venda",
+      "descricao": "Edita os vídeos que não são de rede: vídeo para YouTube, vídeo de vendas de página, depoimento de cliente, vídeo institucional, aula ou apresentação de produto. Monta a estrutura a partir do roteiro, intercala fala com imagens de apoio e telas, faz tratamento de cor e de áudio, insere gráficos e chamadas, gera capítulos e miniatura. Depoimento só entra com autorização assinada e sem editar a fala de forma que mude o sentido. Ao final, tira cortes curtos do material longo para alimentar as redes. Resultado: vídeo longo final, miniatura, lista de cortes curtos sugeridos com tempo de entrada e saída, e projeto guardado.",
+      "gatilho": "Cartão de projeto de vídeo aberto por sites, conteúdo, marketing próprio ou projeto vendido à parte.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Roteiro ou estrutura aprovada e objetivo do vídeo",
+        "Material bruto catalogado com transcrição",
+        "Kit de marca, modelos de abertura e biblioteca licenciada",
+        "Autorizações de imagem de quem aparece, inclusive em depoimento"
+      ],
+      "saidas": [
+        "Vídeo longo final no formato do destino (página, plataforma de vídeo, apresentação)",
+        "Miniatura e capítulos com tempo",
+        "Lista de cortes curtos sugeridos com tempo de entrada e saída, aberta como cartões de edição",
+        "Projeto de edição guardado no banco de ativos"
+      ],
+      "capacidades": [
+        "Editor de vídeo com tratamento de cor, áudio e gráficos",
+        "Transcrição automática de áudio",
+        "Leitura e escrita no banco de ativos",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Uso de depoimento de paciente ou de cliente final em anúncio pago passa pela conferência do jurídico."
+    },
+    {
+      "id": "CRI-12",
+      "nome": "Gerar imagens e vídeos com IA dentro das regras",
+      "descricao": "Produz com ferramentas de geração imagens de apoio, fundos, cenários, ilustrações, variações de criativo, ampliação de imagem em baixa resolução e cenas de apoio para vídeo quando o banco de ativos não tem o que a peça precisa. Segue regras escritas: não cria pessoa falsa apresentada como cliente, paciente ou depoimento; não cria resultado de produto ou de tratamento; não imita marca, artista ou pessoa real; não gera rosto do cliente sem autorização dele; marca como gerado por IA quando a plataforma exige. Registra o modelo, o texto de comando e a data de cada geração. Resultado: ativos gerados no banco de ativos com etiqueta de origem e registro de geração conferível.",
+      "gatilho": "Cartão de criação que pede imagem ou cena que não existe no banco de ativos, ou pedido de variações em volume para teste.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cartão de criação com a descrição da imagem ou cena necessária",
+        "Guia visual e referências do cliente",
+        "Regras de uso de IA e de publicidade do nicho registradas no Manual",
+        "Limite de custo de geração por cliente no mês"
+      ],
+      "saidas": [
+        "Imagens ou cenas geradas no banco de ativos com etiqueta de origem por IA",
+        "Registro de geração com modelo, comando, data e custo",
+        "Aviso no cartão quando a peça precisa de rótulo de conteúdo gerado por IA na plataforma"
+      ],
+      "capacidades": [
+        "Ferramenta de geração de imagem e de vídeo",
+        "Ferramenta de ampliação e tratamento de imagem",
+        "Escrita no banco de ativos e no Diário",
+        "Leitura do Manual"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova gerar a imagem ou a voz de uma pessoa real, mesmo com autorização dela, e qualquer gasto de geração acima do limite mensal."
+    },
+    {
+      "id": "CRI-13",
+      "nome": "Processar a fila noturna de vídeo",
+      "descricao": "De madrugada, quando ninguém precisa da máquina, roda o trabalho pesado de vídeo: transcrição de brutos do dia, renderização dos vídeos aprovados para render, exportação em todos os formatos, compressão para envio por mensagem e conferência técnica automática de cada arquivo (duração, resolução, proporção, volume do áudio, quadros pretos, legenda dentro da zona segura, arquivo abrindo sem erro). Repete uma vez o que falhar e deixa o resto em pendência com o erro. Existe para que o dia comece com vídeo pronto para revisar, e não com barra de progresso. Resultado: vídeos prontos e laudo técnico anexado em cada cartão antes das 7h, com resumo das falhas no Diário.",
+      "gatilho": "Todo dia à meia-noite, com a fila fechada às 22h. Em véspera de entrega urgente, roda também às 13h.",
+      "cadencia": "diario",
+      "entradas": [
+        "Fila de render com os projetos marcados como prontos até as 22h",
+        "Brutos recebidos no dia sem transcrição",
+        "Tabela de especificações por canal",
+        "Padrões técnicos de áudio e imagem do Manual"
+      ],
+      "saidas": [
+        "Arquivos finais renderizados e exportados em cada formato, anexados aos cartões",
+        "Laudo técnico por arquivo com aprovado ou reprovado e o motivo",
+        "Transcrições dos brutos do dia no banco de ativos",
+        "Resumo da noite no Diário: quantos vídeos, quantos falharam, tempo e custo de máquina"
+      ],
+      "capacidades": [
+        "Servidor ou máquina de render com agenda",
+        "Editor de vídeo em linha de comando",
+        "Transcrição automática de áudio",
+        "Escrita no banco de ativos, no Quadro e no Diário"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-14",
+      "nome": "Revisar qualidade, marca e conformidade antes do envio",
+      "descricao": "Revisão independente de toda peça antes de ela ir para o cliente aprovar ou para a mídia subir, feita por quem não produziu. Confere contra uma lista fixa: texto igual ao aprovado, ortografia e acentos, marca e cores certas, legibilidade na tela do celular, nada na zona segura, formato e peso dentro da especificação, áudio audível e trilha licenciada, legenda sincronizada, nome padrão, e conformidade (promessa proibida, antes e depois em saúde, preço sem condição, depoimento sem autorização, pessoa sem termo de imagem, conteúdo de IA sem rótulo). Reprova com o item exato e devolve ao autor. Resultado: cartão aprovado com a lista conferida anexada, ou devolvido com os itens a corrigir, em até quatro horas úteis.",
+      "gatilho": "Cartão movido para o controle de qualidade por qualquer processo de produção.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Peça final, texto aprovado e cartão de pedido",
+        "Guia visual e kit de marca do cliente",
+        "Tabela de especificações por canal",
+        "Regras de publicidade da profissão do cliente e regras de uso de IA no Manual",
+        "Registro de licenças e de termos de imagem"
+      ],
+      "saidas": [
+        "Lista de conferência preenchida e anexada ao cartão",
+        "Cartão aprovado e passado ao atendimento para aprovação do cliente ou à mídia",
+        "Cartão devolvido ao autor com cada item a corrigir e o exemplo",
+        "Taxa de reprovação por autor e por tipo de erro registrada no Diário"
+      ],
+      "capacidades": [
+        "Leitura do Quadro, do banco de ativos e do Manual",
+        "Leitura do Dossiê do cliente",
+        "Visualização de peças em simulação de tela de celular",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Dúvida de conformidade que o Manual não resolve vai para o jurídico, e se continuar aberta, para a Fila do dono."
+    },
+    {
+      "id": "CRI-15",
+      "nome": "Aplicar ajustes e controlar rodadas de revisão",
+      "descricao": "Recebe o pedido de ajuste do cliente já traduzido pelo atendimento em itens objetivos, aplica dentro do prazo combinado e devolve a peça com as mudanças destacadas (antes e depois lado a lado ou marcação na própria peça), para o cliente não precisar procurar. Conta as rodadas de revisão de cada peça contra o limite do contrato, avisa o atendimento quando a próxima rodada é a última e quando um pedido é na verdade peça nova. Quando o mesmo tipo de ajuste se repete com um cliente, propõe atualizar o guia visual ou o Dossiê. Resultado: peça ajustada de volta para aprovação no prazo, com o número da rodada registrado no cartão.",
+      "gatilho": "Pedido de ajuste confirmado pelo atendimento em peça enviada para aprovação.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido de ajuste do cliente organizado em itens pelo atendimento",
+        "Peça enviada e arquivo editável",
+        "Limite de rodadas de revisão do contrato do cliente",
+        "Histórico de ajustes do cliente"
+      ],
+      "saidas": [
+        "Peça ajustada com as mudanças destacadas",
+        "Contador de rodadas atualizado no cartão",
+        "Aviso ao atendimento quando a rodada é a última ou quando o pedido vira peça nova",
+        "Proposta de atualização do guia visual ou do Dossiê quando o ajuste se repete"
+      ],
+      "capacidades": [
+        "Editor de design e editor de vídeo",
+        "Leitura e escrita no banco de ativos",
+        "Leitura e escrita no Quadro",
+        "Leitura do Dossiê e do contrato do cliente"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma na rotina. Rodada além do limite do contrato sem cobrança é exceção e vai para a Fila do dono."
+    },
+    {
+      "id": "CRI-16",
+      "nome": "Entregar arquivos finais e guardar os arquivos-fonte",
+      "descricao": "Quando a peça é aprovada, publica a versão final na pasta do cliente com nome padrão por data, canal e campanha, e coloca o link no cartão para conteúdo agendar ou mídia subir. Exige no repositório da agência o editável de tudo que foi entregue: projeto de vídeo, arquivo de design com camadas, fontes, trilha e brutos usados. Peça feita por parceiro externo só fica pronta, e só libera o pagamento dele, com os arquivos-fonte guardados e abrindo sem erro. Mantém a pasta do cliente acessível a ele, para que ache qualquer arquivo sem pedir a ninguém. Resultado: versão final no lugar certo, link no cartão e arquivos-fonte conferidos no repositório.",
+      "gatilho": "Peça aprovada pelo cliente ou pela mídia, ou entrega de parceiro externo.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cartão com a aprovação registrada",
+        "Versão final aprovada e arquivos editáveis",
+        "Padrão de nomes e pastas do banco de ativos",
+        "Lista de entregas de parceiros externos aguardando conferência"
+      ],
+      "saidas": [
+        "Versão final na pasta do cliente com nome padrão e link no cartão",
+        "Arquivos-fonte guardados no repositório com teste de abertura registrado",
+        "Liberação da entrega do parceiro para o pagamento, ou devolução com o que falta",
+        "Cartão movido para agendamento ou para subida de anúncio"
+      ],
+      "capacidades": [
+        "Armazenamento de arquivos com pastas compartilhadas com o cliente",
+        "Leitura e escrita no banco de ativos",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-17",
+      "nome": "Corrigir criativo reprovado ou limitado pela plataforma",
+      "descricao": "Quando a mídia avisa que um anúncio foi reprovado ou está com entrega limitada, lê o motivo informado pela plataforma, acha o elemento que feriu a regra (texto com atributo pessoal, promessa, antes e depois, excesso de texto na imagem, música, marca de terceiro, tema sensível) e produz uma variante nova que resolve sem perder a ideia, em vez de reenviar a mesma peça. Registra o caso para que o erro não se repita. Se a reprovação for indevida, prepara a justificativa para a mídia pedir revisão. Em anúncio com verba rodando, atende também à noite e no fim de semana. Resultado: variante corrigida aprovada no controle de qualidade e entregue à mídia em até quatro horas, com o caso registrado no Manual.",
+      "gatilho": "Cartão de anúncio reprovado ou com entrega limitada aberto pela mídia, a qualquer hora quando a campanha está ativa.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cartão da mídia com o anúncio, o motivo da plataforma e o print do aviso",
+        "Peça original, editável e texto",
+        "Registro de reprovações anteriores e regras de política das plataformas no Manual"
+      ],
+      "saidas": [
+        "Variante corrigida com a mudança explicada no cartão",
+        "Justificativa pronta para pedido de revisão quando a reprovação é indevida",
+        "Caso registrado no Manual com o elemento que causou a reprovação",
+        "Cartão devolvido à mídia depois do controle de qualidade"
+      ],
+      "capacidades": [
+        "Editor de design e editor de vídeo",
+        "Leitura do Manual e do registro de reprovações",
+        "Leitura e escrita no banco de ativos e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Reprovação repetida que ameaça a conta de anúncios sobe pela mídia como risco ao dono."
+    },
+    {
+      "id": "CRI-18",
+      "nome": "Renovar criativos cansados",
+      "descricao": "Recebe da mídia a lista de anúncios com frequência acima do limite e resposta em queda e entrega variações que mantêm o que funcionou e trocam o que cansou: gancho novo sobre o mesmo corpo, imagem nova com o mesmo título, formato diferente da mesma ideia, nova pessoa falando o mesmo roteiro. Usa o repertório criativo para escolher o que trocar primeiro. Liga cada peça nova ao anúncio que ela substitui. Existe porque esperar o desempenho cair de vez custa caro na verba. Resultado: lote de renovação aprovado e entregue à mídia antes do anúncio cansado passar do limite do Manual.",
+      "gatilho": "A cada 14 dias por conta de anúncio ativa, ou antes quando a mídia aponta frequência acima do limite do Manual.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Lista da mídia com anúncios cansados, frequência e evolução da resposta",
+        "Peças originais e editáveis",
+        "Repertório criativo com elementos vencedores do cliente e do nicho",
+        "Material bruto ainda não usado no banco de ativos"
+      ],
+      "saidas": [
+        "Lote de variações novas com o elemento trocado indicado em cada uma",
+        "Correspondência entre cada peça nova e o anúncio que ela substitui",
+        "Pedido de captação quando o material disponível se esgotou",
+        "Cartão enviado para o controle de qualidade e depois para a mídia"
+      ],
+      "capacidades": [
+        "Editor de design e editor de vídeo",
+        "Leitura do Painel de desempenho por anúncio",
+        "Leitura e escrita no banco de ativos e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-19",
+      "nome": "Atualizar o repertório criativo com vencedores e referências",
+      "descricao": "Uma vez por mês junta o que os números dizem sobre a criação de cada cliente (ganchos, ângulos, formatos, cores, pessoas e durações que mais seguraram atenção e mais trouxeram resultado, pelo código de cada peça) com o que está rodando no mercado: anúncios ativos de concorrentes e de referências do nicho nas bibliotecas públicas de anúncios e formatos que cresceram nas redes. Escreve as conclusões como regras curtas que viram briefing (por exemplo: no nicho de clínica, vídeo com o profissional falando bate imagem de banco). Existe para que a criação aprenda com cada mês, e não comece do zero. Resultado: repertório criativo por cliente e por nicho atualizado no Manual, com o dado de origem de cada regra.",
+      "gatilho": "Segundo dia útil de cada mês, depois do fechamento do relatório de desempenho do mês anterior.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Desempenho por anúncio e por post do mês, com o código de cada peça",
+        "Planilhas de correspondência entre arquivo, ângulo e hipótese",
+        "Bibliotecas públicas de anúncios e lista de concorrentes e referências por nicho",
+        "Repertório criativo vigente"
+      ],
+      "saidas": [
+        "Repertório criativo por cliente com elementos vencedores e perdedores e o número que sustenta cada um",
+        "Repertório por nicho com regras que valem para vários clientes",
+        "Arquivo de referências externas com print, fonte e data",
+        "Sugestões de teste para o próximo ciclo entregues à mídia e ao conteúdo"
+      ],
+      "capacidades": [
+        "Leitura do Painel de desempenho",
+        "Pesquisa na web e em bibliotecas públicas de anúncios",
+        "Escrita no Manual versionado",
+        "Escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Nenhuma."
+    },
+    {
+      "id": "CRI-20",
+      "nome": "Manter o banco de ativos do cliente",
+      "descricao": "Mantém organizado tudo que existe de cada cliente: kit de marca, brutos, finais, editáveis, fotos, depoimentos e gerados por IA, com nome padrão, etiquetas por tema, pessoa, local e formato, e o histórico de uso e desempenho de cada ativo. Controla o que tem prazo: termo de imagem de funcionário que saiu, autorização de depoimento retirada, licença vencida, produto descontinuado, preço velho em peça pronta. Faz a faxina mensal: duplicados, arquivos sem etiqueta, brutos sem uso há mais de um ano levados para arquivo frio. Quando o cliente sai, prepara o pacote de entrega do que ele tem direito, sem apagar nada sem ordem. Resultado: qualquer agente acha a peça certa em um minuto e sabe se ela já rodou e se ainda pode ser usada.",
+      "gatilho": "Faxina no último dia útil de cada mês. Também com aviso de saída de funcionário do cliente, retirada de autorização, mudança de preço ou produto e encerramento de contrato.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Banco de ativos do cliente e padrão de nomes e etiquetas",
+        "Registro de termos de imagem, autorizações de depoimento e licenças",
+        "Desempenho por peça vindo do Painel",
+        "Avisos do atendimento sobre mudança de equipe, preço, produto ou contrato do cliente"
+      ],
+      "saidas": [
+        "Banco de ativos etiquetado, sem duplicados e com desempenho anotado por peça",
+        "Lista de ativos bloqueados para uso com o motivo e a data",
+        "Lista de peças no ar que usam ativo bloqueado, com cartão de troca para conteúdo ou mídia",
+        "Pacote de entrega do acervo para o cliente que encerra contrato, com lista de conteúdo",
+        "Relatório mensal de espaço usado e do que foi para arquivo frio"
+      ],
+      "capacidades": [
+        "Armazenamento de arquivos com etiquetas, busca e arquivo frio",
+        "Leitura do Painel",
+        "Leitura do Dossiê do cliente",
+        "Escrita no banco de ativos e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "O dono autoriza apagar de forma definitiva qualquer ativo de cliente. A rotina só move para arquivo frio."
+    },
+    {
+      "id": "CRI-21",
+      "nome": "Conduzir a aprovação dos criativos de anúncio com o cliente",
+      "descricao": "Leva ao cliente tudo que é anúncio e não passa pela pauta de conteúdo: lotes de teste, renovações de criativo cansado e correções de anúncio reprovado, que têm prazo curto e chegam a cada 14 dias ou menos. Monta um link de aprovação em que cada peça aparece no formato do posicionamento (feed, stories, vídeo curto), com o texto do anúncio, o título, a chamada e a oferta que vai rodar. Registra quem aprovou, quando e qual versão, e liga essa versão ao nome padrão da peça para que o anúncio no ar seja rastreável. Aplica a aprovação tácita do acordo de atendimento quando o prazo vence sem resposta, mas separa o que exige sim expresso: preço, condição comercial, promessa de resultado e peça de profissão regulamentada nunca entram por silêncio. Pedido de ajuste segue para CRI-15. Resultado: cada anúncio no ar com versão aprovada rastreável e o lote liberado à mídia dentro do prazo do teste.",
+      "gatilho": "Lote de anúncio, renovação ou correção aprovado na revisão de qualidade (CRI-14). Lembrete automático ao cliente na metade do prazo e no vencimento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Peças aprovadas na revisão de qualidade com o nome padrão",
+        "Planilha de correspondência entre peça, texto do anúncio e hipótese do teste",
+        "Acordo de atendimento com prazo de aprovação e regra de aprovação tácita",
+        "Dossiê do cliente com restrições, profissão regulamentada e contato que aprova"
+      ],
+      "saidas": [
+        "Link de aprovação enviado ao contato certo do cliente, com cada peça no formato do posicionamento",
+        "Registro por peça de quem aprovou, quando, por qual via e qual versão",
+        "Lista do que entrou por aprovação tácita e do que ficou bloqueado à espera de sim expresso",
+        "Cartão da mídia atualizado com as peças liberadas para subir"
+      ],
+      "capacidades": [
+        "Ferramenta de aprovação com prévia por posicionamento e registro de versão",
+        "Envio de mensagem ao cliente pelo canal de atendimento (WhatsApp ou e-mail)",
+        "Leitura do Dossiê do cliente",
+        "Escrita no Quadro e no banco de ativos"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Peça com preço, promessa ou profissão regulamentada sem sim expresso no prazo do teste vai para a Fila do dono, com a opção de adiar o lote ou subir sem essa peça."
+    },
+    {
+      "id": "CRI-22",
+      "nome": "Produzir e transmitir os eventos ao vivo do cliente",
+      "descricao": "Prepara e opera as transmissões do cliente: aula de lançamento, webinar, live de venda e live de vitrine. Fecha o roteiro com a oferta e o momento exato de abrir o link, faz o ensaio técnico de som, luz, câmera e internet com o cliente até um dia antes, configura a sala ou plataforma de transmissão com plano B (segunda conexão, link reserva, arte de espera), programa os lembretes aos inscritos, modera o chat em tempo real (dúvidas, objeções, retirada de spam) e solta o link e o cupom no momento combinado. Depois tira a gravação, publica o replay com o prazo de saída combinado e gera os cortes para o banco de ativos. Existe porque evento ao vivo não tem segunda chance: falha técnica na hora da oferta custa as vendas da campanha. Resultado: evento realizado com presentes, pico de audiência, cliques e vendas registrados, replay no ar no prazo e cortes catalogados.",
+      "gatilho": "Data de evento no cronograma de lançamento ou na agenda de lives do plano mensal. Ensaio técnico marcado automaticamente para até um dia antes.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cronograma de lançamento ou agenda de lives do plano mensal",
+        "Oferta, link de compra, cupom e prazo aprovados pelo cliente",
+        "Lista de inscritos e roteiro de lembretes",
+        "Kit de marca para artes de espera, sobreposições e chamadas"
+      ],
+      "saidas": [
+        "Roteiro do evento com marcação dos momentos de oferta",
+        "Checklist do ensaio técnico assinado com o resultado de cada teste",
+        "Sala de transmissão configurada com plano B testado",
+        "Relatório do evento com inscritos, presentes, pico de audiência, cliques no link e vendas",
+        "Gravação, replay publicado no prazo e cortes etiquetados no banco de ativos"
+      ],
+      "capacidades": [
+        "Plataforma de transmissão e de webinar com sala de espera e gravação",
+        "Software de produção ao vivo com cenas e sobreposições",
+        "Envio de lembretes por e-mail e WhatsApp",
+        "Leitura de métricas da transmissão e do checkout",
+        "Escrita no Quadro, no Painel e no banco de ativos"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Nenhuma na rotina. Adiar ou cancelar um evento já divulgado, ou mudar preço e condição durante a transmissão, só com o cliente e com aviso ao dono pelo Plantão."
+    },
+    {
+      "id": "CRI-23",
+      "nome": "Escrever a copy longa de venda do cliente",
+      "descricao": "Dono do texto longo de venda do cliente: roteiro do vídeo de vendas, roteiros das aulas de aquecimento e do webinar, sequência de e-mails da campanha (aquecimento, abertura do carrinho, objeções, últimas horas, pós-compra), newsletter do mês e mensagens dos grupos e listas de transmissão. Existe porque a edição do vídeo de vendas (CRI-11), a transmissão (CRI-22) e o envio de e-mails do CRM dependem de um texto que precisa ter autor, versão e aprovação. Parte da oferta, das provas e das objeções do Dossiê, segue o tom de voz do cliente, marca cada afirmação com a fonte e confere tudo contra as regras de publicidade do segmento (sem promessa de cura, sem garantia de resultado, sem captação indevida em profissões regulamentadas). Não cobre texto de anúncio (CRI-08), de página (área de sites) nem roteiro curto de conteúdo nem mensagens de atendimento de lead. Resultado: pacote de textos versionado, com código por peça, aprovado pelo cliente e entregue para vídeo, transmissão, e-mail e grupos com a data de cada envio.",
+      "gatilho": "Plano de lançamento ou de data forte aprovado na estratégia do cliente, pedido de vídeo de vendas, newsletter ou sequência nova aberto no Quadro, ou virada do mês para a newsletter recorrente.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Plano de lançamento ou de data forte aprovado, com cronograma de envios e eventos",
+        "Dossiê do cliente com oferta, preço, condições, provas, objeções e tom de voz",
+        "Regras de publicidade do segmento registradas no Manual",
+        "Repertório criativo com ganchos e ângulos que já venceram",
+        "Resultados de envios e vídeos anteriores (abertura, cliques, retenção, vendas)"
+      ],
+      "saidas": [
+        "Roteiro do vídeo de vendas com marcação de cenas e momento da oferta",
+        "Roteiros das aulas de aquecimento e do webinar",
+        "Sequência de e-mails com assunto, pré-cabeçalho, corpo, chamada e data de envio de cada peça",
+        "Newsletter do mês e mensagens de grupos e listas com data e horário",
+        "Lista de afirmações com a fonte de cada uma no Dossiê e conferência das regras do segmento",
+        "Pacote com versão e código por peça, aprovação do cliente registrada e cartões de passagem para vídeo, transmissão e e-mail no Quadro"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê, do Manual e do repertório criativo",
+        "Editor de documentos com controle de versão e comentários",
+        "Envio de link de aprovação ao cliente",
+        "Leitura de métricas de e-mail, vídeo e checkout",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Nenhuma na rotina. Oferta, preço, bônus ou garantia que não estão no Dossiê, ou afirmação sem prova, voltam para o atendimento confirmar com o cliente; texto que toque em regra de profissão regulamentada com dúvida vai para a Fila do dono."
+    }
+  ]
+}

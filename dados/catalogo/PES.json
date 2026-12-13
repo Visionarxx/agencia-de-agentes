@@ -1,0 +1,479 @@
+{
+  "area": "PES",
+  "nome": "Pessoas e parceiros",
+  "processos": [
+    {
+      "id": "PES-01",
+      "nome": "Planejar a necessidade de pessoas e parceiros",
+      "descricao": "Cruza o modelo de capacidade da esteira, as vendas previstas, as saídas programadas e as férias para dizer, por tipo de entrega (edição de vídeo, design, captação, desenvolvimento, locução), quantas horas de gente vão faltar ou sobrar nos próximos 90 dias. Existe porque freelancer bom não aparece na véspera: recrutar, testar e integrar leva semanas. Resultado: plano de força de trabalho com lacunas datadas, recomendação de formato (freelancer, fornecedor, contratação fixa ou automação) e custo estimado.",
+      "gatilho": "Primeira semana de cada trimestre, com revisão no primeiro dia útil do mês e também quando entra um contrato grande, um cliente sai ou o modelo de capacidade aponta folga abaixo do mínimo.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Modelo de capacidade vigente com consumo por tipo de entrega",
+        "Previsão de vendas e contratos assinados ainda não iniciados",
+        "Banco de parceiros com disponibilidade declarada",
+        "Férias, afastamentos e desligamentos programados",
+        "Custo médio por entrega de cada formato"
+      ],
+      "saidas": [
+        "Plano de força de trabalho de 90 dias com lacuna em horas por tipo de entrega",
+        "Lista de vagas e homologações a abrir, com data limite para cada uma",
+        "Custo projetado de pessoas e parceiros no trimestre",
+        "Cartões de recrutamento abertos no Quadro"
+      ],
+      "capacidades": [
+        "Leitura do Quadro e do modelo de capacidade",
+        "Leitura do funil de vendas",
+        "Planilha ou base de cálculo",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar abertura de vaga fixa, aumento de custo de pessoas acima do orçamento e troca de formato (por exemplo internalizar uma entrega hoje terceirizada)."
+    },
+    {
+      "id": "PES-02",
+      "nome": "Manter o banco de parceiros homologados e a reserva por tipo de entrega",
+      "descricao": "Mantém a ficha de cada freelancer e fornecedor que pode receber trabalho: especialidades, tabela de preço por entrega, prazo típico, portfólio, ferramentas que domina, horários em que responde, dados cadastrais e fiscais, contrato vigente e nota de desempenho. Garante pelo menos dois nomes ativos e já testados com trabalho pago para cada tipo de entrega crítica, para que nenhuma linha de serviço dependa de uma pessoa só. Resultado: banco conferido no mês, com contratos e cadastros a vencer sinalizados e reserva completa por tipo de entrega.",
+      "gatilho": "Agenda mensal e também saída, reprovação ou inatividade de um parceiro por mais de 60 dias.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Fichas atuais dos parceiros",
+        "Notas de desempenho do último ciclo",
+        "Contratos com data de vencimento",
+        "Plano de força de trabalho"
+      ],
+      "saidas": [
+        "Banco atualizado com status (ativo, reserva, em teste, suspenso, desligado)",
+        "Relatório de cobertura: tipos de entrega com menos de dois nomes aptos",
+        "Lista de contratos, cadastros fiscais e termos que vencem em 60 dias",
+        "Cartão de recrutamento para cada lacuna de reserva"
+      ],
+      "capacidades": [
+        "Base de cadastro de parceiros",
+        "Leitura dos contratos arquivados",
+        "Escrita no Quadro",
+        "Mensagem a parceiro por e-mail ou WhatsApp com modelo aprovado"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "PES-03",
+      "nome": "Recrutar e selecionar pessoas e parceiros com teste prático pago",
+      "descricao": "Escreve a descrição do trabalho a partir da lacuna, divulga nos canais certos, filtra portfólios por critério escrito e aplica uma tarefa piloto curta, paga e com material fictício (nunca dado de cliente real). Avalia às cegas com a grade do Manual, confere prazo e comunicação durante o teste e monta o ranking. Para vaga fixa, entrega ao dono os três melhores com amostra do trabalho e roteiro da conversa final. Resultado: candidatos ranqueados com nota, evidência do teste e recomendação de quem homologar.",
+      "gatilho": "Cartão de recrutamento aberto pelo plano de força de trabalho, por lacuna de reserva ou por saída de alguém.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Descrição da lacuna com tipo de entrega, volume e faixa de preço",
+        "Grade de avaliação do teste no Manual",
+        "Material fictício para a tarefa piloto",
+        "Orçamento aprovado para os testes"
+      ],
+      "saidas": [
+        "Anúncio da vaga publicado com link",
+        "Tabela de candidatos com nota por critério e evidência do teste",
+        "Recomendação de homologação ou de contratação com justificativa",
+        "Candidatos não aprovados avisados com retorno educado"
+      ],
+      "capacidades": [
+        "Publicação em plataformas de vagas e grupos de profissionais",
+        "Formulário de inscrição",
+        "Armazenamento de arquivos de teste",
+        "Mensagem a candidato por e-mail ou WhatsApp"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Escolher quem entra no time fixo (conversa final) e aprovar o pagamento das tarefas piloto."
+    },
+    {
+      "id": "PES-04",
+      "nome": "Formalizar a contratação de pessoa ou parceiro",
+      "descricao": "Antes de qualquer acesso ou arquivo, confere a situação cadastral (CNPJ ou MEI ativo e com atividade compatível, CPF regular), checa se o parceiro atende concorrente direto de algum cliente e monta o pacote de documentos a partir dos modelos do Manual: contrato de prestação (ou registro em carteira, no caso do time fixo), termo de confidencialidade, cessão de direitos autorais do que for criado e acordo de tratamento de dados pessoais. Resultado: documentos assinados e arquivados, cadastro fiscal e dados de recebimento registrados, e só então o parceiro fica apto a receber trabalho.",
+      "gatilho": "Candidato aprovado na seleção, ou parceiro existente que muda de formato ou de escopo.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Recomendação de homologação aprovada",
+        "Modelos vigentes de contrato, confidencialidade, cessão e tratamento de dados",
+        "Dados cadastrais enviados pelo parceiro",
+        "Lista de clientes ativos e seus concorrentes declarados no Dossiê"
+      ],
+      "saidas": [
+        "Consulta cadastral salva como evidência",
+        "Declaração de conflito de interesse",
+        "Pacote de documentos assinado eletronicamente e arquivado",
+        "Ficha do parceiro com status apto e data de início"
+      ],
+      "capacidades": [
+        "Consulta pública de CNPJ e situação cadastral",
+        "Assinatura eletrônica",
+        "Armazenamento seguro de documentos",
+        "Base de cadastro de parceiros"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Assinar o contrato pela agência e aprovar qualquer cláusula fora do modelo (exclusividade, multa, preço fixo mensal)."
+    },
+    {
+      "id": "PES-05",
+      "nome": "Integrar pessoa ou parceiro novo",
+      "descricao": "Entrega só o trecho do Manual que a pessoa vai usar, os padrões visuais e de qualidade, as regras de comunicação (nunca falar direto com cliente sem passar pela agência, nunca usar material de cliente em portfólio sem autorização) e pede ao responsável de tecnologia os acessos mínimos com prazo de validade. Acompanha a primeira entrega real com revisão reforçada. Resultado: lista de integração concluída, acessos confirmados e primeira entrega revisada com retorno por escrito.",
+      "gatilho": "Contratação formalizada e assinada.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Ficha do parceiro com escopo contratado",
+        "Trechos do Manual e padrões por tipo de entrega",
+        "Lista de acessos mínimos por papel"
+      ],
+      "saidas": [
+        "Lista de integração marcada item a item com data",
+        "Pedido de acesso aberto e confirmação de concessão",
+        "Primeira entrega com revisão e retorno registrados",
+        "Ficha atualizada para status ativo"
+      ],
+      "capacidades": [
+        "Escrita no Quadro",
+        "Leitura do Manual",
+        "Mensagem ao parceiro por e-mail ou WhatsApp",
+        "Agenda para chamada de boas-vindas"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "PES-06",
+      "nome": "Confirmar a escala de disponibilidade da quinzena",
+      "descricao": "Pergunta a cada parceiro ativo quanto ele consegue pegar nas próximas duas semanas, por tipo de entrega, e quem fica de sobreaviso para fim de semana, feriado e pedido urgente fora do horário. Compara com a carga prevista no Quadro e aponta o buraco antes que vire atraso. Resultado: escala confirmada por escrito, com plantão de fim de semana nomeado e lacunas encaminhadas à operação.",
+      "gatilho": "Dias 1 e 15 de cada mês, e na semana anterior a feriado prolongado.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Carga prevista no Quadro para a quinzena",
+        "Banco de parceiros ativos e reserva",
+        "Calendário de feriados e eventos de clientes"
+      ],
+      "saidas": [
+        "Escala da quinzena com horas confirmadas por parceiro",
+        "Lista de sobreaviso para noite, fim de semana e feriado",
+        "Alerta de lacuna enviado à operação com horas faltantes"
+      ],
+      "capacidades": [
+        "Mensagem em lote a parceiros por WhatsApp ou e-mail",
+        "Formulário de disponibilidade",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "PES-07",
+      "nome": "Emitir a ordem de serviço e obter o aceite do terceiro",
+      "descricao": "Quando um trabalho vai para freelancer ou fornecedor, monta a ordem de serviço com escopo, critério de pronto, prazo final, marco intermediário, preço pela tabela, arquivos e briefing do cliente só no nível necessário. Exige aceite por escrito em até 12 horas; sem aceite, passa ao próximo da reserva. Resultado: cada trabalho terceirizado com ordem numerada, preço travado e aceite registrado antes de começar.",
+      "gatilho": "Cartão do Quadro marcado para execução por terceiro.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cartão com contrato de passagem",
+        "Tabela de preço do parceiro",
+        "Escala da quinzena",
+        "Trecho do Dossiê liberado para terceiros"
+      ],
+      "saidas": [
+        "Ordem de serviço numerada vinculada ao cartão",
+        "Aceite do parceiro com data e hora",
+        "Pasta de trabalho compartilhada com acesso só ao necessário"
+      ],
+      "capacidades": [
+        "Escrita no Quadro",
+        "Geração de documento a partir de modelo",
+        "Compartilhamento de pasta com permissão restrita",
+        "Mensagem ao parceiro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar ordem acima do teto de preço por entrega ou fora da tabela."
+    },
+    {
+      "id": "PES-08",
+      "nome": "Contratar talentos e fornecedores de produção",
+      "descricao": "Reserva o que a produção precisa por diária ou por peça: ator, modelo, locutor, apresentador, estúdio, locação de equipamento, maquiagem, gráfica. Pede três orçamentos quando passa do teto, confere agenda, monta a ordem e garante que o termo de uso de imagem e voz (com prazo, mídias e território) esteja assinado antes da gravação. Resultado: produção com cada talento e fornecedor confirmado, orçado e com termo de uso assinado.",
+      "gatilho": "Pedido de produção aprovado com data de gravação ou impressão.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido de produção com roteiro, data, local e orçamento",
+        "Banco de talentos e fornecedores",
+        "Modelo de termo de uso de imagem e voz"
+      ],
+      "saidas": [
+        "Comparativo de orçamentos quando acima do teto",
+        "Confirmação de agenda de cada talento e fornecedor",
+        "Termos de uso assinados e arquivados no Dossiê do cliente",
+        "Ordens de serviço emitidas"
+      ],
+      "capacidades": [
+        "Base de talentos e fornecedores",
+        "Assinatura eletrônica",
+        "Mensagem e e-mail a fornecedor",
+        "Escrita no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Aprovar gasto de produção acima do orçamento do pedido e termo de uso fora do modelo (prazo indeterminado, uso em mídia paga sem limite)."
+    },
+    {
+      "id": "PES-09",
+      "nome": "Acompanhar marcos e cobrir falta ou atraso de parceiro",
+      "descricao": "Vigia, inclusive de madrugada e no fim de semana, cada ordem aberta: cobra a prova de andamento no meio do prazo (rascunho, primeiro corte, esboço), lembra o prazo final e, quando o parceiro some por 24 horas, perde o marco ou avisa que não vai entregar, repassa o trabalho ao substituto da reserva com arquivos e contexto, e avisa a operação para ajustar a data com o cliente. Resultado: sumiço percebido na metade do prazo e entrega retomada em até 24 horas, com a ocorrência registrada e o pagamento do ausente retido até acerto.",
+      "gatilho": "Hora do marco intermediário, véspera do prazo final, parceiro sem resposta por 24 horas ou aviso de não entrega.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Ordens de serviço abertas com marcos",
+        "Histórico de mensagens com o parceiro",
+        "Reserva por tipo de entrega"
+      ],
+      "saidas": [
+        "Registro de cobrança e resposta em cada ordem",
+        "Nova ordem emitida ao substituto com aceite",
+        "Aviso à operação com nova data proposta",
+        "Ocorrência anotada na ficha do parceiro e pagamento marcado como retido"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Mensagem a parceiro por WhatsApp ou e-mail",
+        "Compartilhamento de pasta",
+        "Alerta no Plantão para entrega crítica"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "PES-10",
+      "nome": "Receber a entrega do terceiro com arquivos-fonte e licenças",
+      "descricao": "Confere o pacote que o parceiro entregou contra a ordem de serviço, antes da revisão de qualidade da área dona: formatos e versões pedidos, arquivos-fonte abertos (projeto de edição, arquivo de design editável), fontes, músicas e imagens usadas com licença comprovada, e ausência de material de terceiros sem direito. Resultado: entrega aceita contratualmente e passada à revisão, ou devolvida ao parceiro com a lista exata do que falta.",
+      "gatilho": "Parceiro marca a ordem como entregue.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Ordem de serviço com critério de pronto",
+        "Pacote entregue pelo parceiro",
+        "Lista de licenças aceitas no Manual"
+      ],
+      "saidas": [
+        "Checklist de recebimento preenchido",
+        "Arquivos-fonte e comprovantes de licença guardados na pasta do cliente",
+        "Cartão movido para revisão ou devolução registrada com pendências"
+      ],
+      "capacidades": [
+        "Armazenamento de arquivos",
+        "Leitura de metadados de arquivos de mídia",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "PES-11",
+      "nome": "Fechar o demonstrativo de pagamento por entrega",
+      "descricao": "Soma o que cada parceiro entregou e teve aprovado no período, pela tabela da ordem, desconta retenções e multas previstas em contrato, separa o que está retido por ocorrência e pede a nota fiscal ou o recibo. Entrega reprovada, sem evidência ou sem ordem não entra. Resultado: demonstrativo por parceiro conferido e um lote de pagamento único enviado ao financeiro e à Fila do dono, com cada linha ligada a uma ordem e a uma entrega aceita.",
+      "gatilho": "Dias 1 e 15 de cada mês, conforme a data de fechamento combinada.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Ordens fechadas e aceitas no período",
+        "Tabela de preço e contrato de cada parceiro",
+        "Ocorrências e retenções registradas",
+        "Notas fiscais ou recibos recebidos"
+      ],
+      "saidas": [
+        "Demonstrativo por parceiro enviado a ele para conferência",
+        "Lista de notas pendentes com cobrança feita",
+        "Lote de pagamento com total e vínculo a cada ordem, entregue ao financeiro",
+        "Pedido de aprovação na Fila do dono"
+      ],
+      "capacidades": [
+        "Leitura do Quadro",
+        "Planilha ou base de cálculo",
+        "Recebimento e leitura de notas fiscais",
+        "Mensagem a parceiro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Aprovar o lote de pagamento e qualquer pagamento sem nota, antecipado ou fora da tabela."
+    },
+    {
+      "id": "PES-12",
+      "nome": "Tratar ocorrência e disputa com parceiro",
+      "descricao": "Registra e conduz o que sai do normal na relação com o parceiro: reclamação de cliente sobre o trabalho dele, quebra de confidencialidade, uso de material de cliente em portfólio, contato direto com cliente, conduta inadequada, divergência sobre valor ou prazo. Junta as evidências, ouve o parceiro por escrito, aplica a regra do contrato e propõe a medida. Resultado: ocorrência fechada com decisão registrada e efeito aplicado (advertência, retenção, ajuste, suspensão ou desligamento).",
+      "gatilho": "Reclamação de cliente ou da operação, ocorrência aberta pelo acompanhamento de prazos, contestação do demonstrativo ou indício de vazamento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Relato e evidências da ocorrência",
+        "Contrato e histórico do parceiro",
+        "Regras de conduta e penalidades do Manual"
+      ],
+      "saidas": [
+        "Ficha da ocorrência com linha do tempo e evidências",
+        "Manifestação do parceiro registrada",
+        "Decisão aplicada e anotada no banco de parceiros",
+        "Pedido de revogação de acessos quando há risco de vazamento"
+      ],
+      "capacidades": [
+        "Base de cadastro de parceiros",
+        "Armazenamento de evidências",
+        "Mensagem a parceiro",
+        "Alerta no Plantão para suspeita de vazamento"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Decidir suspensão, desligamento por justa causa, multa contratual ou acordo de valor em disputa."
+    },
+    {
+      "id": "PES-13",
+      "nome": "Avaliar o desempenho dos parceiros e dar retorno",
+      "descricao": "Calcula por parceiro, a partir do Quadro e das revisões, a taxa de prazo cumprido, a taxa de refação, o custo por entrega aprovada, as ocorrências e a nota dos revisores. Manda a cada um um retorno curto e concreto com exemplos, e ouve o que atrapalha o trabalho dele (briefing ruim, prazo apertado, pagamento atrasado), porque reter o bom freelancer custa menos que achar outro. Resultado: nota mensal atualizada no banco, retorno enviado e recomendação de aumentar volume, manter, dar plano de melhoria ou substituir.",
+      "gatilho": "Primeiro dia útil de cada mês.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Ordens e revisões do mês no Quadro",
+        "Ocorrências do mês",
+        "Custo pago por parceiro",
+        "Respostas dos parceiros ao último retorno"
+      ],
+      "saidas": [
+        "Nota por parceiro com os quatro indicadores",
+        "Retorno individual enviado e registrado",
+        "Lista de recomendações por parceiro",
+        "Queixas recorrentes dos parceiros encaminhadas à operação"
+      ],
+      "capacidades": [
+        "Leitura do Quadro e do Diário",
+        "Planilha ou base de cálculo",
+        "Mensagem a parceiro",
+        "Escrita na base de parceiros"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "Aprovar substituição de parceiro que concentra volume relevante de uma linha de serviço."
+    },
+    {
+      "id": "PES-14",
+      "nome": "Treinar e calibrar pessoas e parceiros no padrão da casa",
+      "descricao": "Transforma os erros que mais se repetem nas revisões e as mudanças do Manual em material curto (antes e depois, lista de conferência, vídeo de poucos minutos) e faz a calibração mensal: cada parceiro de um tipo de entrega avalia as mesmas amostras e compara com a régua da casa. Para o time fixo, mantém a conversa individual do mês com metas e plano de desenvolvimento. Resultado: material publicado, calibração feita com resultado registrado e queda medida da refação nos temas treinados.",
+      "gatilho": "Agenda mensal e também publicação de mudança relevante no Manual ou erro que se repete três vezes no mês.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Motivos de refação das revisões do mês",
+        "Mudanças recentes no Manual",
+        "Notas de desempenho",
+        "Metas do time fixo"
+      ],
+      "saidas": [
+        "Material de treinamento publicado e enviado",
+        "Resultado da calibração por parceiro",
+        "Registro das conversas individuais com metas",
+        "Comparativo de refação antes e depois do treinamento"
+      ],
+      "capacidades": [
+        "Leitura do Quadro e do Manual",
+        "Produção de documento e vídeo curto",
+        "Mensagem a parceiro",
+        "Agenda para conversas individuais"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "PES-15",
+      "nome": "Revisar preços e condições dos parceiros",
+      "descricao": "Compara a tabela de cada parceiro com o mercado, com o que a agência cobra do cliente pela mesma entrega e com a margem mínima por linha de serviço. Responde pedidos de reajuste com proposta fundamentada, prepara o reajuste anual e negocia pacote de volume com quem concentra trabalho. Resultado: tabela de preço vigente por parceiro com data, impacto na margem calculado e acordos novos formalizados.",
+      "gatilho": "Revisão trimestral e também pedido de reajuste de parceiro ou margem de uma linha abaixo do mínimo.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Tabelas de preço vigentes",
+        "Preço de venda da agência por entrega",
+        "Pesquisa de preço de mercado",
+        "Volume por parceiro nos últimos 90 dias"
+      ],
+      "saidas": [
+        "Quadro comparativo preço pago contra mercado e contra preço de venda",
+        "Proposta de reajuste ou de pacote com impacto na margem",
+        "Tabela nova registrada no banco e aditivo enviado para assinatura"
+      ],
+      "capacidades": [
+        "Pesquisa na web",
+        "Planilha ou base de cálculo",
+        "Base de cadastro de parceiros",
+        "Assinatura eletrônica"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar reajuste de tabela, pacote de volume e qualquer mudança que reduza a margem de uma linha de serviço."
+    },
+    {
+      "id": "PES-16",
+      "nome": "Preparar a folha, os benefícios e as férias do time fixo",
+      "descricao": "Reúne ponto, horas extras, variáveis, férias, afastamentos e admissões ou desligamentos do mês, envia à contabilidade no prazo, confere item a item o que volta (salários, encargos, benefícios, recibos) e programa as datas de pagamento e de recolhimento. Controla o período aquisitivo de férias para que ninguém chegue ao vencimento. Resultado: folha conferida, sem divergência aberta, entregue ao financeiro antes do prazo legal, e mapa de férias atualizado.",
+      "gatilho": "Agenda mensal, cinco dias úteis antes do fechamento da folha.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Registros de ponto e variáveis do mês",
+        "Mapa de férias e afastamentos",
+        "Benefícios contratados",
+        "Prévia da folha enviada pela contabilidade"
+      ],
+      "saidas": [
+        "Pacote de informações enviado à contabilidade com protocolo",
+        "Conferência da prévia com divergências apontadas e resolvidas",
+        "Folha e guias entregues ao financeiro com datas",
+        "Mapa de férias com alertas de vencimento"
+      ],
+      "capacidades": [
+        "Leitura do sistema de ponto",
+        "Troca de arquivos com a contabilidade",
+        "Planilha ou base de cálculo",
+        "Escrita no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Aprovar a folha, horas extras fora do combinado, bônus e concessão ou recusa de férias."
+    },
+    {
+      "id": "PES-17",
+      "nome": "Avaliar risco de vínculo trabalhista e de dependência de parceiro único",
+      "descricao": "Revisa cada parceiro recorrente quanto aos sinais que caracterizam vínculo de emprego (exclusividade, horário fixo, subordinação, pessoalidade, pagamento fixo mensal) e mede quanto da operação depende de cada um. Resultado: mapa de relações com nível de risco e ação proposta para cada uma (ajustar a forma de trabalho, contratar formalmente, diversificar ou documentar autonomia).",
+      "gatilho": "Agenda trimestral e também quando um parceiro passa de 40% do volume de um tipo de entrega.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Banco de parceiros com volume e pagamentos dos últimos 12 meses",
+        "Contratos e forma real de trabalho registrada no Quadro",
+        "Critérios de risco no Manual"
+      ],
+      "saidas": [
+        "Mapa de risco por parceiro com evidências",
+        "Plano de ação com prazo para cada risco alto",
+        "Cartões de diversificação abertos para dependência acima do limite"
+      ],
+      "capacidades": [
+        "Leitura do Quadro e dos pagamentos",
+        "Base de cadastro de parceiros",
+        "Planilha ou base de cálculo"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Decidir mudar o formato de contratação de alguém ou aceitar conscientemente um risco apontado."
+    },
+    {
+      "id": "PES-18",
+      "nome": "Desligar pessoa ou parceiro",
+      "descricao": "Fecha as entregas pendentes ou as repassa, acerta valores devidos e retidos, recolhe arquivos de trabalho e arquivos-fonte, pede ao responsável de tecnologia a revogação de todos os acessos no mesmo dia, remove o parceiro de grupos e pastas, lembra por escrito as obrigações de confidencialidade e de não uso de material de cliente, e faz a entrevista de saída. Resultado: lista de desligamento cumprida no mesmo dia, com confirmação de cada acesso removido e acerto final enviado ao financeiro.",
+      "gatilho": "Fim de contrato, pedido de saída, decisão de desligamento ou parceiro inativo além de 120 dias.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Decisão de desligamento ou aviso do parceiro",
+        "Ordens abertas e valores devidos",
+        "Lista de acessos concedidos ao parceiro",
+        "Contrato com cláusulas de saída"
+      ],
+      "saidas": [
+        "Lista de desligamento preenchida com data e hora de cada item",
+        "Confirmação de revogação de cada acesso",
+        "Ordens abertas repassadas com nova data",
+        "Acerto final calculado e enviado ao financeiro",
+        "Notificação de encerramento e lembrete de confidencialidade enviados"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Base de cadastro de parceiros",
+        "Mensagem e e-mail ao parceiro",
+        "Pedido de revogação de acessos"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Decidir o desligamento de pessoa do time fixo e aprovar o acerto final e eventual acordo."
+    }
+  ]
+}

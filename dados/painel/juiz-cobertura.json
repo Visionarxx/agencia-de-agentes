@@ -1,0 +1,45 @@
+{
+  "notas": [
+    {
+      "desenho": 1,
+      "nota": 7.5,
+      "justificativa": "Cobertura mais larga do painel: todas as 18 áreas têm especialista próprio, inclusive o que os outros esquecem (mídia de busca separada da social, engenheiro de painéis, pesquisador de mercado, contas a pagar separado da cobrança, consultoria comercial explícita no A33). Perde pontos porque ninguém abaixo do A01 responde pelo resultado do cliente de ponta a ponta, e a direção do negócio fica dividida entre A01 (portfólio e orçamento) e A42 (preço e custo por serviço). Recurso de conta de anúncio bloqueada e resposta a avaliações no perfil local não têm dono, e a camada de 11 chefes cobre gestão, não trabalho."
+    },
+    {
+      "desenho": 2,
+      "nota": 7.0,
+      "justificativa": "A célula dá dono claro ao resultado e à relação de cada cliente, a célula da casa (A27) é o melhor dono de marketing próprio do painel e o atendente de leads (A08) fecha o ciclo cobrando comparecimento e venda do cliente. Mas o gerente de conta acumula relação, Dossiê, satisfação, renovação, expansão e coordenação da célula, e a saída do cliente não tem condutor (A30 só faz o distrato e A33 só lista acessos). Crise de comunidade, pesquisa de mercado e consultoria comercial ficam sem dono, e um único analista (A18) carrega painel, relatório e benchmark de 25 clientes."
+    },
+    {
+      "desenho": 3,
+      "nota": 6.0,
+      "justificativa": "Linha bem amarrada para trabalho repetido, com triador único de entrada (A02) e retenção separada com roteiro de saída (A29). Porém o marketing próprio fica dividido entre A03, A07 e A29 sem ninguém responsável pela demanda da agência, o onboarding fica entre A05 e A06, e um só redator (A10) faz conteúdo editorial e resposta direta para toda a carteira. Consultoria comercial e pesquisa de mercado não aparecem, e trabalho sob medida (projeto avulso, consultoria) não tem estação, como o próprio desenho admite."
+    },
+    {
+      "desenho": 4,
+      "nota": 4.0,
+      "justificativa": "Cobre as 18 áreas só no papel. Um agente (A05) faz texto, arte, vídeo e publicação de cada cliente, SEO vive dentro do construtor de web e automação, marketing próprio dentro do comercial, e financeiro, contratos e pessoas num único administrativo. TEC é só um sentinela: ninguém conserta integração caída nem implementa a melhoria de prompt que ele propõe. Captação, pesquisa de mercado, recurso de conta bloqueada e teste técnico de página e campanha ficam sem dono real, o que não aguenta 25 clientes."
+    },
+    {
+      "desenho": 5,
+      "nota": 5.0,
+      "justificativa": "A separação por permissão é ótima para risco, mas a cobertura sofre: o onboarding tem quatro donos (A03, A11, A26, A29) e nenhum responde pelo prazo da implantação, e direção e marketing da agência moram no estrategista de cliente (A11). Retenção e expansão são só vigiadas (A08), sem agente que aja, e o A27 atende ao mesmo tempo leads dos clientes e da agência. A proposta não tem quem faça o acompanhamento com o lead (A19 não tem canal), ninguém implementa as mudanças de prompt que o auditor propõe, e resposta a avaliações e crise ficam sem dono."
+    },
+    {
+      "desenho": 6,
+      "nota": 8.0,
+      "justificativa": "Melhor cobertura com dono único por processo: retenção e saída com lista completa (A18), captação e acervo (A25), mercado e normas de conselho (A09), saldo e cobrança recusada da plataforma (A03), recurso de anúncio reprovado (A28), análise de impacto de pedido fora do plano (A15) e case puxado do risco de cliente para o marketing próprio (A08 para A14). Lacunas: um gestor de mídia por cliente para Meta, Google e TikTok, nenhum dono do encanamento de dados do Painel, consultoria comercial só como recomendação do A32 e mídia paga da própria agência sem dono explícito. Ainda assim é o único que aguenta a operação real sem buraco grave."
+    }
+  ],
+  "melhor": 6,
+  "enxertos": [
+    "Desenho 6, A18 Gestor de Retenção e Renovação: dá um dono só para risco, renovação, expansão e saída, com a lista de saída completa (devolução de acessos, entrega de ativos, encerramento de cobrança, entrevista de motivo). Nos outros desenhos a saída do cliente fica espalhada entre contratos, acessos e atendimento, e ninguém conduz.",
+    "Desenho 6, A25 Produtor de Captação e Acervo: a gravação é o gargalo físico da agência e o único ponto que depende de gente e agenda. Ter dono para guia de gravação, agendamento, conferência do bruto, autorização de imagem e estoque de material evita edição parada esperando arquivo.",
+    "Desenho 6, A09 Sentinela de Mercado e Plataformas (com o boletim por segmento do A15 do desenho 1): mudança de política de anúncio, norma de conselho profissional, sazonalidade de 90 dias e anúncios de concorrente precisam de um dono que leia a internet aberta sem permissão de escrita. Alimenta estratégia, conformidade e conteúdo de oportunidade.",
+    "Desenho 2, A27 Líder da célula da casa: trata a agência como cliente zero com instâncias próprias de conteúdo e mídia paga e capacidade reservada. Resolve a lacuna mais comum do painel, em que o marketing próprio fica dividido ou perde sempre a vez para cliente pagante, e cobre a mídia paga da própria agência, que no desenho 6 não tem dono explícito.",
+    "Desenho 2, A08 Atendente de leads do cliente (cobrança diária de comparecimento e venda) somado ao A29 do desenho 6 (devolver vendas às plataformas): fecha o ciclo lead, agendamento, venda e conversão offline. Sem isso a mídia otimiza para cadastro e o relatório não mostra receita do cliente.",
+    "Desenho 6, A15 análise de impacto de pedido fora do plano ligada ao A36 (aditivo por mudança de escopo): pedido extra de cliente é a maior fonte de prejuízo silencioso de agência com contrato mensal. Ter um gatilho que transforma pedido fora do escopo em análise e aditivo dá dono a um trabalho que os outros desenhos não cobrem.",
+    "Desenho 1, A33 Arquiteto de CRM e processo comercial (relatório do funil com recomendações de consultoria e análise do tempo de resposta da equipe do cliente): consultoria comercial é linha de serviço vendida e quase todos os desenhos a reduziram a montagem de automação. Precisa de entrega própria, com rotina mensal e recomendação ao cliente.",
+    "Desenho 1, A36 Engenheiro de painéis (com o A27 Gestor de mídia de busca como segunda opção): com 25 clientes e várias fontes por cliente, carregar e testar a integridade dos dados é trabalho diferente de interpretar número, e nos desenhos 2 a 6 ele fica escondido dentro do analista. Separar mídia de busca da social também vale quando a carteira tiver volume de Google."
+  ]
+}

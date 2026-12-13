@@ -1,0 +1,45 @@
+{
+  "notas": [
+    {
+      "desenho": 1,
+      "nota": 6.0,
+      "justificativa": "O cliente tem uma voz única (gerente de conta por cliente) e nada chega a ele sem passar por qualidade, conformidade, lançamento e conferência de números, o que segura erro. O preço disso é velocidade: uma publicação simples cruza seis departamentos, e os revisores únicos viram fila para 25 clientes no fechamento do mês. Abaixo do coordenador geral ninguém responde pelo resultado do cliente de ponta a ponta, então atraso entre silos chega ao cliente como prazo furado."
+    },
+    {
+      "desenho": 2,
+      "nota": 7.0,
+      "justificativa": "É o desenho em que o cliente mais sente que tem alguém dele: o gerente de conta lidera a célula, é dono do Dossiê e do resultado, e erro de uma célula não contamina a carteira. Cliente novo trabalha 30 dias em N1, com primeira campanha e primeiras publicações passando pelo dono, o que protege a primeira impressão. Perde ponto porque o gerente lê o cliente de hora em hora (resposta pode levar quase 60 minutos), o estúdio compartilhado vira disputa entre 25 células e o próprio desenho admite que 25 clientes é o teto do coordenador."
+    },
+    {
+      "desenho": 3,
+      "nota": 6.5,
+      "justificativa": "Tem mecanismos bons para o cliente: confirmação de recebimento com prazo a qualquer hora pelo Triador, gerente de conta respondendo em 15 minutos, revisão que falha fechada sob um chefe que não responde ao prazo, e qualquer agente pode parar a linha de um cliente com dado errado. Mas a travessia por oito estações soma espera, o lead fala com três vozes antes de virar cliente e a troca do Implantador para o Gerente de conta é uma costura que o cliente percebe. Trabalho sob medida, que é comum em PME, anda mal na linha."
+    },
+    {
+      "desenho": 4,
+      "nota": 5.5,
+      "justificativa": "Ponto de contato é exemplar: o mesmo gerente leva o cliente da implantação à renovação, sem troca de voz, e o revisor único falha fechado. O problema é aguentar 25 clientes: um só produtor generalista faz texto, arte, vídeo e publicação, o que torna a qualidade dependente do Manual e instável entre formatos, e um revisor único para conteúdo, anúncio, página, relatório e contrato vira gargalo que atrasa tudo. Com pouca redundância, a queda de um agente de linha aparece para o cliente como entrega parada."
+    },
+    {
+      "desenho": 5,
+      "nota": 6.5,
+      "justificativa": "É o mais forte em impedir que erro chegue ao cliente: testador técnico antes e depois de publicar, revisor de mídia e números conferindo relatório contra a fonte, tetos de gasto gravados na própria plataforma e um vigia que mede o tempo de resposta de cada conversa a cada 15 minutos. Em troca, toda entrega passa por produtor, um ou dois revisores, cliente e executor, o que deixa a agência lenta para pedido simples. O Atendente de clientes só entrega e registra, ninguém é dono de ponta a ponta do resultado, e o cliente pode sentir que fala com um balcão."
+    },
+    {
+      "desenho": 6,
+      "nota": 7.5,
+      "justificativa": "Melhor tempo de reação para o cliente: mensagem classificada em menos de um minuto, retorno do Gerente de Atendimento em 15 minutos, gravidades S1 a S4 com prazo escrito, lead em 2 minutos e varredura que procura mensagem sem cartão. O laço só fecha quando o sentinela que abriu o sinal confirma que o problema sumiu, e há revisor de entregas, de números, de conformidade e testador antes de qualquer saída, com o Estrategista de Conta como dono do resultado e o Gerente de Atendimento como voz única. Não leva nota maior porque depende de avisos automáticos chegarem (evento perdido é falha silenciosa), alarme mal calibrado cansa a operação e o trabalho proativo do cliente tende a perder para a urgência."
+    }
+  ],
+  "melhor": 6,
+  "enxertos": [
+    "Desenho 6, Sentinela de Conversas (A02) com varredura de hora em hora atrás de mensagem sem cartão e o fechamento do laço pelo sentinela que abriu o sinal: é o que garante que nenhum pedido de cliente cai às 3h de domingo e que o problema só sai do Quadro quando sumiu de fato.",
+    "Desenho 6, gravidade S1 a S4 com prazo de contenção (15 minutos, 2 horas, próximo dia útil, lote da semana) somada ao Triador do desenho 3 que confirma recebimento com prazo a qualquer hora: o cliente sempre sabe quando vai ter resposta, o que vale mais do que responder rápido sem compromisso.",
+    "Desenho 2, gerente de conta como líder da célula e dono do Dossiê e do resultado, conduzindo também a implantação como o A03 do desenho 4: um interlocutor único do contrato à renovação, sem a troca de voz entre implantador e gerente que o desenho 3 admite como risco.",
+    "Desenho 5, Vigia de leads e conversas (A07) medindo a cada 15 minutos o tempo de resposta de lead, cliente e comentário, separado de quem responde: quem atende não mede o próprio atraso, e conversa sensível é marcada cedo antes de virar reclamação.",
+    "Desenhos 5 e 6, Testador técnico (A23 e A44) que usa página, formulário, evento e automação como visitante real antes e logo depois de publicar: é o filtro que impede o cliente de descobrir sozinho que o formulário dele não chega no WhatsApp.",
+    "Desenho 3, revisão que falha fechada sob um chefe de qualidade fora da linha de prazo, mais o direito de qualquer agente parar a linha de um cliente com dado errado no Dossiê: prazo apertado nunca libera peça reprovada, e erro de base não se multiplica em várias entregas.",
+    "Desenho 2, cliente novo em N1 por 30 dias com primeira campanha e primeiras publicações passando pelo dono, e subida de nível por papel só com taxa de devolução baixa medida pelo auditor: protege justamente o período em que o cliente decide se confia na agência.",
+    "Desenho 6, indicador do Revisor de Entregas com peças que o cliente reprovou depois de aprovadas internamente, junto com o desenho 5 gravando tetos de gasto nas plataformas: mede de verdade se o erro está chegando ao cliente e garante que verba não estoura mesmo com agente parado."
+  ]
+}

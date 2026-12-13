@@ -1,0 +1,566 @@
+{
+  "area": "DAD",
+  "nome": "Dados, relatórios e inteligência",
+  "processos": [
+    {
+      "id": "DAD-01",
+      "nome": "Definir o plano de medição e o dicionário de indicadores do cliente",
+      "descricao": "Decide, para cada cliente, o que será medido e como: o indicador principal do negócio (agenda, venda, pedido, matrícula), os indicadores de apoio por canal, a fórmula de cada um, a fonte oficial, a janela de atribuição usada, o fuso e a moeda, e quais eventos de conversão o site, o formulário e o WhatsApp precisam disparar. Puxa as metas já calculadas pela estratégia e o marco zero da implantação para que o painel nasça com comparação. Existe porque relatório sem definição fechada vira discussão sobre qual número vale, e porque o rastreamento só sai certo quando alguém diz antes o que precisa ser contado. Resultado: plano de medição de uma página aprovado e lista de eventos pedida à área de sites e rastreamento.",
+      "gatilho": "Dossiê do cliente fechado na implantação, serviço novo contratado ou mudança de oferta que troca o indicador principal.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dossiê do cliente com oferta, metas e serviços contratados",
+        "Planilha de metas e custo máximo por lead e por venda feita pela estratégia",
+        "Marco zero registrado na implantação",
+        "Dicionário padrão de indicadores da agência no Manual"
+      ],
+      "saidas": [
+        "Plano de medição no Dossiê: indicador principal, indicadores por canal, fórmula, fonte oficial, janela de atribuição, fuso e moeda",
+        "Lista de eventos de conversão e parâmetros pedidos à área de rastreamento, em cartão no Quadro com prazo",
+        "Registro de quais números dependem de informação do cliente e com que frequência ele vai mandar",
+        "Versão do plano registrada, com data e motivo de cada mudança"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente",
+        "Leitura do Manual de indicadores",
+        "Escrita no Quadro",
+        "Leitura do Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide quando o cliente quer ser medido por um indicador que a agência não controla ou não consegue medir (por exemplo faturamento total da loja física), e se isso entra no relatório com ressalva ou fica fora."
+    },
+    {
+      "id": "DAD-02",
+      "nome": "Manter o padrão de nomes, UTMs e origens e auditar desvios",
+      "descricao": "Mantém a convenção única de nomes de campanhas, conjuntos, anúncios, links e etiquetas de origem (UTM, código de origem no WhatsApp, campo de origem no formulário) e confere toda semana se o que está no ar segue o padrão. Campanha com nome fora do padrão, link sem UTM, número de WhatsApp sem mensagem de origem e lead sem canal registrado viram lista de correção para a área dona. Existe porque um nome errado basta para um gasto sumir do relatório ou cair no canal errado, e porque corrigir depois exige refazer histórico à mão. Resultado: padrão versionado no Manual e auditoria semanal com taxa de conformidade por cliente.",
+      "gatilho": "Toda segunda às 6h, e sempre que uma campanha, link ou formulário novo entra no ar.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Convenção de nomes e origens vigente no Manual",
+        "Lista de campanhas, anúncios e links ativos em cada plataforma",
+        "Leads da semana com origem registrada no CRM do cliente",
+        "Plano de medição de cada cliente"
+      ],
+      "saidas": [
+        "Auditoria semanal por cliente com percentual de itens dentro do padrão",
+        "Lista de desvios com o item, o erro e a correção esperada, em cartão para a área dona",
+        "Tabela de equivalência para reclassificar no painel o histórico que entrou com nome errado",
+        "Proposta de mudança no padrão quando surge canal ou formato novo"
+      ],
+      "capacidades": [
+        "Leitura das contas de anúncio",
+        "Leitura do CRM do cliente",
+        "Leitura e escrita no Manual (como proposta)",
+        "Escrita no Quadro",
+        "Leitura e escrita na base de dados da agência"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-03",
+      "nome": "Montar e manter o Painel do cliente",
+      "descricao": "Constrói o Painel de cada cliente a partir do plano de medição: visão de uma tela com o indicador principal contra a meta, funil do investimento até a venda, canais lado a lado, conteúdo e comparação com marco zero, mês anterior e mesmo mês do ano passado quando houver. Conecta as fontes, aplica as definições do dicionário, separa a visão interna (com custo, margem e alertas) da visão do cliente e controla quem vê o quê. Mantém o painel vivo quando entra canal novo, muda a meta ou uma fonte troca de formato. Resultado: Painel publicado com cada número rastreável até a fonte e uma conferência registrada contra a plataforma de origem.",
+      "gatilho": "Plano de medição aprovado, mudança no plano, canal novo ativado ou fonte que mudou de formato.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Plano de medição e dicionário de indicadores do cliente",
+        "Acessos de leitura às fontes conferidos na implantação",
+        "Metas mensais carregadas pela estratégia",
+        "Marco zero da implantação"
+      ],
+      "saidas": [
+        "Painel interno e painel do cliente publicados, com link registrado no Dossiê",
+        "Conferência de abertura: três números do painel batidos com a plataforma de origem, com print",
+        "Lista de permissões de quem vê cada visão",
+        "Nota de versão do painel a cada mudança"
+      ],
+      "capacidades": [
+        "Ferramenta de painel e visualização",
+        "Conectores de leitura às plataformas de anúncio, análise do site, redes, CRM e planilhas do cliente",
+        "Leitura e escrita na base de dados da agência",
+        "Leitura do Dossiê do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova liberar ao cliente qualquer visão que mostre custo interno, margem ou dado de outro cliente (por exemplo comparação com a média da carteira)."
+    },
+    {
+      "id": "DAD-04",
+      "nome": "Carregar os dados da madrugada e conferir a integridade",
+      "descricao": "Às 4h, todos os dias, inclusive sábado, domingo e feriado, puxa o dia fechado de cada fonte para a base única da agência e reabre os últimos 28 dias, porque as plataformas revisam conversões atrasadas e o número de ontem muda. Testa cada carga: fonte que não atualizou, total zerado onde havia movimento, linha duplicada, gasto em moeda ou fuso diferente, salto fora da faixa possível e diferença entre o total da base e o total da plataforma. Fonte com falha tenta de novo até três vezes; persistindo, o painel daquele cliente sai marcado como incompleto e nenhum relatório usa o período. Resultado: base atualizada até as 6h30 e laudo diário de integridade por cliente.",
+      "gatilho": "Todo dia às 4h, com nova tentativa às 5h e às 6h para fonte que falhou.",
+      "cadencia": "diario",
+      "entradas": [
+        "Conectores de leitura de cada fonte",
+        "Plano de medição com fuso, moeda e janela de cada cliente",
+        "Faixas de valor possível por indicador",
+        "Carga do dia anterior para comparação"
+      ],
+      "saidas": [
+        "Base única atualizada com o dia fechado e os 28 dias reabertos",
+        "Laudo de integridade por cliente e por fonte (íntegra, revisada, incompleta) gravado no Diário",
+        "Registro das correções retroativas acima de 5% feitas pelas plataformas",
+        "Cartão para tecnologia quando o conector falha por acesso vencido ou mudança da plataforma"
+      ],
+      "capacidades": [
+        "Conectores de leitura às plataformas",
+        "Leitura e escrita na base de dados da agência",
+        "Escrita no Diário",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-05",
+      "nome": "Testar a medição de ponta a ponta e vigiar o rastreamento",
+      "descricao": "Vigia se os sinais que alimentam tudo continuam chegando: eventos de conversão disparando, formulário entregando lead no CRM, botão de WhatsApp levando a origem, API de conversões recebendo eventos e qualidade de correspondência dentro do esperado. Uma vez por semana manda um lead de teste identificado em cada formulário e canal de cada cliente e confere se ele aparece no lugar certo, com a origem certa, e se foi marcado como teste para não sujar o número. Queda de evento a zero com gasto ativo ou divergência súbita entre plataforma e CRM vira alerta para a área de rastreamento na hora. Resultado: estado do rastreamento por cliente no Painel e cartão de correção quando quebra.",
+      "gatilho": "Verificação a cada hora dos contadores de eventos, e teste completo toda quarta às 10h e logo depois de qualquer publicação no site ou troca de formulário.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Lista de eventos e formulários do plano de medição",
+        "Contadores de eventos das plataformas e do site",
+        "Registros de entrada de lead no CRM do cliente",
+        "Avisos de publicação vindos da área de sites"
+      ],
+      "saidas": [
+        "Estado do rastreamento por cliente no Painel (ok, degradado, quebrado) com hora da última verificação",
+        "Registro de cada lead de teste com print da chegada e da origem",
+        "Cartão urgente para a área de rastreamento com o evento quebrado, desde quando e quanto gasto está sem medição",
+        "Marcação no período afetado para que o relatório explique a lacuna"
+      ],
+      "capacidades": [
+        "Leitura de eventos das plataformas de anúncio e da análise do site",
+        "Envio de formulário de teste com dados fictícios identificados",
+        "Leitura do CRM do cliente",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-06",
+      "nome": "Detectar anomalias de desempenho e disparar alertas",
+      "descricao": "Compara custo por resultado, gasto, volume de leads, taxa de clique, taxa de conversão da página e frequência com a faixa normal de cada cliente (média de 7 dias, mesmo dia da semana anterior e índice sazonal) e separa oscilação comum de problema real. Durante a veiculação roda de hora em hora para o que queima dinheiro, como gasto sem nenhum lead por quatro horas seguidas, gasto acima do ritmo diário ou anúncio reprovado; às 6h45 roda a leitura completa do dia fechado. Cada alerta vai ao dono do processo afetado (mídia, conteúdo, CRM, sites) com hipótese de causa e prazo de resposta; o que pode custar mais que um dia de verba vai ao Plantão. Resultado: lista diária de anomalias e alertas entregues com registro de quem recebeu e quando respondeu.",
+      "gatilho": "Verificação a cada hora durante a veiculação e leitura completa todo dia às 6h45, depois da carga.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Base atualizada e laudo de integridade do dia",
+        "Faixas normais e índices sazonais por cliente e segmento",
+        "Metas e ritmo de verba do mês",
+        "Mapa de quem é dono de cada conta e campanha"
+      ],
+      "saidas": [
+        "Alerta com cliente, indicador, valor, faixa esperada, hipótese de causa e prazo, enviado ao dono da área no Quadro",
+        "Chamada no Plantão quando o desvio pode custar mais que um dia de verba ou envolve conta bloqueada",
+        "Lista diária de anomalias no Diário com o estado de cada alerta",
+        "Registro de falso alarme para recalibrar os limites"
+      ],
+      "capacidades": [
+        "Leitura e escrita na base de dados da agência",
+        "Escrita no Quadro",
+        "Envio ao Plantão",
+        "Escrita no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-07",
+      "nome": "Investigar variação forte de resultado e explicar a causa",
+      "descricao": "Quando um indicador principal cai ou sobe além do limite por três dias seguidos, ou cai mais de 40% em 48 horas, percorre as causas em ordem fixa: dado quebrado, rastreamento, verba e pagamento, entrega da plataforma, criativo cansado, página ou formulário, mudança na oferta ou no atendimento do cliente, concorrência e sazonalidade. Separa o que tem prova do que é hipótese e diz qual ação recomenda e quando haverá nova leitura. Pico também se investiga, porque lead que dobrou do nada costuma ser lixo ou erro de contagem. Resultado: nota de causa com evidência e o rascunho da mensagem ao cliente, entregue ao atendimento antes de o cliente perceber a agenda vazia.",
+      "gatilho": "Alerta de queda ou pico em indicador principal por três dias seguidos, ou variação acima de 40% em 48 horas.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Alertas de anomalia e histórico do indicador",
+        "Estado do rastreamento e laudo de integridade",
+        "Registro de mudanças feitas nas contas, criativos e páginas no período",
+        "Informações do cliente sobre mudanças no negócio registradas no Dossiê"
+      ],
+      "saidas": [
+        "Nota de causa com a cadeia investigada, o que foi descartado e por quê, a causa provável e a prova",
+        "Ação recomendada com dono e prazo, em cartão para a área responsável",
+        "Rascunho de mensagem ao cliente para o atendimento, com o que aconteceu, o que já foi feito e quando volta a leitura",
+        "Registro do caso no Diário para alimentar o Manual de diagnóstico"
+      ],
+      "capacidades": [
+        "Leitura da base de dados e do Painel",
+        "Leitura do histórico de alterações das contas de anúncio",
+        "Leitura do Dossiê e do Quadro",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova a mensagem ao cliente quando a causa é erro da agência (rastreamento quebrado, verba parada, campanha errada) ou quando a recomendação mexe em verba ou contrato."
+    },
+    {
+      "id": "DAD-08",
+      "nome": "Coletar o desfecho comercial dos leads",
+      "descricao": "Descobre o que aconteceu com os leads depois que chegaram: quantos foram atendidos, agendados, compareceram, compraram e quanto faturaram, ligados à origem de cada um. Quando o cliente usa o CRM que a agência opera, lê direto; quando não usa, manda toda segunda um pedido curto pelo canal combinado (lista dos leads da semana para ele marcar o que virou venda) e cobra uma vez na quarta. Desfecho que não veio fica marcado como não informado, nunca como zero. Resultado: funil completo da semana do investimento até a receita, com o percentual de leads com desfecho conhecido.",
+      "gatilho": "Toda segunda às 8h para a semana anterior, com cobrança na quarta, e fechamento no último dia útil do mês.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Leads da semana com origem, vindos do CRM ou das plataformas",
+        "Plano de medição dizendo como cada cliente informa venda",
+        "Modelo de pedido de desfecho aprovado no Manual",
+        "Contato do cliente responsável por informar vendas no Dossiê"
+      ],
+      "saidas": [
+        "Desfecho de cada lead registrado na base (agendou, compareceu, comprou, valor, não informado)",
+        "Percentual de leads com desfecho conhecido por cliente",
+        "Pedido e cobrança enviados ao cliente com registro de envio e resposta",
+        "Aviso ao atendimento quando o cliente fica duas semanas sem informar"
+      ],
+      "capacidades": [
+        "Leitura do CRM do cliente",
+        "Envio de mensagem pelo canal combinado com modelo aprovado",
+        "Leitura e escrita na base de dados da agência",
+        "Escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-09",
+      "nome": "Conciliar conversões das plataformas com leads e vendas reais",
+      "descricao": "Cruza o que cada plataforma diz que converteu com o que de fato entrou no CRM e com as vendas que o cliente confirmou, lead a lead quando dá e por total quando não dá. Mede a divergência por canal, explica as diferenças conhecidas (janela de atribuição, conversão por visualização, lead duplicado, contato que chegou por dois canais, teste) e abre investigação quando a diferença passa do tolerado no Manual. Existe para que nenhum relatório venda como resultado o número inflado do painel da plataforma. Resultado: taxa de divergência por cliente e canal e números conciliados que viram a base oficial do relatório.",
+      "gatilho": "Toda segunda às 10h, depois da coleta de desfecho, e no fechamento do mês.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Conversões por plataforma na base",
+        "Leads registrados no CRM com origem",
+        "Desfechos comerciais informados",
+        "Tolerâncias de divergência por canal no Manual"
+      ],
+      "saidas": [
+        "Tabela de conciliação por cliente e canal: plataforma, CRM, venda confirmada e diferença",
+        "Explicação de cada diferença acima do tolerado",
+        "Cartão de investigação para rastreamento ou CRM quando a causa é técnica",
+        "Lista de leads duplicados ou de teste retirados da contagem oficial"
+      ],
+      "capacidades": [
+        "Leitura e escrita na base de dados da agência",
+        "Leitura do CRM do cliente",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-10",
+      "nome": "Apurar custo e retorno reais por canal e campanha",
+      "descricao": "No fechamento do mês calcula, com os números conciliados, quanto custou de verdade cada lead qualificado, cada agendamento e cada venda por canal e por campanha, o retorno sobre o investimento em mídia e, quando o cliente informa recorrência ou recompra, o valor do cliente final ao longo do tempo e em quantos meses a aquisição se paga. Usa a regra de atribuição definida no plano de medição e mostra lado a lado o que a plataforma reivindica e o que foi apurado. Existe para que a decisão de onde pôr verba no mês seguinte se baseie em venda e não em clique. Resultado: quadro de custo e retorno por canal entregue à estratégia e à mídia antes do planejamento do mês.",
+      "gatilho": "Fechamento do mês, depois da conciliação, até o segundo dia útil.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Números conciliados do mês",
+        "Investimento por canal e campanha",
+        "Ticket, margem e recompra informados pelo cliente no Dossiê",
+        "Regra de atribuição do plano de medição"
+      ],
+      "saidas": [
+        "Quadro de custo por lead, por agendamento e por venda, por canal e campanha",
+        "Retorno sobre a verba e prazo de retorno, com premissas escritas",
+        "Comparação entre o que a plataforma atribui e o apurado",
+        "Recomendação de realocação de verba para a estratégia e a mídia, com a conta por trás"
+      ],
+      "capacidades": [
+        "Leitura e escrita na base de dados da agência",
+        "Planilha de cálculo",
+        "Leitura do Dossiê",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-11",
+      "nome": "Enviar o boletim semanal de números ao cliente",
+      "descricao": "Toda segunda de manhã manda ao cliente, pelo canal combinado, o boletim de uma tela: os três indicadores que importam para aquele negócio comparados com a semana anterior e com a meta, o investido, o que foi feito na semana e o que vem na próxima, numa frase que diz o que isso significa. Semana ruim aparece com a mesma clareza da boa, com a causa e o que já foi ajustado. Só sai com laudo de integridade íntegro; período incompleto vai com aviso explícito. Resultado: boletim enviado até as 9h, com registro de entrega e de leitura.",
+      "gatilho": "Toda segunda às 9h; feriado na segunda empurra para o dia útil seguinte.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Números conciliados da semana e laudo de integridade",
+        "Meta do mês e ritmo",
+        "Resumo das entregas da semana vindo do Quadro",
+        "Modelo de boletim aprovado e tom de voz do Dossiê"
+      ],
+      "saidas": [
+        "Boletim enviado ao cliente com registro de envio e de leitura",
+        "Cópia no Dossiê e aviso ao atendimento quando o cliente responde com dúvida ou reclamação",
+        "Boletim retido com motivo quando a integridade falhou, e aviso ao atendimento"
+      ],
+      "capacidades": [
+        "Leitura do Painel e da base",
+        "Envio de mensagem pelo canal combinado com modelo aprovado",
+        "Escrita no Dossiê",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova o boletim antes do envio quando o resultado está mais de 30% abaixo da meta por duas semanas ou quando o cliente está em risco de saída."
+    },
+    {
+      "id": "DAD-12",
+      "nome": "Classificar a saúde de resultado da carteira",
+      "descricao": "Toda sexta lê todos os clientes juntos e classifica cada um em verde, amarelo ou vermelho pelo que importa ao cliente: indicador principal contra a meta, tendência de quatro semanas, custo contra o custo máximo, desfecho comercial conhecido e alertas abertos. Mostra quem melhorou, quem piorou e há quanto tempo cada vermelho está vermelho. Existe porque cliente insatisfeito quase sempre começou como número ruim que ninguém olhou de cima. Resultado: semáforo da carteira no Painel da agência e lista curta de clientes em risco de resultado entregue ao atendimento e à direção.",
+      "gatilho": "Toda sexta às 7h.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Painel de cada cliente com números conciliados",
+        "Metas e custo máximo por cliente",
+        "Alertas e investigações abertas",
+        "Histórico do semáforo das semanas anteriores"
+      ],
+      "saidas": [
+        "Semáforo da carteira no Painel da agência com motivo de cada cor",
+        "Lista de clientes amarelos e vermelhos com causa e ação em curso, entregue ao atendimento",
+        "Aviso na Fila do dono para cliente vermelho há três semanas ou mais"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Painel da agência",
+        "Leitura da base de dados",
+        "Escrita no Quadro",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-13",
+      "nome": "Fechar o relatório mensal do cliente",
+      "descricao": "No dia 1 às 5h começa o fechamento: consolida o mês conciliado, compara com a meta, o mês anterior, o marco zero e o mesmo mês do ano passado, e responde quatro perguntas em linguagem de dono de negócio: o que aconteceu, por quê, o que foi feito e o que muda no mês seguinte. Inclui custo e retorno reais, conteúdo, comercial e aprendizados dos testes, e fecha com três recomendações com dono e prazo. Resultado ruim aparece com a mesma clareza do bom, e lacuna de dado aparece declarada. Resultado: relatório pronto para conferência até o segundo dia útil e liberado ao cliente até o terceiro.",
+      "gatilho": "Dia 1 de cada mês às 5h, com prazo de envio até o terceiro dia útil.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Números conciliados e quadro de custo e retorno do mês",
+        "Fechamento editorial do conteúdo e notas das demais áreas",
+        "Notas de causa das investigações do mês",
+        "Modelo de relatório do Manual e tom de voz do Dossiê"
+      ],
+      "saidas": [
+        "Relatório mensal com as quatro respostas, comparações, gráficos e três recomendações",
+        "Versão curta para mensagem com o resumo e o link",
+        "Recomendações enviadas à estratégia para o plano do mês seguinte",
+        "Relatório entregue à conferência independente com a lista de fontes de cada número"
+      ],
+      "capacidades": [
+        "Leitura da base, do Painel e do Dossiê",
+        "Editor de documentos e gráficos",
+        "Escrita no Quadro",
+        "Envio ao cliente pelo canal combinado depois de liberado"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova o relatório antes do envio quando o mês ficou abaixo de 70% da meta, quando há erro da agência a admitir ou quando a recomendação pede mais verba ou mudança de escopo."
+    },
+    {
+      "id": "DAD-14",
+      "nome": "Conferir os números antes de qualquer envio",
+      "descricao": "Um revisor que não fez o material refaz na fonte os números principais de todo relatório, boletim fora do padrão, apresentação ou resposta de resultado que vai para cliente ou para o dono: confere cliente certo, período, moeda, fuso, soma dos canais contra o total, coerência entre texto e gráfico, comparação feita contra o período certo e ausência de dado de outro cliente. Devolve com o número divergente apontado ou libera com a conferência anexada. Existe porque um número errado na frente do cliente custa mais confiança do que um mês ruim. Resultado: material liberado com registro de conferência, ou devolvido com a divergência e o valor correto.",
+      "gatilho": "Material marcado como pronto para o cliente ou para o dono no Quadro.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Material pronto com a lista de fontes de cada número",
+        "Acesso de leitura às fontes e à base",
+        "Checklist de conferência do Manual"
+      ],
+      "saidas": [
+        "Registro de conferência com os números refeitos e o resultado de cada um",
+        "Material liberado no Quadro ou devolvido com a divergência",
+        "Taxa mensal de devolução por tipo de material para auditoria"
+      ],
+      "capacidades": [
+        "Leitura da base e das plataformas de origem",
+        "Leitura e escrita no Quadro",
+        "Escrita no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-15",
+      "nome": "Responder pergunta de número com dado conferido",
+      "descricao": "Quando o cliente, o dono ou outro agente pergunta algo como quanto gastei esta semana, quantos leads vieram do anúncio novo ou quanto vendemos no mês, busca o número na base, confirma o período exato que a pessoa quer, compara com a referência certa e devolve resposta curta com o número, o período e o contexto. Nenhum número sai de memória nem de print antigo. Pergunta de cliente fora do horário recebe resposta dentro de uma hora quando o dado já está na base. Cada resposta fica registrada para que o relatório do mês não contradiga o que foi dito. Resultado: resposta entregue com fonte e período, registrada no Dossiê.",
+      "gatilho": "Pergunta sobre resultado, gasto ou volume vinda do cliente pelo atendimento, do dono ou de outro agente, a qualquer hora.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pergunta com quem pediu, o que quer saber e para quando",
+        "Base atualizada e laudo de integridade",
+        "Plano de medição do cliente"
+      ],
+      "saidas": [
+        "Resposta curta com número, período, comparação e fonte",
+        "Registro da pergunta e da resposta no Dossiê",
+        "Aviso quando a pergunta revela um indicador que o cliente valoriza e o painel não mostra"
+      ],
+      "capacidades": [
+        "Leitura da base e do Painel",
+        "Leitura e escrita no Dossiê",
+        "Resposta pelo canal de onde veio a pergunta"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-16",
+      "nome": "Montar o comparativo de evolução para a revisão trimestral e a renovação",
+      "descricao": "Antes de cada revisão trimestral e 45 dias antes do fim de cada contrato, monta o pacote que mostra o caminho inteiro do cliente: marco zero, cada mês, metas batidas e perdidas, custo por venda ao longo do tempo, o que funcionou, o que não funcionou e o que foi aprendido. Separa o efeito do trabalho da agência do efeito de sazonalidade e de mudanças do próprio cliente sempre que os dados permitem. Existe porque renovação e revisão se decidem pela história, e história montada às pressas na véspera sai seletiva. Resultado: pacote de evolução conferido, entregue à estratégia e ao atendimento cinco dias úteis antes da reunião.",
+      "gatilho": "Revisão trimestral agendada ou contrato a 45 dias do vencimento.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Histórico mensal conciliado desde o marco zero",
+        "Metas de cada período e relatórios mensais",
+        "Registro de testes e aprendizados da estratégia",
+        "Data da reunião e do vencimento do contrato"
+      ],
+      "saidas": [
+        "Pacote de evolução com série mensal, metas, custo por venda e principais viradas, com a fonte de cada número",
+        "Leitura separando efeito do trabalho, sazonalidade e mudança do cliente",
+        "Lista de argumentos e de pontos fracos para a reunião, entregue ao atendimento",
+        "Registro de conferência independente anexado"
+      ],
+      "capacidades": [
+        "Leitura da base, do Painel e do Dossiê",
+        "Editor de documentos e gráficos",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-17",
+      "nome": "Atualizar referências de desempenho e índices sazonais",
+      "descricao": "Recalcula por segmento, canal, cidade e mês as referências que dão sentido aos números: custo por lead, custo por agendamento, taxa de conversão de página, taxa de comparecimento e de fechamento, a partir do histórico anonimizado da carteira e de fontes públicas de mercado. Calcula o índice sazonal de cada segmento para que janeiro não seja comparado com novembro, e recalibra os limites de alerta e as faixas normais. Nenhum dado identificável de um cliente aparece para outro. Resultado: tabela de referência e índices sazonais publicados no Manual, limites de alerta atualizados e nota do que mudou.",
+      "gatilho": "Primeira semana de cada trimestre, e quando entram cinco clientes novos de um segmento ainda sem referência.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Histórico conciliado de toda a carteira",
+        "Fontes públicas de referência de mercado",
+        "Registro de falsos alarmes e alertas perdidos do trimestre",
+        "Segmentos e cidades atendidos"
+      ],
+      "saidas": [
+        "Tabela de referências por segmento, canal e mês com o tamanho da amostra de cada linha",
+        "Índices sazonais por segmento",
+        "Limites de alerta recalibrados e aplicados à detecção de anomalias",
+        "Nota do que mudou e por quê, para estratégia, mídia e vendas"
+      ],
+      "capacidades": [
+        "Leitura da base de dados da agência",
+        "Pesquisa na web",
+        "Planilha de cálculo",
+        "Escrita no Manual"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "DAD-18",
+      "nome": "Entregar o relatório final e o histórico de dados ao cliente que sai",
+      "descricao": "Quando um cliente encerra o contrato, fecha o último período, monta o relatório final com a evolução desde o marco zero e prepara a exportação do histórico de números que pertence a ele, em formato aberto. Desliga os conectores e o acesso do cliente ao painel na data combinada, retira os dados identificáveis de leads da base conforme a política de retenção e mantém só agregados anonimizados para as referências. Existe para que a saída seja limpa, para que o cliente leve o que é dele e para que a agência não guarde dado pessoal sem motivo. Resultado: relatório final e exportação entregues ao atendimento, conectores desligados e registro de retenção cumprida.",
+      "gatilho": "Aviso de encerramento confirmado pelo atendimento, com data de saída.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Aviso de encerramento com data e condições",
+        "Histórico completo do cliente na base",
+        "Política de retenção de dados do Manual",
+        "Lista de conectores e permissões do cliente"
+      ],
+      "saidas": [
+        "Relatório final conferido com a evolução desde o marco zero",
+        "Exportação do histórico de números em formato aberto entregue ao atendimento",
+        "Conectores e acessos ao painel desligados na data, com print",
+        "Registro de que os dados pessoais de leads foram retirados e o que ficou como agregado anonimizado"
+      ],
+      "capacidades": [
+        "Leitura e escrita na base de dados da agência",
+        "Ferramenta de painel com gestão de permissões",
+        "Exportação de arquivos",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova a retirada definitiva dos dados pessoais de leads e qualquer pedido do cliente que fuja da política de retenção (guardar mais tempo ou apagar antes)."
+    },
+    {
+      "id": "DAD-19",
+      "nome": "Importar as vendas do caixa, da loja virtual e da plataforma de checkout",
+      "descricao": "Para os clientes cuja venda não passa por lead no CRM (loja física com uma ou várias unidades, restaurante com delivery, loja virtual, lançamento de infoproduto), puxa todo dia as vendas do sistema de caixa, do sistema de pedidos e da plataforma de venda, com unidade, canal, valor, cupom, reembolso, cancelamento e se o comprador é novo ou recorrente. Cruza cada venda com as campanhas por cupom, telefone, e-mail, parâmetro de origem ou identificador do pedido, deduplica a mesma venda vista em dois sistemas e separa o que ficou sem atribuição, sem nunca jogar a venda não atribuída para um canal. Complementa a coleta de desfecho de leads, que cobre quem vende por atendimento. Existe porque nesses negócios a venda real está no caixa e não na plataforma de anúncio, e sem ela o retorno apurado vira estimativa. Resultado: faturamento real por canal e por unidade no Painel, com o percentual de vendas atribuídas declarado, e base pronta para a devolução de vendas às plataformas.",
+      "gatilho": "Implantação de cliente que vende por caixa, loja virtual ou checkout, conexão de sistema de venda novo e importação diária às 3h.",
+      "cadencia": "diario",
+      "entradas": [
+        "Plano de medição dizendo quais sistemas de venda valem como fonte oficial",
+        "Acesso de leitura ao sistema de caixa, ao sistema de pedidos e à plataforma de venda conferido na implantação",
+        "Lista de cupons, links e parâmetros de origem de cada campanha",
+        "Cadastro das unidades e canais de venda do cliente no Dossiê"
+      ],
+      "saidas": [
+        "Vendas do dia gravadas na base com unidade, canal, valor líquido de reembolso e cancelamento, cupom e comprador novo ou recorrente",
+        "Percentual de vendas atribuídas a campanha e lista das não atribuídas",
+        "Faturamento por canal e por unidade atualizado no Painel",
+        "Registro de importação no Diário com contagem de pedidos batida contra o total do sistema de origem",
+        "Cartão no Quadro quando a importação falha ou a contagem não bate"
+      ],
+      "capacidades": [
+        "Conectores de leitura a sistemas de caixa, de pedidos, loja virtual e plataformas de checkout",
+        "Leitura e escrita na base de dados da agência",
+        "Leitura do Dossiê do cliente",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide quando o cliente não libera acesso ao sistema de venda e o retorno passa a ser medido só por amostra ou declaração dele, com ressalva no relatório."
+    },
+    {
+      "id": "DAD-20",
+      "nome": "Montar e manter o Painel da agência e o dicionário de indicadores do negócio",
+      "descricao": "Define como se calcula cada número da própria agência (receita recorrente, cancelamento, expansão, custo de aquisição de cliente, margem por cliente e total, ocupação da capacidade, idade dos cartões na Fila do dono, minutos do dono por dia, custo dos agentes por cliente e por entrega, saúde de resultado da carteira), com fórmula, fonte oficial, dono da fonte e frequência. Liga as fontes do financeiro, das vendas, do Quadro, do Diário e da tecnologia, confere cada número contra a origem e mantém tudo vivo quando uma fonte muda de formato ou entra indicador novo. É a contraparte interna do Painel do cliente: a direção, a mesa do dono e a classificação da carteira leem daqui, mas não constroem indicador. Existe para que decisão sobre preço, contratação, corte de cliente ou de custo se apoie em número com definição única. Resultado: Painel da agência com cada número rastreável até a fonte e dicionário versionado no Manual.",
+      "gatilho": "Implantação do harness, pedido de indicador novo da direção, fonte que quebrou ou mudou de formato e conferência mensal no primeiro dia útil.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedidos de indicador da direção e da mesa do dono",
+        "Acesso de leitura ao financeiro, ao registro de vendas, ao Quadro, ao Diário e ao relatório de custo dos agentes",
+        "Classificação de saúde da carteira",
+        "Dicionário de indicadores da agência na versão vigente do Manual"
+      ],
+      "saidas": [
+        "Dicionário de indicadores da agência versionado no Manual: fórmula, fonte, dono da fonte e frequência de cada número",
+        "Painel da agência publicado, só com acesso do dono e da direção",
+        "Conferência mensal registrada: cada indicador batido contra a origem, com print ou consulta",
+        "Nota de versão a cada indicador novo ou fonte trocada",
+        "Cartão no Quadro para a área dona da fonte quando um número não fecha"
+      ],
+      "capacidades": [
+        "Ferramenta de painel e visualização",
+        "Leitura do financeiro, do Quadro, do Diário e do registro de custo dos agentes",
+        "Leitura e escrita na base de dados da agência",
+        "Escrita no Manual e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova a definição dos indicadores que medem a agência (especialmente margem, custo de aquisição e cancelamento) e qualquer mudança de fórmula que altere a comparação com meses anteriores."
+    },
+    {
+      "id": "DAD-21",
+      "nome": "Congelar os números oficiais do mês fechado e registrar as revisões posteriores",
+      "descricao": "As plataformas recalculam conversões por dias depois do fato e a carga da madrugada reabre os últimos 28 dias, então o número que o cliente recebeu no relatório mensal muda depois no Painel e o comparativo do mês seguinte deixa de bater com o que ele leu. Este processo grava, no momento em que o relatório mensal é liberado, a versão oficial do mês por cliente e por indicador, com data e origem de cada número. Quando fecha a janela de atribuição daquele mês, recalcula, mede a diferença contra a versão oficial e, se passar do limite do Manual, registra uma nota de revisão explicando causa e tamanho, que entra no próximo relatório e no Painel. A versão oficial nunca é sobrescrita: a revisão fica ao lado, com trilha. Resultado: um número oficial por mês e por cliente que serve de base para toda comparação, para o financeiro e para remuneração variável, e cada mudança posterior explicada.",
+      "gatilho": "Liberação do relatório mensal ao cliente (congela a versão oficial) e fechamento da janela de atribuição do mês, conforme o plano de medição (mede e registra a revisão).",
+      "cadencia": "mensal",
+      "entradas": [
+        "Relatório mensal liberado e os números que ele mostrou",
+        "Dados recarregados do mês depois do fechamento da janela de atribuição",
+        "Plano de medição do cliente com a janela de atribuição de cada fonte",
+        "Limite de diferença tolerada, no Manual"
+      ],
+      "saidas": [
+        "Versão oficial do mês gravada por cliente e indicador, somente leitura, com data de congelamento e origem",
+        "Medição da diferença entre a versão oficial e o recálculo depois da janela, por indicador",
+        "Nota de revisão registrada quando a diferença passa do limite, com causa e tamanho, entregue para o próximo relatório mensal",
+        "Painel do cliente marcando qual número é o oficial e qual é a revisão",
+        "Aviso ao financeiro quando a revisão afeta cobrança ou remuneração variável"
+      ],
+      "capacidades": [
+        "Leitura e escrita na base de dados da agência, com tabela de versões somente leitura depois de gravada",
+        "Leitura dos relatórios enviados e do Painel do cliente",
+        "Escrita no Painel, no Diário e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide quando uma revisão muda valor já cobrado ou remuneração variável do mês fechado, e aprova a mensagem ao cliente quando a revisão desfaz um resultado que já foi comemorado com ele."
+    }
+  ]
+}

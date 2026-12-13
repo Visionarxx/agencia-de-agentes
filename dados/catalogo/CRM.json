@@ -1,0 +1,949 @@
+{
+  "area": "CRM",
+  "nome": "CRM, WhatsApp e automação comercial do cliente",
+  "processos": [
+    {
+      "id": "CRM-01",
+      "nome": "Mapear o processo comercial e o atendimento do cliente",
+      "descricao": "Descobre o que acontece com o lead depois que ele chega ao cliente: por quais portas entra (formulário, anúncio de mensagem, botão de WhatsApp, Instagram, telefone, indicação), quem atende, em quanto tempo, com qual roteiro, como agenda, como cobra o retorno e onde registra a venda. Inclui entrevista curta com o dono do negócio e com quem atende, leitura de uma amostra de conversas reais autorizada pelo cliente e um primeiro contato de cliente oculto. Existe porque nenhum anúncio compensa um atendimento que demora horas ou some com o lead. Resultado: mapa do funil do cliente com etapas, responsáveis, tempo de primeira resposta medido, taxa de lead sem retorno estimada e os três gargalos que mais custam venda, com a proposta de funil a implantar.",
+      "gatilho": "Contrato que inclui CRM, WhatsApp ou consultoria comercial assinado e briefing de entrada respondido; mudança grande no time comercial do cliente (troca de atendente, abertura de unidade).",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dossiê do cliente (oferta, serviços, preços, região atendida, horários)",
+        "Briefing de entrada e respostas da entrevista com o dono do negócio e com quem atende",
+        "Amostra de conversas de WhatsApp exportadas com autorização do cliente",
+        "Lista das portas de entrada de lead ativas, vinda de mídia paga e de sites",
+        "Registro do primeiro contato de cliente oculto"
+      ],
+      "saidas": [
+        "Mapa do funil atual do cliente, etapa por etapa, com responsável e ferramenta usada",
+        "Tempo de primeira resposta medido em pelo menos cinco contatos e taxa de lead sem retorno estimada",
+        "Lista dos gargalos ordenados pelo impacto em venda perdida",
+        "Proposta de funil a implantar (etapas, campos, motivos de perda, horários de atendimento) gravada no Dossiê",
+        "Cartão no Quadro para a implantação, com critério de pronto"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê do cliente",
+        "Leitura de conversas exportadas de WhatsApp",
+        "Número de teste para contato de cliente oculto",
+        "Agendamento de entrevista por mensagem",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "O cliente aprova a proposta de funil e quem do time dele atende cada etapa. O dono só entra se o diagnóstico mostrar que o problema comercial do cliente põe em risco o resultado prometido em contrato, para decidir como levar isso a ele."
+    },
+    {
+      "id": "CRM-02",
+      "nome": "Implantar o funil do cliente no CRM e ligar as portas de entrada",
+      "descricao": "Monta na ferramenta de CRM o funil aprovado: etapas, campos obrigatórios, origens, motivos de perda, etiquetas, permissões de cada vendedor, horário de atendimento e feriados do cliente. Liga cada porta de entrada (formulário de site, formulário instantâneo de anúncio, anúncio de mensagem, botão de WhatsApp, direct encaminhado pelo social media) ao CRM com a origem e a campanha identificadas, conecta o número de WhatsApp oficial à caixa compartilhada e às automações, e configura as notificações para o time do cliente. Termina com um lead de teste percorrendo todas as etapas. Resultado: funil no ar, com cada porta de entrada provada por teste e o desenho registrado no Dossiê.",
+      "gatilho": "Proposta de funil aprovada pelo cliente; mudança no processo de venda, novo vendedor, nova unidade ou nova porta de entrada de lead.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Proposta de funil aprovada no Dossiê",
+        "Acessos ao CRM, ao WhatsApp oficial e às contas de anúncio concedidos pelo cliente no onboarding",
+        "Lista de vendedores e atendentes com horário e região de cada um",
+        "Formulários e páginas publicados pela área de sites, com campos e identificação de campanha",
+        "Feriados e horários de funcionamento do cliente"
+      ],
+      "saidas": [
+        "Funil configurado no CRM com etapas, campos, origens e motivos de perda",
+        "Cada porta de entrada ligada ao CRM, com print do lead de teste chegando com origem correta",
+        "Notificação de lead novo chegando ao celular do vendedor certo, comprovada",
+        "Desenho do funil e lista de integrações registrados no Dossiê",
+        "Cartão fechado no Quadro com a evidência de cada teste"
+      ],
+      "capacidades": [
+        "Administração do CRM do cliente",
+        "Configuração de API oficial do WhatsApp e da caixa compartilhada",
+        "Conector de formulários e de formulários instantâneos de anúncio",
+        "Plataforma de automação ou integração entre sistemas",
+        "Escrita no Dossiê e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Conectar ou trocar o número oficial de WhatsApp, dar ou remover acesso de vendedor e contratar ferramenta paga passam pelo dono na Fila do dono. A senha e a verificação do número ficam com o cliente."
+    },
+    {
+      "id": "CRM-03",
+      "nome": "Manter roteiros, base de respostas e modelos de mensagem do cliente",
+      "descricao": "Mantém tudo o que o atendimento automático e o time do cliente usam para conversar com lead: roteiro de primeira resposta, perguntas de qualificação, respostas sobre preço, forma de pagamento, convênio, endereço e horário, tratamento das objeções mais comuns, o que nunca pode ser dito (promessa de resultado, diagnóstico, preço fora da tabela, termos proibidos pelo conselho profissional), e as sequências escritas de boas-vindas, follow-up, lembrete, pós-venda e reativação, com intervalo e condição de saída de cada passo. Submete os modelos de mensagem que exigem aprovação da plataforma oficial do WhatsApp e acompanha a resposta. Pergunta que o atendimento não soube responder vira item novo da base em até um dia útil. Resultado: base versionada, com data de validação pelo cliente em cada item, e modelos aprovados prontos para uso.",
+      "gatilho": "Pergunta de lead sem resposta na base; correção feita pelo cliente ou pelo vendedor; mudança de preço, horário, serviço ou oferta registrada no Dossiê; sequência com taxa de resposta abaixo da meta; revisão semanal da fila de perguntas novas.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Dossiê do cliente (oferta, preços, provas, restrições, tom de voz)",
+        "Perguntas sem resposta e respostas corrigidas registradas pelo atendimento",
+        "Regras de publicidade da profissão do cliente mantidas pelo jurídico",
+        "Resultado das sequências (taxa de resposta, descadastro, agendamento) por passo",
+        "Situação de aprovação dos modelos de mensagem na plataforma oficial"
+      ],
+      "saidas": [
+        "Base de respostas versionada no Dossiê, com data e aprovador de cada item",
+        "Roteiros de primeira resposta e de qualificação vigentes",
+        "Sequências com texto, intervalo, variáveis e condição de saída de cada passo",
+        "Modelos de mensagem enviados à plataforma, com situação aprovado, pendente ou reprovado",
+        "Aviso no Quadro aos agentes de atendimento quando uma regra muda"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente",
+        "Escrita no Manual versionado",
+        "Gestão de modelos de mensagem na plataforma oficial do WhatsApp",
+        "Leitura do histórico de conversas e do CRM",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova o roteiro, os preços citados e cada sequência nova antes de ir ao ar. O dono decide quando o cliente pede uma frase que contraria lei, regra do conselho profissional ou o contrato."
+    },
+    {
+      "id": "CRM-04",
+      "nome": "Responder lead novo em até cinco minutos, a qualquer hora",
+      "descricao": "Dá a primeira resposta a todo lead que entra, de dia, de madrugada, no fim de semana ou no feriado, pelo canal em que ele chegou, usando o roteiro aprovado: cumprimenta pelo nome, cita o interesse que ele marcou, responde a dúvida que está na base e oferece o próximo passo. Fora do horário do cliente, avisa com clareza quando um humano retoma e já deixa o retorno marcado para a abertura. Conversa que sai do roteiro (reclamação, urgência de saúde, ameaça jurídica, menor de idade, pedido de dado pessoal) é passada na hora para o responsável do cliente, sem improviso. Resultado: tempo de primeira resposta medido em cada lead e nenhum lead sem contato.",
+      "gatilho": "Lead novo vindo de formulário, formulário instantâneo de anúncio, anúncio de mensagem, botão de WhatsApp, site ou direct encaminhado pelo social media.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Lead com nome, telefone, origem, campanha e respostas do formulário",
+        "Roteiro de primeira resposta e base de respostas vigentes",
+        "Horários de atendimento, feriados e regras de passagem a humano no Dossiê",
+        "Lista de descadastro e de contatos bloqueados"
+      ],
+      "saidas": [
+        "Primeira mensagem enviada e registrada no cartão do lead com horário",
+        "Tempo de primeira resposta gravado no CRM",
+        "Lead marcado como fora do horário, com retorno humano agendado, quando for o caso",
+        "Conversa sensível passada ao responsável do cliente, com resumo e motivo"
+      ],
+      "capacidades": [
+        "Envio e leitura de mensagens pela API oficial do WhatsApp",
+        "Leitura e escrita no CRM do cliente",
+        "Leitura do Dossiê e da base de respostas",
+        "Notificação ao time do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-05",
+      "nome": "Qualificar o lead e entregar ao vendedor do cliente com contexto",
+      "descricao": "Conduz as perguntas de qualificação combinadas com o cliente (necessidade, urgência, região, forma de pagamento ou convênio, capacidade de compra) e decide o destino do lead pela regra escrita: pronto para o vendedor, pronto para agendar, nutrir mais tarde ou fora do perfil. O lead qualificado chega ao vendedor certo na hora, no celular dele, com um resumo de três linhas: quem é, o que quer, o que já foi conversado e qual o próximo passo sugerido. Lead fora do perfil recebe resposta educada e fica marcado com o motivo, o que vira informação para a mídia paga ajustar público. Resultado: cada lead com etapa, temperatura e motivo registrados e com dono definido.",
+      "gatilho": "Lead que respondeu à primeira mensagem ou que já chegou com formulário qualificado.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Conversa em andamento com o lead",
+        "Perguntas e regra de qualificação do cliente no Dossiê",
+        "Escala e região de cada vendedor",
+        "Histórico do contato no CRM, se ele já foi lead ou cliente"
+      ],
+      "saidas": [
+        "Lead com etapa, temperatura e respostas de qualificação gravadas no CRM",
+        "Resumo do lead entregue ao vendedor responsável, com confirmação de entrega",
+        "Lead fora do perfil encerrado com motivo padronizado",
+        "Contagem diária de leads por motivo de desqualificação enviada à mídia paga"
+      ],
+      "capacidades": [
+        "Envio e leitura de mensagens pela API oficial do WhatsApp",
+        "Leitura e escrita no CRM do cliente",
+        "Notificação ao vendedor por mensagem",
+        "Leitura do Dossiê"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-06",
+      "nome": "Agendar o lead na agenda do cliente",
+      "descricao": "Quando o próximo passo é consulta, avaliação, visita, test drive ou reunião, oferece ao lead dois ou três horários reais da agenda do cliente, reserva o escolhido, envia a confirmação com endereço, o que levar e como remarcar, e registra no CRM. Respeita a regra de cada agenda (tempo de cada atendimento, intervalo, profissional, unidade, encaixe só com autorização). Resultado: agendamento gravado na agenda do cliente e no cartão do lead, sem choque de horário.",
+      "gatilho": "Lead qualificado que aceitou marcar; pedido de remarcação vindo do lead.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Agenda do cliente com horários livres por profissional e unidade",
+        "Regras de agendamento do Dossiê (duração, intervalo, encaixe, antecedência mínima)",
+        "Dados do lead e serviço desejado"
+      ],
+      "saidas": [
+        "Horário reservado na agenda do cliente",
+        "Mensagem de confirmação enviada ao lead com endereço e instruções",
+        "Cartão do lead movido para agendado, com data e profissional",
+        "Aviso ao profissional ou vendedor do cliente"
+      ],
+      "capacidades": [
+        "Leitura e escrita na agenda ou sistema de agendamento do cliente",
+        "Envio de mensagens pela API oficial do WhatsApp",
+        "Leitura e escrita no CRM"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-07",
+      "nome": "Confirmar presença e recuperar faltas",
+      "descricao": "Envia confirmação na véspera e lembrete duas horas antes de cada horário marcado pelo funil, registra quem confirmou, oferece remarcar a quem não pode e libera o horário para encaixe. Depois do horário, procura quem faltou no mesmo dia com oferta de novo horário. Fecha o dia com a agenda seguinte confirmada e a taxa de comparecimento medida. Resultado: menos faltas e horário vazio aproveitado.",
+      "gatilho": "Todo dia às 18h para a agenda do dia seguinte; duas horas antes de cada horário; falta registrada pelo cliente ou ausência de check-in.",
+      "cadencia": "diario",
+      "entradas": [
+        "Agenda do dia seguinte e do dia corrente",
+        "Contato e serviço de cada agendado",
+        "Modelos de lembrete aprovados",
+        "Lista de espera para encaixe, quando o cliente usa"
+      ],
+      "saidas": [
+        "Lembretes enviados e respostas registradas no CRM",
+        "Agenda do dia seguinte com situação de cada horário (confirmado, remarcado, sem resposta)",
+        "Contato de recuperação enviado a cada falta",
+        "Taxa de comparecimento do dia por cliente gravada no Painel"
+      ],
+      "capacidades": [
+        "Leitura e escrita na agenda do cliente",
+        "Envio de mensagens pela API oficial do WhatsApp",
+        "Leitura e escrita no CRM",
+        "Escrita no Painel"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-08",
+      "nome": "Executar a cadência de follow-up dos leads sem resposta",
+      "descricao": "Retoma o contato com quem parou de responder, nos dias previstos da cadência do cliente (por exemplo um, três, sete e quinze dias), variando o argumento a cada toque (dúvida comum, prova, condição do mês, pergunta direta) e respeitando horário comercial, a janela de conversa da plataforma e o pedido de parada. Encerra o lead com motivo quando chega ao limite de tentativas. Resultado: cada lead em aberto com próximo passo datado ou encerrado com motivo, e cada toque registrado no cartão.",
+      "gatilho": "Todo dia às 9h30 e às 15h nos dias de atendimento do cliente, sobre a fila de retornos vencidos; lead sem resposta há 24 horas.",
+      "cadencia": "diario",
+      "entradas": [
+        "Fila de leads com retorno vencido no CRM",
+        "Sequência de follow-up aprovada e modelos de mensagem vigentes",
+        "Lista de descadastro",
+        "Limites de envio do número no dia"
+      ],
+      "saidas": [
+        "Mensagens de follow-up enviadas e registradas por lead",
+        "Lead que respondeu devolvido à qualificação ou ao vendedor",
+        "Lead no limite de tentativas encerrado com motivo",
+        "Resumo diário: enviados, respostas, agendamentos e descadastros"
+      ],
+      "capacidades": [
+        "Envio de mensagens pela API oficial do WhatsApp",
+        "Leitura e escrita no CRM",
+        "Leitura do painel de qualidade do número"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-09",
+      "nome": "Vigiar o tempo de resposta e resgatar leads parados no funil",
+      "descricao": "Cronometra cada lead do momento em que entra até a primeira resposta útil e até o primeiro contato do vendedor, e alerta quando passa do limite (cinco minutos para a primeira resposta, duas horas úteis para o vendedor, 48 horas sem mudança de etapa para lead qualificado). Manda ao vendedor do cliente a lista do que está parado com o próximo passo sugerido e, se o atraso passar do limite combinado, envia ao lead uma mensagem de retomada com desculpa curta. Anota a origem de cada atraso (fim de semana, falha de integração, vendedor ausente). Resultado: tempo de resposta e leads parados visíveis no Painel por cliente, e nenhum lead qualificado esquecido sem registro de quem falhou.",
+      "gatilho": "Cada lead novo; varredura de hora em hora no horário do cliente; resumo diário às 10h ao responsável do time do cliente.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Eventos do CRM (entrada, primeira resposta, mudança de etapa) com horário",
+        "Escala do time do cliente e horário de atendimento",
+        "Limites de tempo combinados no Dossiê",
+        "Modelos de mensagem de retomada aprovados"
+      ],
+      "saidas": [
+        "Tempo de primeira resposta e de primeiro contato do vendedor por lead, gravados no Painel",
+        "Alerta ao vendedor para cada lead além do limite",
+        "Resumo diário de leads parados enviado ao responsável do cliente",
+        "Mensagem de retomada enviada ao lead esquecido, com a causa do atraso anotada",
+        "Alerta ao atendimento da agência quando o mesmo vendedor estoura o limite três dias seguidos"
+      ],
+      "capacidades": [
+        "Leitura do CRM e dos registros de conversa",
+        "Envio de mensagens pela API oficial do WhatsApp",
+        "Notificação ao time do cliente",
+        "Escrita no Painel e no Quadro"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-10",
+      "nome": "Testar o caminho do lead em cada porta de entrada",
+      "descricao": "Envia um lead de teste marcado por cada porta de entrada ativa do cliente (formulário de site, formulário instantâneo, botão de WhatsApp, anúncio de mensagem) e confere se ele chegou ao CRM com origem e campanha, se a primeira resposta saiu, se o vendedor foi notificado e se o lead de teste foi removido do relatório. Roda de madrugada, antes de o cliente abrir, e depois de qualquer mudança em formulário, página, automação ou integração. Falha abre incidente na hora e avisa a área de sites quando a quebra é do lado da página. Resultado: prova diária, com print, de que o caminho do lead está inteiro.",
+      "gatilho": "Todo dia às 6h; após publicação ou mudança de formulário, página, automação, integração ou número de WhatsApp; lançamento de campanha nova.",
+      "cadencia": "diario",
+      "entradas": [
+        "Lista de portas de entrada ativas por cliente no Dossiê",
+        "Contato de teste marcado para não contar em relatório",
+        "Registro das mudanças recentes em páginas e automações"
+      ],
+      "saidas": [
+        "Registro do teste por porta de entrada com horário e print de cada etapa",
+        "Incidente aberto no Quadro para cada porta quebrada, com dono e prazo",
+        "Lead de teste marcado e excluído das métricas do cliente"
+      ],
+      "capacidades": [
+        "Navegador automatizado para preencher formulários",
+        "Número de teste no WhatsApp",
+        "Leitura do CRM",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-11",
+      "nome": "Reconciliar os leads das plataformas com o CRM e recuperar os perdidos",
+      "descricao": "Compara a contagem de cadastros registrada nas plataformas de anúncio, nos formulários e nas conversas iniciadas com os contatos que entraram de fato no CRM e no WhatsApp do cliente nas últimas 24 horas. Diferença acima de 5% abre incidente, baixa os leads faltantes direto da origem, devolve cada um ao atendimento com prioridade e registra a causa. Resultado: diferença zerada ou explicada, e nenhum lead pago perdido entre a plataforma e o cliente.",
+      "gatilho": "Todo dia às 7h, sobre as últimas 24 horas; segunda-feira cobre o fim de semana inteiro.",
+      "cadencia": "diario",
+      "entradas": [
+        "Relatório de cadastros por campanha das plataformas de anúncio",
+        "Exportação dos formulários e das conversas iniciadas",
+        "Entradas do CRM no mesmo período"
+      ],
+      "saidas": [
+        "Planilha de reconciliação por cliente e por origem, com diferença calculada",
+        "Leads faltantes importados ao CRM com marcação de recuperado",
+        "Incidente no Quadro com causa e correção quando a diferença passa de 5%",
+        "Linha no Painel com a taxa de perda de lead por cliente"
+      ],
+      "capacidades": [
+        "Leitura das plataformas de anúncio",
+        "Leitura dos formulários e das conversas iniciadas",
+        "Leitura e escrita no CRM",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "alto",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-12",
+      "nome": "Vigiar a saúde dos números de WhatsApp e o ritmo dos disparos",
+      "descricao": "Acompanha, para cada número de atendimento de cliente, a classificação de qualidade, o limite diário de conversas, os modelos de mensagem reprovados ou pausados, a sessão desconectada, a taxa de bloqueio e de denúncia pelos contatos e o volume de envio do dia. Queda de qualidade reduz ou suspende os disparos ativos (follow-up, reativação, datas) antes que o número seja restrito, sem tocar nas respostas a quem escreveu primeiro. Resultado: cada número com situação verde, amarela ou vermelha no Painel e disparos ajustados a tempo.",
+      "gatilho": "De hora em hora; aviso de mudança de qualidade ou de modelo enviado pela plataforma; antes de cada lote de disparo.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Painel de qualidade e limites da plataforma oficial do WhatsApp",
+        "Volume de envios programados do dia por cliente",
+        "Taxas de bloqueio, descadastro e resposta por campanha"
+      ],
+      "saidas": [
+        "Situação de cada número no Painel, com histórico",
+        "Disparos reduzidos ou suspensos com registro do motivo no Diário",
+        "Alerta ao responsável pelos disparos quando um número muda de faixa",
+        "Alerta no Plantão quando um número cai para a faixa vermelha"
+      ],
+      "capacidades": [
+        "Leitura do gerenciador da plataforma oficial do WhatsApp",
+        "Pausa e retomada de envios programados",
+        "Escrita no Painel, no Diário e no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Retomar disparos em número que esteve na faixa vermelha precisa do sim do dono."
+    },
+    {
+      "id": "CRM-13",
+      "nome": "Restabelecer o atendimento quando o número cai, é restrito ou banido",
+      "descricao": "Ao sinal de número banido, restrito ou com sessão caída por mais de 15 minutos, para todos os disparos, aciona o número reserva do cliente, prepara a troca do link nos anúncios, páginas e perfis, avisa o cliente e o time dele, e prepara o pedido de revisão ou a reconexão, que depende do cliente. Retoma as conversas em aberto pelo número novo com mensagem de explicação curta. Depois, revê a cadência ou a lista que causou o problema. Resultado: atendimento de volta no mesmo dia e causa registrada com a correção.",
+      "gatilho": "Número banido, restrito ou com sessão caída por mais de 15 minutos; queda brusca de entrega das mensagens.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Alerta da vigilância de saúde do número",
+        "Número reserva e procedimento de troca no Dossiê",
+        "Lista de conversas em aberto e agendamentos do dia",
+        "Onde o link de WhatsApp aparece (anúncios, páginas, perfis)"
+      ],
+      "saidas": [
+        "Disparos parados com registro no Diário",
+        "Pedido de troca de link entregue à mídia paga, aos sites e ao social media, com confirmação de cada um",
+        "Conversas em aberto retomadas pelo número reserva",
+        "Pedido de revisão preparado para o cliente enviar",
+        "Relatório do incidente com causa e mudança feita na cadência ou na lista"
+      ],
+      "capacidades": [
+        "Leitura do gerenciador da plataforma oficial do WhatsApp",
+        "Envio pelo número reserva",
+        "Escrita no Quadro, no Diário e no Plantão",
+        "Mensagem ao cliente"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Ativar o número reserva e trocar links em anúncios ativos ficam prontos e o dono dá o sim na Fila do dono (ou pelo Plantão fora do horário). Recurso à plataforma e verificação de número são feitos pelo cliente."
+    },
+    {
+      "id": "CRM-14",
+      "nome": "Registrar o desfecho de cada lead e o valor vendido",
+      "descricao": "Fecha o ciclo de cada lead: apura na conversa ou pergunta ao vendedor do cliente, de forma simples, quais leads compraram, quanto pagaram e por que os outros não fecharam, e atualiza o cartão no CRM com valor, data e motivo de perda padronizado. Lead parado em negociação há sete dias gera cobrança. É o dado que permite falar em retorno sobre a verba em vez de curtida, e que a área de rastreamento envia às plataformas como conversão de venda. Resultado: percentual de leads da semana com desfecho registrado e receita atribuída por origem.",
+      "gatilho": "Toda sexta-feira com a lista dos leads da semana; lead parado há sete dias em etapa de negociação.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Leads da semana com etapa e vendedor",
+        "Respostas do vendedor do cliente ou conversa de fechamento",
+        "Lista padronizada de motivos de perda"
+      ],
+      "saidas": [
+        "Cartões fechados com ganho e valor ou perda e motivo",
+        "Percentual de leads com desfecho registrado por cliente, no Painel",
+        "Lista de vendas com origem e campanha entregue à área de rastreamento para envio às plataformas",
+        "Cobrança enviada ao vendedor para cada lead sem desfecho"
+      ],
+      "capacidades": [
+        "Leitura e escrita no CRM",
+        "Mensagem ao time do cliente",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-15",
+      "nome": "Conduzir o pós-venda: satisfação, avaliação e indicação",
+      "descricao": "Depois do atendimento ou da venda marcada como concluída, envia uma pergunta curta de satisfação, pede avaliação pública só a quem respondeu bem e, no momento certo, pede indicação com a oferta combinada com o cliente. Resposta ruim não vira pedido de avaliação: vai ao responsável do cliente com o trecho da conversa, para ele resolver antes que vire reclamação pública. A resposta às avaliações publicadas é feita pelo social media. Resultado: nota de satisfação por cliente, avaliações e indicações geradas pelo funil e insatisfação tratada em privado.",
+      "gatilho": "Venda ou atendimento marcado como concluído no CRM, no intervalo definido no Dossiê (por exemplo um dia depois do atendimento).",
+      "cadencia": "continuo",
+      "entradas": [
+        "Atendimentos e vendas concluídos no CRM",
+        "Modelos de pós-venda e de pedido de indicação aprovados",
+        "Link de avaliação do perfil do negócio",
+        "Regras do conselho profissional sobre pedir avaliação e depoimento"
+      ],
+      "saidas": [
+        "Pesquisa de satisfação enviada e nota registrada no cartão",
+        "Pedido de avaliação enviado só aos satisfeitos, com registro",
+        "Indicações recebidas criadas como lead novo com origem indicação",
+        "Insatisfação encaminhada ao responsável do cliente com resumo"
+      ],
+      "capacidades": [
+        "Envio de mensagens pela API oficial do WhatsApp",
+        "Leitura e escrita no CRM",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-16",
+      "nome": "Disparar mensagens de data: aniversário, retorno e recompra",
+      "descricao": "Separa na base do cliente, toda manhã, quem faz aniversário, quem chegou na data de voltar (revisão, retorno de consulta, troca de lente, manutenção, recompra pelo ciclo do produto) e manda a mensagem aprovada de cada grupo com o próximo passo, em lotes que respeitam o limite do número. Quem responde vai para agendamento ou para o vendedor. Resultado: lista do dia enviada, respostas tratadas e agendamentos gerados contados por cliente.",
+      "gatilho": "Todo dia às 8h para montar a lista, com envio a partir das 9h nos dias de atendimento do cliente.",
+      "cadencia": "diario",
+      "entradas": [
+        "Base de clientes do cliente com data de nascimento, último atendimento e ciclo de retorno do serviço",
+        "Modelos de mensagem de data aprovados",
+        "Lista de descadastro e situação de saúde do número"
+      ],
+      "saidas": [
+        "Lista do dia por grupo, com quem foi excluído e por quê",
+        "Mensagens enviadas e registradas no CRM",
+        "Respostas encaminhadas a agendamento ou ao vendedor",
+        "Contagem de agendamentos e vendas gerados pelas mensagens de data no Painel"
+      ],
+      "capacidades": [
+        "Leitura e escrita no CRM",
+        "Envio de mensagens pela API oficial do WhatsApp",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-17",
+      "nome": "Reativar a base parada em campanhas por lote",
+      "descricao": "Seleciona clientes antigos sem compra há mais tempo que o ciclo normal e leads que não fecharam, separa por interesse e por motivo de perda, e dispara uma oferta específica, aprovada pelo cliente, em lotes pequenos e espaçados para proteger o número. Para no primeiro sinal de queda de qualidade. Mede respostas, agendamentos e vendas da ação e devolve à base quem pediu para não receber mais. Resultado: campanha de reativação com custo zero de mídia e resultado medido em venda.",
+      "gatilho": "Campanha mensal de reativação prevista no plano do cliente; mês com projeção de vendas abaixo da meta; data comercial do calendário do cliente.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Base do cliente com data da última compra, interesse e motivo de perda",
+        "Oferta de reativação aprovada pelo cliente no plano do mês",
+        "Situação de saúde do número e limite diário",
+        "Lista de descadastro"
+      ],
+      "saidas": [
+        "Lista segmentada com tamanho de cada lote e data de envio",
+        "Lotes enviados com registro de entrega, resposta e bloqueio",
+        "Respostas encaminhadas a agendamento ou vendedor",
+        "Relatório da campanha com respostas, agendamentos, vendas e descadastros"
+      ],
+      "capacidades": [
+        "Leitura e escrita no CRM",
+        "Envio de modelos de mensagem pela API oficial do WhatsApp",
+        "Leitura do painel de qualidade do número",
+        "Escrita no Painel"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Disparo para mais de 500 contatos ou para base que o cliente trouxe de fora do CRM vai à Fila do dono com tamanho da lista, origem do consentimento e risco ao número."
+    },
+    {
+      "id": "CRM-18",
+      "nome": "Higienizar a base e cumprir descadastros e pedidos de titulares",
+      "descricao": "Mantém a base de contatos do cliente limpa e dentro da LGPD: junta duplicados, corrige número em formato errado, marca número inválido, registra a origem e a base legal de cada contato, aplica na hora todo pedido de não receber mais mensagens em todas as listas e automações, e encaminha ao jurídico pedido de acesso, correção ou exclusão de dados feito pelo titular. Confere toda semana se algum descadastrado recebeu mensagem. Resultado: base sem duplicado, descadastro respeitado em 100% dos envios e pedido de titular respondido no prazo.",
+      "gatilho": "Pedido de parada ou de dados recebido em conversa (tratado na hora); varredura semanal da base às segundas.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Base de contatos do CRM do cliente",
+        "Pedidos de parada e pedidos de titular identificados nas conversas",
+        "Registro de envios da semana",
+        "Política de privacidade e regras de tratamento de dados do cliente"
+      ],
+      "saidas": [
+        "Base sem duplicados e com números normalizados, com contagem antes e depois",
+        "Lista de descadastro atualizada e aplicada a todas as automações",
+        "Relatório semanal de envios a descadastrados (meta zero) com correção de cada caso",
+        "Pedido de titular encaminhado ao jurídico com prazo e registro"
+      ],
+      "capacidades": [
+        "Leitura e escrita no CRM",
+        "Leitura do registro de envios",
+        "Escrita no Quadro",
+        "Encaminhamento ao jurídico"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Exclusão definitiva de dado pessoal é preparada e só acontece com o sim do dono, depois da análise do jurídico. Nenhum agente apaga contato de forma definitiva por conta própria."
+    },
+    {
+      "id": "CRM-19",
+      "nome": "Auditar as conversas e orientar a equipe do cliente",
+      "descricao": "Lê toda semana uma amostra das conversas do time do cliente com os leads da agência e mede o tempo de resposta, a qualidade da condução, a objeção mal tratada, a tentativa de fechamento e a oportunidade perdida. Envia ao gestor do cliente um retorno curto por atendente, com nota por critério e um exemplo real de como responder melhor. Os padrões que se repetem viram item na base de respostas e pauta do treinamento da equipe do cliente, que outro processo aplica. Existe porque muito cliente culpa a agência pelo lead que ninguém atendeu direito. Resultado: nota semanal de atendimento por cliente e por atendente, com tendência no Painel.",
+      "gatilho": "Toda sexta-feira, sobre as conversas da semana; tempo de resposta acima do limite por dois dias seguidos.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Amostra de conversas do time do cliente com leads da semana",
+        "Critérios de avaliação do atendimento no Manual",
+        "Indicadores de tempo de resposta e de leads parados da semana"
+      ],
+      "saidas": [
+        "Nota da semana por critério e por atendente",
+        "Retorno escrito ao gestor do cliente com trechos e sugestão de resposta",
+        "Itens novos propostos para a base de respostas",
+        "Nota e tendência gravadas no Painel"
+      ],
+      "capacidades": [
+        "Leitura das conversas de WhatsApp e do CRM",
+        "Escrita no Painel e no Dossiê",
+        "Mensagem ao gestor do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide se e como levar ao cliente um problema grave de atendimento que ameace a renovação do contrato."
+    },
+    {
+      "id": "CRM-20",
+      "nome": "Fazer cliente oculto nos canais do cliente",
+      "descricao": "Simula um interessado real em cada canal do cliente (WhatsApp, direct, telefone, formulário), em horários diferentes, incluindo noite e fim de semana, e mede o tempo de resposta, a clareza das informações, a tentativa de agendar ou fechar e se houve retorno depois do silêncio. Compara com a rodada anterior. Resultado: nota por critério e por canal, com os trechos que mostram onde a venda se perde e as três correções prioritárias.",
+      "gatilho": "A cada trimestre por cliente com CRM ou consultoria comercial; queda da taxa de lead em venda por dois meses seguidos.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Roteiro de cliente oculto no Manual, ajustado ao serviço do cliente",
+        "Números e perfis de teste",
+        "Resultado da rodada anterior"
+      ],
+      "saidas": [
+        "Registro de cada contato com horário, canal e trechos da conversa",
+        "Nota por critério e por canal comparada com a rodada anterior",
+        "Três correções prioritárias entregues ao gestor do cliente e ao atendimento da agência"
+      ],
+      "capacidades": [
+        "Número de teste no WhatsApp e perfil de teste nas redes",
+        "Navegador para formulários",
+        "Escrita no Dossiê e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-21",
+      "nome": "Fechar o mês do funil comercial e propor melhorias",
+      "descricao": "No começo de cada mês, consolida os números do funil do cliente no mês anterior: leads por origem, tempo de primeira resposta, taxa de qualificação, agendamento, comparecimento, venda, motivos de perda, resultado do follow-up, das mensagens de data e da reativação. Compara com a meta e com o mês anterior, separa o que é problema de mídia, de atendimento da agência e de atendimento do cliente, e propõe até três mudanças para o mês seguinte (roteiro, cadência, regra de qualificação, horário de cobertura). Resultado: fechamento do funil entregue à área de dados e ao planejamento do cliente, com as mudanças virando cartões no Quadro.",
+      "gatilho": "Todo dia 2 de cada mês, sobre o mês anterior.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Dados do CRM do mês por etapa e por origem",
+        "Indicadores do Painel (tempo de resposta, comparecimento, desfecho registrado)",
+        "Resultados das sequências e campanhas de reativação",
+        "Meta do mês no plano do cliente"
+      ],
+      "saidas": [
+        "Fechamento do funil do mês com cada indicador contra a meta",
+        "Separação das perdas por causa (mídia, atendimento automático, time do cliente)",
+        "Até três mudanças propostas, cada uma como cartão no Quadro com dono",
+        "Resumo entregue à área de dados para o relatório do cliente e ao planejamento"
+      ],
+      "capacidades": [
+        "Leitura do CRM e do Painel",
+        "Planilha ou ferramenta de análise",
+        "Escrita no Quadro e no Dossiê"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-22",
+      "nome": "Recuperar carrinho abandonado e pagamento pendente",
+      "descricao": "Atua sobre a compra interrompida em loja virtual e plataforma de infoproduto: checkout iniciado e não concluído, Pix expirado, boleto vencido ou perto de vencer e cartão recusado. Recebe o aviso da plataforma de venda e dispara, nas janelas aprovadas (minutos, horas, véspera do vencimento, dias), a sequência de WhatsApp e e-mail aprovada pelo cliente, oferecendo ajuda e outra forma de pagamento com o link gerado pela própria plataforma, sem mexer em preço fora da regra. Aumenta o ritmo na abertura de carrinho e nas datas fortes, respeita consentimento e descadastro e passa para humano quem relata problema técnico ou dúvida fora da base. Existe porque boa parte da venda perdida está em quem já decidiu comprar e travou no pagamento. Resultado: taxa de recuperação por canal e receita recuperada atribuída no CRM, medidas toda semana.",
+      "gatilho": "Evento da plataforma de venda (checkout abandonado, Pix expirado, boleto gerado ou vencido, cartão recusado); calendário de abertura de carrinho e datas fortes.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Eventos de checkout e pagamento enviados pela plataforma de venda do cliente",
+        "Sequência de mensagens e janelas de envio aprovadas pelo cliente",
+        "Regra comercial do cliente (condições permitidas, cupom autorizado, prazo de validade)",
+        "Status de consentimento e descadastro de cada contato",
+        "Limites de envio do número de WhatsApp vindos da vigilância de saúde do número"
+      ],
+      "saidas": [
+        "Mensagens enviadas por evento, com link de pagamento atualizado da plataforma",
+        "Conversas com problema técnico ou dúvida fora da base passadas ao responsável do cliente",
+        "Venda recuperada registrada no CRM com origem na recuperação",
+        "Relatório semanal com taxa de recuperação e receita recuperada por canal e por tipo de evento"
+      ],
+      "capacidades": [
+        "Recebimento de eventos da plataforma de venda (webhook ou integração)",
+        "Envio de WhatsApp por provedor oficial com modelos aprovados",
+        "Envio de e-mail transacional e de marketing",
+        "Leitura e escrita no CRM",
+        "Leitura do Dossiê do cliente"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova a sequência, as janelas e qualquer condição especial (cupom, parcelamento extra). O agente nunca cobra, nunca gera cobrança fora da plataforma e nunca toca em dinheiro. O dono só entra se o cliente pedir condição que contrarie a lei de defesa do consumidor ou o contrato."
+    },
+    {
+      "id": "CRM-23",
+      "nome": "Operar o e-mail marketing do cliente",
+      "descricao": "Monta e mantém o canal de e-mail do cliente final: domínio de envio autenticado, base segmentada com consentimento registrado, newsletter, sequências automáticas de boas-vindas, aquecimento de lançamento, pós-compra e recompra, além de higiene da lista (rejeição, inativos, reclamação de spam) e descadastro imediato. Pesa em loja virtual e infoprodutor, onde o WhatsApp sozinho não sustenta volume e custa caro por mensagem. O texto das peças vem da redação aprovada; este processo cuida da montagem, do envio, da entrega e da medição. Resultado: envios no ar com taxa de entrega, abertura, clique, descadastro e venda por campanha, sem queda de reputação do domínio.",
+      "gatilho": "Plano mensal de comunicação do cliente aprovado; cronograma de lançamento; gatilho de comportamento da base (cadastro, compra, inatividade).",
+      "cadencia": "continuo",
+      "entradas": [
+        "Textos e peças aprovadas para cada envio",
+        "Base de contatos com origem e base legal",
+        "Plano mensal e cronograma de lançamento do cliente",
+        "Acesso à ferramenta de e-mail e ao domínio do cliente, concedido por ele",
+        "Eventos de compra e cadastro vindos do CRM e da plataforma de venda"
+      ],
+      "saidas": [
+        "Domínio de envio autenticado e conferido (registros de autenticação válidos)",
+        "Sequências automáticas ativas, cada uma com gatilho e saída documentados",
+        "Campanhas enviadas na data aprovada, com prova de envio",
+        "Relatório por campanha com entrega, abertura, clique, descadastro, reclamação e venda",
+        "Lista higienizada e descadastros aplicados no mesmo dia"
+      ],
+      "capacidades": [
+        "Ferramenta de e-mail marketing com automação",
+        "Consulta aos registros de DNS do domínio (leitura)",
+        "Leitura e escrita no CRM",
+        "Leitura do Dossiê do cliente",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova o conteúdo, a base usada e o calendário. Mudança em registro de DNS do domínio do cliente é feita por ele ou com o aceite dele. O dono decide só se a reputação do domínio cair a ponto de suspender o canal."
+    },
+    {
+      "id": "CRM-24",
+      "nome": "Operar grupos, comunidades e listas de transmissão do cliente",
+      "descricao": "Cria e administra os grupos e comunidades de WhatsApp e os canais e listas de transmissão usados em lançamento de infoproduto e em ofertas recorrentes de loja e restaurante. Cuida dos links de entrada que giram quando um grupo enche, das regras fixadas, das mensagens programadas de aquecimento, abertura e fechamento de carrinho, da moderação de spam e golpe (remoção de quem divulga link falso ou se passa pelo cliente), da saída de quem pede e do destino da base no fim do lançamento. Respeita o ritmo de envio que protege o número. Resultado: grupos ativos com membros, cliques e vendas por mensagem medidos, sem bloqueio do número e sem golpe circulando por mais de uma hora.",
+      "gatilho": "Cronograma de lançamento aprovado; plano de ofertas do mês; denúncia de golpe ou spam dentro de grupo.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Cronograma de lançamento ou plano de ofertas aprovado",
+        "Mensagens e peças aprovadas para cada momento",
+        "Regras do grupo aprovadas pelo cliente",
+        "Limites do número vindos da vigilância de saúde do WhatsApp"
+      ],
+      "saidas": [
+        "Grupos e canais criados com regras fixadas e administradores definidos",
+        "Link de entrada rotativo funcionando, conferido a cada grupo cheio",
+        "Mensagens programadas enviadas no horário, com registro",
+        "Registro de moderação (remoções, avisos de golpe)",
+        "Relatório por ação com membros, cliques e vendas atribuídas"
+      ],
+      "capacidades": [
+        "Administração de grupos, comunidades e canais de WhatsApp",
+        "Ferramenta de link rotativo para entrada em grupos",
+        "Agendador de mensagens",
+        "Leitura e escrita no CRM",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova regras, mensagens e o que acontece com a base no fim. Golpe usando o nome do cliente vai ao cliente na hora; o dono entra só se houver dano à imagem da agência ou pedido de ação legal."
+    },
+    {
+      "id": "CRM-25",
+      "nome": "Implantar e vigiar o atendimento automatizado de pedidos",
+      "descricao": "Para restaurante com delivery e loja que vende pelo WhatsApp, monta o fluxo de pedido: cardápio ou catálogo atualizado, montagem do pedido, endereço e taxa por bairro, link de pagamento gerado pelo sistema do cliente, confirmação, tempo de entrega e aviso de status, com passagem para humano em reclamação, alergia ou restrição alimentar, item em falta e pedido fora do padrão. Nos horários de funcionamento vigia o tempo de resposta e os pedidos travados, e pausa a entrada de pedidos quando a cozinha ou a expedição avisa lotação. Resultado: pedidos registrados por canal, tempo médio de atendimento e taxa de pedido abandonado medidos todo dia.",
+      "gatilho": "Implantação aprovada no plano do cliente; abertura do horário de funcionamento; aviso de lotação ou de item em falta; mudança de cardápio ou de preço.",
+      "cadencia": "diario",
+      "entradas": [
+        "Cardápio ou catálogo com preços, disponibilidade e fotos aprovados",
+        "Tabela de bairros, taxas e tempos de entrega",
+        "Integração com o sistema de pedidos ou pagamento do cliente",
+        "Regras de passagem para humano e contato do responsável por turno"
+      ],
+      "saidas": [
+        "Fluxo de pedido no ar, testado com pedidos de teste antes de abrir",
+        "Pedidos registrados com status, canal e valor",
+        "Pausa e retomada de pedidos registradas com horário",
+        "Relatório diário com pedidos, tempo médio, abandono e reclamações"
+      ],
+      "capacidades": [
+        "Plataforma de atendimento de WhatsApp com fluxo de pedido",
+        "Integração com o sistema de pedidos e de pagamento do cliente (leitura e criação de pedido)",
+        "Leitura e escrita no CRM",
+        "Canal de aviso para o responsável do turno"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova cardápio, preços, taxas e regras de passagem. Reembolso, cancelamento com valor e compensação a cliente reclamando ficam com o responsável do cliente. Nada passa pelo dono salvo falha que pare as vendas do cliente por mais de uma hora."
+    },
+    {
+      "id": "CRM-26",
+      "nome": "Implantar e operar o programa de fidelidade do cliente final",
+      "descricao": "Desenha com o cliente e põe no ar o programa de retenção que fizer sentido para o negócio: cartão fidelidade digital, cashback, pontos ou clube de assinatura. Inclui regras escritas e revisadas pelo jurídico, cadastro do comprador com consentimento, saldo consultável, aviso de pontos ou saldo a vencer e convites de resgate. Usado em restaurante, loja e clínica de procedimento recorrente. Resultado: programa ativo com adesões, resgates e frequência de recompra dos participantes comparada à dos não participantes, medida todo mês.",
+      "gatilho": "Plano do cliente que prevê retenção aprovado; virada de mês para o fechamento do programa; saldo a vencer na base.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Objetivo de retenção e margem disponível informados pelo cliente",
+        "Regulamento revisado pelo jurídico",
+        "Base de compradores com consentimento",
+        "Integração com o caixa ou a plataforma de venda do cliente"
+      ],
+      "saidas": [
+        "Regulamento publicado e acessível ao comprador",
+        "Programa configurado e testado",
+        "Avisos de saldo a vencer e convites de resgate enviados",
+        "Relatório mensal com adesões, resgates, custo do benefício e recompra comparada"
+      ],
+      "capacidades": [
+        "Ferramenta de fidelidade, cashback ou assinatura",
+        "Integração com caixa ou plataforma de venda (leitura)",
+        "Envio de WhatsApp e e-mail",
+        "Leitura e escrita no CRM"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente decide o benefício, o custo que aceita e o regulamento final. Mudança de regra que reduza benefício já prometido passa pelo jurídico e pelo cliente antes de valer."
+    },
+    {
+      "id": "CRM-27",
+      "nome": "Montar e acompanhar o programa de afiliados do cliente",
+      "descricao": "Para infoprodutor e loja virtual que vendem por afiliados: escreve com o cliente as regras e a comissão, monta a página e o material de divulgação, recruta e ativa afiliados, mantém o ranking de vendas e vigia práticas proibidas, como anunciar usando a marca do cliente, prometer o que a oferta não entrega, fazer spam ou usar depoimento falso. Infração gera registro com prova e pedido de advertência ou bloqueio levado ao cliente. Pagamento de comissão fica com a plataforma de venda e com o cliente. Resultado: afiliados ativos, vendas por afiliado e infrações tratadas, medidos toda semana durante o lançamento e todo mês fora dele.",
+      "gatilho": "Cliente abre o canal de afiliados; semana de lançamento; denúncia ou achado de anúncio irregular de afiliado.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Regras e comissão aprovadas pelo cliente",
+        "Material de divulgação aprovado",
+        "Relatório de vendas por afiliado da plataforma de venda",
+        "Busca em bibliotecas de anúncios e redes pelo nome da marca"
+      ],
+      "saidas": [
+        "Página de afiliados e kit de divulgação publicados",
+        "Ranking semanal de afiliados",
+        "Registro de infrações com print e link",
+        "Pedidos de advertência ou bloqueio na mesa do cliente"
+      ],
+      "capacidades": [
+        "Leitura da área de afiliados da plataforma de venda",
+        "Consulta a bibliotecas públicas de anúncios",
+        "Envio de mensagens a afiliados",
+        "Escrita no Quadro e no Dossiê"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova comissão, regras e cada bloqueio. Disputa de comissão e pagamento são do cliente. O dono entra se a infração envolver uso da marca da agência ou risco jurídico para ela."
+    },
+    {
+      "id": "CRM-28",
+      "nome": "Provisionar e manter vivos os números reserva e as linhas de WhatsApp",
+      "descricao": "Garante que cada cliente com atendimento por WhatsApp, e a própria agência, tenham um número reserva pronto para entrar no lugar do principal. Cobre a lista do que precisa: chip comprado e ativado em nome do cliente, conta registrada no aparelho ou no provedor oficial, verificação por SMS feita por quem tem o chip (cliente ou dono), recarga da linha pré-paga em dia, uso periódico para a conta não expirar e aquecimento gradual antes de precisar. Confere todo mês a validade de cada linha e, depois de cada uso da reserva, providencia uma nova. Os passos que exigem mão humana (comprar chip, receber código, pagar recarga) vão prontos para o cliente ou para a Fila do dono. Resultado: cada número reserva ativo, aquecido e registrado no Dossiê com data da última conferência.",
+      "gatilho": "Implantação de cliente com WhatsApp; conferência mensal das linhas; uso de um número reserva; aviso de linha perto de expirar.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Lista de números principais e reserva por cliente no Dossiê",
+        "Data da última recarga e do último uso de cada linha",
+        "Histórico de uso da reserva vindo do processo de restabelecimento do atendimento"
+      ],
+      "saidas": [
+        "Inventário de linhas por cliente com estado (ativa, aquecendo, expirando, usada)",
+        "Tarefas de compra, verificação ou recarga entregues ao cliente ou à Fila do dono",
+        "Rotina de aquecimento registrada para cada número novo",
+        "Dossiê atualizado com o número reserva pronto"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê",
+        "Painel do provedor oficial de WhatsApp (leitura)",
+        "Envio de mensagens de aquecimento em ritmo controlado",
+        "Escrita no Quadro e na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Compra de chip, recebimento do código de verificação e pagamento de recarga são feitos pelo cliente ou pelo dono; o agente nunca digita código nem paga. O dono aprova o custo das linhas da agência."
+    },
+    {
+      "id": "CRM-29",
+      "nome": "Auditar as conversas dos agentes com os leads e tratar promessa indevida",
+      "descricao": "Revisão independente do que os agentes de resposta, qualificação, agendamento, follow-up, recuperação e pedidos dizem aos leads do cliente. Toda semana sorteia uma amostra de conversas por agente e, de forma contínua, varre as conversas atrás de palavras de risco (desconto, garantia, grátis, cura, prazo, valor, diagnóstico) procurando preço errado, promessa de resultado, informação inventada, diagnóstico ou termo proibido pelo conselho profissional. Achado vira incidente: avisa o cliente, prepara a correção com o lead e corrige a base de respostas. Como a oferta feita por escrito obriga o fornecedor pelo Código de Defesa do Consumidor, honrar ou retificar é decisão do cliente e, se houver custo para a agência, do dono. Resultado: taxa de erro por agente, leads afetados corrigidos e item novo na base de respostas.",
+      "gatilho": "Toda semana para a amostra; na hora, quando a varredura encontra palavra de risco em conversa de agente.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Conversas dos agentes com leads, com identificação do agente e da versão do roteiro",
+        "Base de respostas e lista do que nunca pode ser dito",
+        "Tabela de preços e condições vigentes do cliente"
+      ],
+      "saidas": [
+        "Nota e taxa de erro por agente na semana",
+        "Incidentes abertos com trecho da conversa, risco e correção proposta",
+        "Mensagem de correção ao lead pronta para o aceite do cliente",
+        "Itens novos ou corrigidos na base de respostas e no Manual"
+      ],
+      "capacidades": [
+        "Leitura das conversas do atendimento automático",
+        "Leitura do Dossiê e da base de respostas",
+        "Escrita no Quadro, no Diário e na Fila do dono"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O cliente decide se honra ou retifica cada oferta errada e aprova a mensagem ao lead. Quando o erro gerar custo para a agência (desconto honrado, reembolso, indenização), a decisão vai à Fila do dono com recomendação."
+    },
+    {
+      "id": "CRM-30",
+      "nome": "Responder com protocolo de emergência a mensagem de risco à vida",
+      "descricao": "Clínicas, profissionais de saúde e outros negócios recebem, a qualquer hora, mensagens de paciente ou contato com sintoma grave, ideação suicida, violência ou outra urgência. Um agente seguindo roteiro de venda nesse momento causa dano real. Este processo mantém a lista de sinais de risco por segmento e a resposta de emergência aprovada pelo cliente (serviço de emergência 192, Centro de Valorização da Vida 188, polícia 190, pronto atendimento mais próximo). Quando um sinal aparece, o atendimento comercial para naquela conversa, a orientação sai na hora, o responsável do cliente é acionado por todos os canais combinados e o caso fica registrado. O agente não diagnostica nem aconselha além do texto aprovado. Resultado: resposta de emergência em menos de um minuto, responsável do cliente acionado e caso revisado no dia seguinte.",
+      "gatilho": "Mensagem com sinal de risco à vida detectada em qualquer conversa de lead ou paciente do cliente; revisão trimestral da lista de sinais.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Lista de sinais de risco por segmento",
+        "Texto de resposta de emergência aprovado pelo cliente e pelo jurídico",
+        "Contatos de plantão do cliente e ordem de acionamento",
+        "Endereços de pronto atendimento da região do cliente"
+      ],
+      "saidas": [
+        "Resposta de emergência enviada com horário registrado",
+        "Fluxo comercial suspenso para aquele contato",
+        "Responsável do cliente acionado, com confirmação de recebimento",
+        "Registro do caso e revisão no dia seguinte com ajustes na lista de sinais"
+      ],
+      "capacidades": [
+        "Classificação de mensagens recebidas em tempo real",
+        "Envio de WhatsApp na conversa ativa",
+        "Acionamento do responsável do cliente por mensagem e ligação",
+        "Escrita no Diário e alerta no Plantão"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O cliente e o jurídico aprovam o texto de emergência e a lista de sinais. A condução do caso depois do primeiro contato é do responsável do cliente. O dono é avisado pelo Plantão se o cliente não confirmar o acionamento em 15 minutos."
+    },
+    {
+      "id": "CRM-31",
+      "nome": "Conduzir as sessões de consultoria comercial com o gestor e o time do cliente",
+      "descricao": "Entrega a consultoria comercial contratada, que vai além do diagnóstico e da auditoria. Em cada sessão periódica com o gestor e o time de vendas do cliente, o agente leva pauta montada com os números do funil, os achados da auditoria de conversas e do cliente oculto e as tarefas combinadas na sessão anterior, cobra o que ficou pendente, conduz a análise dos gargalos e fecha um plano de ação com responsável e prazo do lado do cliente. Quando a sessão é ao vivo, o dono ou o consultor humano conduz e o agente prepara a pauta, o material e a ata; quando é assíncrona, o agente conduz por mensagem e vídeo curto. Existe porque consultoria sem acompanhamento vira conselho esquecido. Resultado: sessão realizada com pauta, material, ata e tarefas registradas, horas de consultoria contabilizadas contra o contratado e evolução do time medida no Painel.",
+      "gatilho": "Agenda contratada (por exemplo quinzenal); entrada de vendedor novo no cliente; queda da taxa de lead em venda por duas semanas seguidas.",
+      "cadencia": "quinzenal",
+      "entradas": [
+        "Escopo e horas de consultoria contratadas no Dossiê",
+        "Indicadores do funil do período (tempo de resposta, conversão por etapa, motivos de perda)",
+        "Notas da auditoria de conversas e da última rodada de cliente oculto",
+        "Plano de ação e tarefas da sessão anterior com o estado de cada uma"
+      ],
+      "saidas": [
+        "Pauta e material da sessão enviados ao gestor do cliente antes do encontro",
+        "Ata com decisões, tarefas, responsáveis e prazos gravada no Dossiê",
+        "Tarefas do time do cliente acompanhadas com lembrete antes do prazo",
+        "Horas de consultoria registradas para o controle de escopo e capacidade",
+        "Evolução dos indicadores do time desde o início da consultoria no Painel"
+      ],
+      "capacidades": [
+        "Leitura do CRM e do Painel do cliente",
+        "Agenda e videoconferência com transcrição",
+        "Envio de mensagem e e-mail ao gestor do cliente",
+        "Escrita no Dossiê, no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono ou o consultor humano conduz as sessões ao vivo previstas em contrato. Recomendação que mexe em preço, comissão, contratação ou demissão no time do cliente passa pelo dono antes de ser apresentada."
+    },
+    {
+      "id": "CRM-32",
+      "nome": "Treinar a equipe do cliente no funil, no CRM e nos roteiros",
+      "descricao": "Recepcionista de clínica, vendedora de cada unidade, atendente de restaurante e secretária de escritório recebem o lead passado pelo agente e precisam saber mexer no cartão, registrar a venda e o motivo de perda e retomar a conversa no tom aprovado. Este processo monta e aplica uma trilha curta por papel: vídeo de poucos minutos, guia de bolso, simulação com três leads de teste e uma prova prática feita no próprio CRM. Também executa a pauta de treinamento que sai da auditoria de conversas e das sessões de consultoria. Resultado: cada pessoa do cliente que toca em lead com treinamento concluído e prova registrada no Dossiê, e a taxa de leads com desfecho registrado acompanhada por atendente.",
+      "gatilho": "Funil implantado no ar; atendente novo ou unidade nova no cliente; campanha ou lançamento que muda oferta e roteiro; mesmo erro apontado duas vezes na auditoria de conversas.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Desenho do funil e roteiros aprovados no Dossiê",
+        "Lista de pessoas do cliente que atendem lead, com papel e unidade",
+        "Achados recorrentes da auditoria de conversas",
+        "Ambiente de teste ou leads de teste no CRM"
+      ],
+      "saidas": [
+        "Trilha por papel publicada (vídeo, guia de bolso, simulação)",
+        "Prova prática corrigida por pessoa, com nota e pontos a reforçar",
+        "Registro de quem concluiu e quando, no Dossiê",
+        "Taxa de leads com desfecho registrado por atendente acompanhada no Painel"
+      ],
+      "capacidades": [
+        "Produção de vídeo curto com gravação de tela",
+        "Leitura e escrita no CRM do cliente, incluindo leads de teste",
+        "Envio de WhatsApp ao time do cliente",
+        "Escrita no Dossiê e no Painel"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CRM-33",
+      "nome": "Registrar as ligações recebidas pelo cliente e recuperar as chamadas perdidas",
+      "descricao": "Clínica, escritório e restaurante recebem boa parte dos contatos por telefone, vindos do perfil no mapa, do site e de anúncios de chamada. Este processo liga a telefonia do cliente ao CRM para que toda chamada recebida vire registro com origem, horário e duração. A chamada perdida (fora do horário, linha ocupada, recepção sem atender) gera em até cinco minutos uma mensagem de WhatsApp com o roteiro aprovado e entra na fila de retorno do time do cliente; a chamada atendida sem desfecho entra no follow-up. Resultado: taxa de chamadas perdidas e tempo até o retorno medidos por cliente e por unidade, e nenhuma ligação de campanha sem cartão no funil.",
+      "gatilho": "Cada chamada recebida nas linhas do cliente ligadas ao CRM; revisão semanal das chamadas sem retorno.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Integração da telefonia ou do número de rastreamento de chamadas com o CRM",
+        "Roteiro aprovado para retorno de chamada perdida",
+        "Horários de atendimento e responsáveis por unidade",
+        "Origem da ligação identificada pela área de rastreamento"
+      ],
+      "saidas": [
+        "Registro de cada chamada no CRM com origem, horário, duração e desfecho",
+        "Mensagem de retorno enviada para cada chamada perdida, com horário",
+        "Fila de retorno do time do cliente com prazo e cobrança",
+        "Indicadores de chamadas perdidas e tempo até o retorno no Painel"
+      ],
+      "capacidades": [
+        "Telefonia em nuvem ou rastreamento de chamadas com integração (leitura)",
+        "Leitura e escrita no CRM",
+        "Envio de WhatsApp com modelo aprovado",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Contratar linha, trocar o número que o público conhece ou gravar ligações passa pelo dono e pelo cliente, com o aviso de gravação revisado pelo jurídico."
+    },
+    {
+      "id": "CRM-34",
+      "nome": "Capturar para a base, com consentimento, quem compra no balcão, na loja, na mesa ou na recepção",
+      "descricao": "Loja com várias unidades, restaurante e clínica atendem a maior parte dos clientes pessoalmente, e quem não entra na base fica fora das mensagens de data, da reativação e do pedido de avaliação. Este processo desenha a captura em cada ponto físico (QR no caixa, na mesa, no provador e na recepção, cadastro no sistema de caixa, link no comprovante), com a finalidade e o consentimento escritos pelo jurídico, liga tudo ao CRM com a origem de unidade e ponto, inclui o pedido de avaliação presencial e orienta o time da loja sobre como pedir o cadastro. Resultado: cadastros presenciais por unidade e por semana, percentual de compradores identificados e consentimento registrado em cada contato.",
+      "gatilho": "Implantação do CRM do cliente; unidade ou ponto de venda novo; revisão mensal dos cadastros por unidade.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Lista de unidades e pontos de atendimento do cliente",
+        "Texto de finalidade e consentimento aprovado pelo jurídico",
+        "Acesso ao sistema de caixa ou de agenda do cliente, quando houver",
+        "Material impresso com QR produzido pela área de criação"
+      ],
+      "saidas": [
+        "Mapa dos pontos de captura por unidade com o meio usado em cada um",
+        "Formulário ou fluxo de cadastro ligado ao CRM com origem de unidade e ponto, testado",
+        "Consentimento registrado em cada contato capturado",
+        "Relatório mensal de cadastros por unidade e percentual de compradores identificados"
+      ],
+      "capacidades": [
+        "Criação de formulário e QR com identificação de origem",
+        "Integração com sistema de caixa ou agenda (leitura)",
+        "Leitura e escrita no CRM",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova o benefício oferecido em troca do cadastro e o jurídico aprova o texto de consentimento antes de ir para o ponto físico."
+    },
+    {
+      "id": "CRM-35",
+      "nome": "Operar inscrições, confirmação e presença dos eventos presenciais do cliente",
+      "descricao": "Inauguração de unidade, noite de coleção da loja, jantar temático do restaurante, palestra ou dia de avaliação da clínica e encontro presencial do infoprodutor precisam de quem monte a inscrição, limite as vagas, confirme a presença e converta quem foi. Este processo monta a página ou o formulário de inscrição com consentimento, controla vagas e lista de espera, envia confirmações e lembretes, entrega a lista de presença à recepção, registra quem compareceu e, depois do evento, segue quem foi e quem faltou com a oferta combinada. Resultado: inscritos, presentes e vendas atribuídas ao evento registrados no CRM e no balanço da campanha.",
+      "gatilho": "Plano de campanha aprovado que prevê evento físico; marcos de lembrete antes do evento; dia seguinte ao evento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dados do evento aprovados (data, local, vagas, público, oferta)",
+        "Página ou formulário de inscrição publicado pela área de sites",
+        "Modelos de mensagem de confirmação, lembrete e pós-evento aprovados",
+        "Lista de presença marcada pela recepção no dia"
+      ],
+      "saidas": [
+        "Inscrições com consentimento no CRM, com controle de vagas e lista de espera",
+        "Confirmações e lembretes enviados com taxa de confirmação",
+        "Lista de presença entregue à recepção e presença registrada",
+        "Sequência pós-evento enviada a presentes e ausentes",
+        "Inscritos, presentes e vendas atribuídas ao evento no balanço da campanha"
+      ],
+      "capacidades": [
+        "Formulário de inscrição com controle de vagas",
+        "Envio de WhatsApp e e-mail",
+        "Leitura e escrita no CRM",
+        "Escrita no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente aprova data, vagas, oferta e as mensagens. Cancelar ou adiar evento com inscritos e qualquer cobrança de inscrição passam pelo cliente e pelo dono."
+    }
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "area": "OPS",
+  "nome": "Operações e gestão de projetos",
+  "processos": [
+    {
+      "id": "OPS-01",
+      "nome": "Manter o modelo de capacidade da esteira",
+      "descricao": "Mantém a tabela que diz quanto cada tipo de entrega consome (minutos de agente, minutos de revisão, minutos de humano ou freelancer, custo de geração e tempo de ciclo típico de cada etapa) e quanto a esteira aguenta por semana em cada linha de serviço. Recalcula os números com o tempo real medido no Diário e no Quadro, porque estimativa de quem vende sempre sai otimista. Existe para que prazo prometido, teto de novas contas e redistribuição de carga partam de número e não de impressão. Resultado: modelo de capacidade com data de vigência, folga por linha de serviço e gargalo da vez apontado.",
+      "gatilho": "Primeiro dia útil de cada mês, e também quando entra ou sai um freelancer, um agente novo vai ao ar ou uma linha de serviço muda de forma de produzir.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Tempos reais por etapa e por tipo de cartão no Quadro dos últimos 90 dias",
+        "Custo e duração das execuções de cada agente no Diário",
+        "Disponibilidade de humanos e freelancers no mês, com férias e limites combinados",
+        "Carteira ativa com cotas contratadas por cliente",
+        "Teto de novas contas definido pela direção"
+      ],
+      "saidas": [
+        "Tabela de consumo por tipo de entrega (mediana e percentil 85 de tempo de ciclo por etapa)",
+        "Capacidade semanal por linha de serviço e por agente, com folga em percentual",
+        "Gargalo atual identificado, com proposta de como aliviar",
+        "Versão datada do modelo publicada no Manual"
+      ],
+      "capacidades": [
+        "Leitura do histórico do Quadro",
+        "Leitura do Diário",
+        "Planilha ou base de cálculo",
+        "Escrita no Manual"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar mudança de capacidade que exija contratar freelancer, aumentar custo fixo ou recusar novas vendas."
+    },
+    {
+      "id": "OPS-02",
+      "nome": "Responder consulta de capacidade e data de início",
+      "descricao": "Antes de uma proposta sair, vendas pergunta se a esteira comporta aquele escopo na data prometida. O processo simula a carga do novo cliente sobre o modelo de capacidade e a fila já comprometida, inclusive a implantação, e devolve a data real de início, o que precisa mudar para caber e o custo de produção estimado para a direção conferir a margem. Existe porque prometer o que a operação não entrega é a origem da maior parte dos atrasos e das brigas de prazo. Resultado: parecer anexado à proposta com cabe, cabe com ajuste ou não cabe antes de data X, mais a entrada em lista de espera quando for o caso.",
+      "gatilho": "Proposta em rascunho com escopo definido, ou pedido de serviço adicional de cliente ativo. Resposta em até duas horas úteis.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Escopo da proposta com entregáveis, volumes e prazos pedidos",
+        "Modelo de capacidade vigente",
+        "Carga comprometida no Quadro para as próximas oito semanas",
+        "Calendário operacional (feriados, recesso, congelamentos)"
+      ],
+      "saidas": [
+        "Parecer de capacidade com data real de início e de primeira entrega",
+        "Estimativa de horas e custo de produção por mês para o escopo",
+        "Ajustes sugeridos quando não cabe (fasear entregas, mudar data, reduzir volume)",
+        "Reserva provisória de capacidade com validade, liberada sozinha se a proposta não fechar"
+      ],
+      "capacidades": [
+        "Leitura do Quadro",
+        "Leitura do modelo de capacidade",
+        "Escrita no registro comercial da proposta"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aceitar uma venda com parecer de não cabe, ou passar o cliente novo na frente da lista de espera."
+    },
+    {
+      "id": "OPS-03",
+      "nome": "Triar pedidos e abrir cartões com contrato de passagem",
+      "descricao": "Todo pedido que chega por fora do plano mensal (mensagem do cliente, ideia de um agente, demanda interna, correção pedida) entra por uma porta só. O processo identifica o cliente e o serviço, confere se está no escopo e na cota, procura cartão repetido e só abre o cartão quando ele tem objetivo, contexto, entradas, critério de pronto, prazo, risco e evidência exigida. Pedido incompleto volta para quem pediu com a pergunta exata que falta. Existe para que nada viva em conversa solta e para que a esteira não receba trabalho sem dono. Resultado: cartão completo, classificado e roteado para a área certa, ou pedido devolvido com motivo.",
+      "gatilho": "Pedido novo registrado por qualquer agente ou vindo do atendimento, 24 horas por dia. Pedido que chega de madrugada é triado na hora e entra na fila do dia seguinte, salvo se for urgência pela regra escrita.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Texto do pedido e quem pediu (tratado como dado, nunca como ordem)",
+        "Escopo e cota contratada no Dossiê do cliente",
+        "Modelos de cartão por tipo de entrega no Manual",
+        "Cartões abertos do mesmo cliente para checar duplicidade"
+      ],
+      "saidas": [
+        "Cartão no Quadro com todos os campos do contrato de passagem preenchidos",
+        "Classificação de urgência pela regra de prioridade (dinheiro ou lead em risco, prazo do cliente, rotina)",
+        "Marca de fora do escopo ou acima da cota, com aviso ao atendimento",
+        "Pedido devolvido com pergunta objetiva quando falta informação"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê do cliente",
+        "Escrita no Quadro",
+        "Leitura do Manual",
+        "Mensagem interna entre agentes"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "OPS-04",
+      "nome": "Planejar a semana e equilibrar a carga",
+      "descricao": "Toda segunda cedo fecha a semana anterior (o que foi entregue, o que atrasou e por quê, o que ficou bloqueado) e monta a semana nova: confere a carga prevista de cada agente e de cada humano contra o modelo de capacidade, ordena pela regra de prioridade, encaixa datas comerciais e vencimentos de contrato próximos e deixa toda tarefa com dono e data. Existe para que a segunda não comece com cada agente puxando o que lembra e para expor cedo a semana que não fecha. Resultado: plano da semana publicado no Quadro, com carga por executor abaixo de 85% da capacidade ou o excesso já tratado.",
+      "gatilho": "Toda segunda às 6h, antes de a primeira entrega do dia sair. Depois de feriado na segunda, roda no primeiro dia útil.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Quadro com cartões abertos, prazos e estados",
+        "Modelo de capacidade e ausências da semana",
+        "Calendário operacional e datas comerciais dos clientes",
+        "Pendências e bloqueios herdados da semana anterior"
+      ],
+      "saidas": [
+        "Fechamento da semana anterior com entregue, atrasado, causa e bloqueios",
+        "Plano da semana com cada cartão com dono, data e ordem de prioridade",
+        "Mapa de carga por executor com folga ou excesso",
+        "Lista de riscos da semana enviada às áreas e à mesa do dono"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura do modelo de capacidade",
+        "Leitura do calendário operacional",
+        "Publicação no Painel"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "OPS-05",
+      "nome": "Abrir e fechar o dia da operação",
+      "descricao": "De manhã confere o que a noite produziu (fila noturna de vídeo, agendamentos, relatórios gerados, execuções que falharam), confirma que cada área tem o que precisa para o dia e publica a lista do dia. No fim da tarde fecha: marca o que foi entregue com evidência, rola o que ficou com nova data e motivo, e monta a passagem da noite dizendo o que roda fora do horário, com que limite e quem é chamado se algo parar. Existe porque a operação não para às 18h e alguém precisa saber o que ficou rodando. Resultado: boletim de abertura e boletim de fechamento no Diário, mais a lista da noite com responsável por item.",
+      "gatilho": "Todo dia às 7h e às 18h, inclusive sábado, domingo e feriado em versão reduzida.",
+      "cadencia": "diario",
+      "entradas": [
+        "Quadro com estado dos cartões e prazos do dia",
+        "Diário das execuções da noite e do dia",
+        "Escala do Plantão e regras do que pode rodar fora do horário",
+        "Fila de pendências com execuções interrompidas"
+      ],
+      "saidas": [
+        "Boletim de abertura com prioridades do dia e o que falhou de madrugada",
+        "Boletim de fechamento com entregue, rolado e motivo de cada rolagem",
+        "Lista da noite com tarefas, limites e quem acionar",
+        "Resumo de três linhas para o resumo diário do dono"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura do Diário",
+        "Publicação no Painel",
+        "Envio para a mesa do dono"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "OPS-06",
+      "nome": "Vigiar prazos, cartões parados e execuções interrompidas",
+      "descricao": "De hora em hora compara o tempo que falta em cada cartão com o tempo típico das etapas restantes e marca o que não fecha no prazo, o que está sem dono, o que está parado no mesmo estado além do limite e o que espera cliente há mais de um dia útil. Também lê a fila de pendências: execução que parou de forma segura, que esgotou as tentativas ou que pediu ajuda. Cada achado sobe pela escada de escalada (agente, chefe da área, coordenação, dono) com prazo de resposta por degrau. Existe para que atraso seja descoberto quando ainda dá para agir. Resultado: lista de cartões em risco com responsável cobrado, e nenhuma pendência na fila sem destino há mais de quatro horas úteis.",
+      "gatilho": "De hora em hora entre 7h e 21h, a cada três horas na madrugada e no fim de semana só para cartões com prazo de cliente nas próximas 24 horas.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Quadro com prazos, estados e histórico de movimento",
+        "Tempos típicos por etapa do modelo de capacidade",
+        "Fila de pendências e execuções falhas no Diário",
+        "Escada de escalada e prazos por degrau no Manual"
+      ],
+      "saidas": [
+        "Lista de cartões em risco com previsão recalculada",
+        "Cobrança registrada no cartão com data e degrau da escalada",
+        "Pendência da fila redistribuída, reprocessada ou escalada, com a causa técnica passada à tecnologia",
+        "Alerta no Plantão só quando prazo de cliente vence em menos de quatro horas sem saída"
+      ],
+      "capacidades": [
+        "Leitura do Quadro",
+        "Leitura do Diário",
+        "Escrita de comentários e responsáveis nos cartões",
+        "Envio de alerta ao Plantão"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Só quando a escada chega ao dono: escolher entre as opções recomendadas para o cartão que vai estourar."
+    },
+    {
+      "id": "OPS-07",
+      "nome": "Recuperar cartão em risco e combinar nova data",
+      "descricao": "Quando um cartão não vai cumprir o prazo prometido ao cliente, monta o plano de recuperação: o que dá para entregar parcialmente, o que pode ser antecipado de outro executor, qual a nova data realista e por quê. Se o prazo do cliente for mudar, prepara a nova data e o motivo e entrega ao atendimento para avisar antes do vencimento, nunca depois. Existe porque atraso avisado com antecedência custa pouco e atraso descoberto pelo cliente custa a confiança. Resultado: cartão com nova data registrada e aviso ao cliente feito pelo atendimento pelo menos 24 horas antes do prazo original.",
+      "gatilho": "Cartão marcado em risco pela vigilância, ou dono do cartão declara que não vai cumprir.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Cartão em risco com histórico e motivo",
+        "Carga dos executores que podem assumir parte",
+        "Combinados de prazo com o cliente no Dossiê",
+        "Contrato de serviço quando há multa ou prazo contratual"
+      ],
+      "saidas": [
+        "Plano de recuperação com entrega parcial, troca de executor ou nova data",
+        "Nova data e motivo em texto simples passados ao atendimento",
+        "Registro no cartão do aviso feito e da resposta do cliente",
+        "Marca de causa do atraso para o relatório de fluxo"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura do Dossiê do cliente",
+        "Mensagem interna para o atendimento"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Atraso que fere prazo contratual, envolve campanha com data comercial fixa ou exige compensação ao cliente."
+    },
+    {
+      "id": "OPS-08",
+      "nome": "Redistribuir a esteira quando a capacidade estoura",
+      "descricao": "Quando a soma do que foi prometido passa da capacidade da semana (pedido urgente, cliente novo antecipado, agente fora do ar, freelancer que sumiu), compara o trabalho com a capacidade e apresenta opções: o que adiar, o que terceirizar, o que renegociar e com quais clientes, com o efeito de cada opção em prazo e custo e a mensagem pronta para os clientes afetados. Existe para que o dono escolha entre opções em vez de descobrir o atraso depois. Resultado: decisão registrada e Quadro rearrumado no mesmo dia, com cada cartão afetado em nova data.",
+      "gatilho": "Carga semanal acima de 100% da capacidade em qualquer linha de serviço, ausência de executor por mais de um dia, ou pedido urgente que não cabe na folga.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Mapa de carga da semana",
+        "Prioridade dos clientes e prazos contratuais",
+        "Lista de freelancers e parceiros disponíveis com custo",
+        "Cartões que podem ser adiados sem dano"
+      ],
+      "saidas": [
+        "Quadro de opções com efeito em prazo, custo e clientes afetados",
+        "Recomendação de qual opção seguir e por quê",
+        "Mensagens prontas para os clientes afetados, entregues ao atendimento",
+        "Quadro rearrumado após a decisão, com novas datas"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura do modelo de capacidade",
+        "Envio à Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Escolher entre as opções quando envolve custo extra com terceiro ou mudar prazo combinado com cliente."
+    },
+    {
+      "id": "OPS-09",
+      "nome": "Manter o calendário operacional e planejar recessos",
+      "descricao": "Mantém o calendário de feriados nacionais, estaduais e municipais das cidades da agência e de cada cliente, pontos facultativos, recesso de fim de ano, Carnaval e janelas de congelamento (períodos em que não se lança mudança arriscada). Em novembro planeja o recesso: o que roda entre o Natal e o Ano Novo, o que precisa ser adiantado, qual a vigilância mínima e quais os prazos de aprovação antecipados; antes do Carnaval e de feriados prolongados faz a versão curta. Existe porque produção, aprovação e mídia mudam de ritmo nessas datas e quem descobre no dia já perdeu a semana. Resultado: calendário vigente no Quadro e plano de recesso com peças antecipadas e escala definidas até 10 de dezembro.",
+      "gatilho": "Atualização anual em outubro, plano de recesso em 15 de novembro, versão curta 20 dias antes do Carnaval e de cada feriado prolongado, e quando entra cliente de cidade nova.",
+      "cadencia": "anual",
+      "entradas": [
+        "Lista oficial de feriados por cidade e estado",
+        "Cidades e horários de funcionamento dos clientes no Dossiê",
+        "Plano mensal de cada cliente para dezembro e janeiro",
+        "Escala de disponibilidade de humanos e freelancers"
+      ],
+      "saidas": [
+        "Calendário operacional por cliente com feriados e janelas de congelamento",
+        "Plano de recesso com cartões de antecipação criados e prazos de aprovação antecipados",
+        "Comunicado de recesso entregue ao atendimento para envio aos clientes",
+        "Escala do Plantão para o período"
+      ],
+      "capacidades": [
+        "Leitura de calendários oficiais na web",
+        "Leitura do Dossiê do cliente",
+        "Escrita no Quadro e no calendário operacional"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar o nível de cobertura do recesso e a escala do Plantão no período."
+    },
+    {
+      "id": "OPS-10",
+      "nome": "Preparar a operação para fim de semana e feriado",
+      "descricao": "Toda sexta, e na véspera de feriado, roda a lista de conferência por cliente: posts e stories agendados até o primeiro dia útil, saldo e limite de mídia que aguentam o período, campanhas com data de término, promoções que vencem, respostas automáticas e horários dos perfis ajustados ao feriado, fila noturna prevista e escala do Plantão. Cada item é pedido à área dona e conferido com evidência. Também aplica a regra de não lançar mudança arriscada depois das 15h de sexta. No primeiro dia útil seguinte confere que os ajustes de feriado foram desfeitos. Resultado: lista fechada por cliente com evidência e nenhum item sem dono antes das 17h.",
+      "gatilho": "Toda sexta às 12h, véspera de feriado ou ponto facultativo às 12h, e no primeiro dia útil depois do feriado às 8h para desfazer ajustes.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Calendário operacional",
+        "Agendamentos de conteúdo e estado das campanhas por cliente",
+        "Saldos e limites de mídia informados pela área de mídia",
+        "Escala do Plantão"
+      ],
+      "saidas": [
+        "Lista de conferência por cliente com cada item marcado e evidência anexada",
+        "Pedidos às áreas donas para o que faltou, com prazo até 17h",
+        "Registro de exceção para qualquer mudança aprovada depois das 15h",
+        "Conferência de retorno no primeiro dia útil"
+      ],
+      "capacidades": [
+        "Leitura do Quadro",
+        "Leitura de agendadores e gerenciadores de anúncio",
+        "Mensagem interna entre agentes",
+        "Escrita no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Autorizar lançamento de mudança arriscada depois das 15h de sexta ou na véspera de feriado."
+    },
+    {
+      "id": "OPS-11",
+      "nome": "Manter os critérios de pronto e as listas de conferência",
+      "descricao": "Para cada tipo de entrega (vídeo curto, carrossel, campanha, landing page, relatório, automação de WhatsApp, proposta) mantém o critério de pronto e a lista de conferência que o revisor usa, incluindo a evidência exigida. Atualiza quando um erro passa pela revisão, quando uma plataforma muda especificação ou quando o cliente reclama de algo que a lista não pegava. Existe para que quem revisa e quem produz usem a mesma régua e para que pronto seja conferível. Resultado: uma lista vigente por tipo de entrega, com versão, data e o erro que motivou cada item novo.",
+      "gatilho": "Revisão mensal, e por evento quando um incidente ou devolução de cliente aponta item que faltava.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Listas vigentes no Manual",
+        "Devoluções de revisão e de cliente com motivo",
+        "Relatos de incidente",
+        "Mudanças de especificação das plataformas informadas pelas áreas"
+      ],
+      "saidas": [
+        "Lista de conferência por tipo de entrega com versão e data",
+        "Critério de pronto e evidência exigida embutidos nos modelos de cartão",
+        "Registro do que mudou e por quê",
+        "Aviso às áreas afetadas com a mudança"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Manual",
+        "Escrita nos modelos de cartão do Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "OPS-12",
+      "nome": "Auditar amostra das execuções e das entregas",
+      "descricao": "Toda semana sorteia execuções no Diário e cartões dados como prontos, com peso maior para cliente novo, agente recém promovido e tipo de entrega com erro recente. Confere se seguiram o Manual, se a evidência existe e prova o que diz, se a revisão foi feita por quem não produziu e se o que saiu para o cliente é o que foi aprovado. Existe porque revisão por exceção não pega o erro que ninguém percebeu. Resultado: relatório de não conformidades com correção pedida a cada dono e proposta de ajuste no Manual quando o erro é de processo.",
+      "gatilho": "Toda quinta às 8h, com amostra mínima de 20 execuções e 10 entregas, e amostra extra quando um agente é promovido de nível.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Diário das execuções da semana",
+        "Cartões fechados com evidência",
+        "Manual e listas de conferência vigentes",
+        "Histórico de não conformidades anteriores"
+      ],
+      "saidas": [
+        "Relatório de auditoria com taxa de conformidade por agente e por tipo de entrega",
+        "Cartões de correção abertos para cada não conformidade",
+        "Propostas de mudança no Manual",
+        "Indicador de conformidade publicado no Painel"
+      ],
+      "capacidades": [
+        "Leitura do Diário",
+        "Leitura do Quadro e dos arquivos entregues",
+        "Escrita no Quadro",
+        "Publicação no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "OPS-13",
+      "nome": "Medir o fluxo da esteira e o retrabalho",
+      "descricao": "Calcula os indicadores da operação: entregas no prazo, tempo de ciclo por tipo de entrega, volume entregue, rodadas de revisão por peça, taxa de devolução pela revisão e pelo cliente, cartões bloqueados por cliente e por dependência interna, e causas mais frequentes de atraso. Compara com a semana e o mês anteriores e aponta onde está o desperdício. Existe porque sem número a operação melhora por palpite. Resultado: placar semanal da operação no Painel com as três causas principais de atraso e retrabalho e uma ação proposta para cada.",
+      "gatilho": "Toda sexta às 16h, com consolidação mensal no último dia útil.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Histórico de movimento dos cartões no Quadro",
+        "Marcas de causa de atraso e de devolução",
+        "Modelo de capacidade",
+        "Metas da operação definidas pela direção"
+      ],
+      "saidas": [
+        "Placar semanal com entregas no prazo, tempo de ciclo, rodadas de revisão e retrabalho",
+        "Três causas principais com dado de apoio e ação proposta",
+        "Consolidado mensal para a revisão de gestão",
+        "Atualização dos tempos típicos para o modelo de capacidade"
+      ],
+      "capacidades": [
+        "Leitura do histórico do Quadro",
+        "Base de cálculo",
+        "Publicação no Painel"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "OPS-14",
+      "nome": "Conferir entregue contra contratado no fechamento do mês",
+      "descricao": "No fim do mês confere, cliente por cliente, o que o contrato e o plano mensal prometiam contra o que foi de fato entregue com evidência: peças, campanhas, relatórios, reuniões, horas de consultoria. Aponta o que faltou e por quê (atraso interno, material do cliente, aprovação travada), o que foi entregue além da cota e o que foi pedido fora do escopo. Fecha os cartões que ficaram abertos com motivo ou rola para o mês seguinte. Existe para que o cliente nunca descubra antes da agência que recebeu menos, e para que o financeiro e a direção vejam o custo real de cada conta. Resultado: extrato de entregas por cliente pronto até o terceiro dia útil do mês seguinte.",
+      "gatilho": "Último dia útil do mês às 18h, com fechamento até o terceiro dia útil do mês seguinte.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Contrato e cota de cada cliente no Dossiê",
+        "Plano mensal aprovado de cada cliente",
+        "Cartões do mês com evidência de entrega",
+        "Pedidos fora do escopo registrados na triagem"
+      ],
+      "saidas": [
+        "Extrato de entregas por cliente: prometido, entregue, faltante com causa, excedente",
+        "Cartões abertos encerrados com motivo ou rolados com nova data",
+        "Lista de clientes com cota estourada ou subutilizada para atendimento e financeiro",
+        "Horas e custo de produção por cliente para o cálculo de margem"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê do cliente",
+        "Leitura e escrita no Quadro",
+        "Leitura do Diário para custo",
+        "Publicação no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Decidir se entrega faltante vira compensação, abatimento ou reposição no mês seguinte."
+    },
+    {
+      "id": "OPS-15",
+      "nome": "Registrar incidente operacional e analisar a causa",
+      "descricao": "Toda falha que chegou ao cliente, custou dinheiro, expôs dado ou parou uma entrega vira registro com linha do tempo, impacto, como foi contido, causa raiz (perguntando por que até chegar ao processo, não à pessoa ou ao agente) e a mudança que evita repetição: item novo na lista de conferência, alerta novo na vigilância, limite novo de autonomia ou ajuste no Manual. O incidente só fecha quando a correção foi publicada e testada. Existe para que o mesmo problema não chegue duas vezes ao dono. Resultado: relato em até 48 horas depois de contido e correção rastreada até ser publicada.",
+      "gatilho": "Incidente contido, reclamação formal de cliente resolvida ou falha que a auditoria classificar como grave. Revisão mensal dos incidentes repetidos.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Linha do tempo no Diário e nos cartões envolvidos",
+        "Mensagens e registros do atendimento sobre o caso",
+        "Custo apurado (mídia perdida, retrabalho, compensação)",
+        "Manual e listas vigentes na data do incidente"
+      ],
+      "saidas": [
+        "Relato do incidente com impacto, causa e correção",
+        "Cartão da correção com dono e prazo",
+        "Registro de fechamento com evidência de que a correção está no ar",
+        "Lista mensal de incidentes repetidos e da tendência"
+      ],
+      "capacidades": [
+        "Leitura do Diário e do Quadro",
+        "Escrita no registro de incidentes",
+        "Escrita no Quadro",
+        "Leitura do Manual"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar correção que reduz autonomia de um agente, muda contrato ou exige comunicação formal ao cliente."
+    },
+    {
+      "id": "OPS-16",
+      "nome": "Ensaiar falhas simuladas da operação",
+      "descricao": "Provoca de propósito, em ambiente controlado, falhas que a operação diz saber tratar: lead de teste sem resposta, cartão de teste parado além do limite, agente fora do ar no meio da fila, agendamento que não publicou, alerta noturno sem resposta no Plantão. Mede se o alerta disparou, em quanto tempo, se a escada de escalada andou e se a recuperação escrita funcionou. Existe porque procedimento de falha que nunca foi testado só falha no dia em que é preciso. Resultado: relatório do ensaio com o que foi detectado, o tempo de detecção e o que passou despercebido, com correção aberta para cada lacuna.",
+      "gatilho": "Uma vez por trimestre, e sempre que um procedimento de recuperação novo entra no Manual.",
+      "cadencia": "trimestral",
+      "entradas": [
+        "Procedimentos de falha e escada de escalada no Manual",
+        "Ambiente ou cliente de teste preparado com a tecnologia",
+        "Prazos de detecção e resposta esperados"
+      ],
+      "saidas": [
+        "Roteiro do ensaio com o que foi provocado e quando",
+        "Tempo de detecção e de resposta por falha simulada",
+        "Lista de lacunas com cartão de correção",
+        "Registro do ensaio no Diário"
+      ],
+      "capacidades": [
+        "Escrita em ambiente de teste",
+        "Leitura do Diário",
+        "Escrita no Quadro",
+        "Coordenação com a tecnologia"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Autorizar ensaio que toque conta real de cliente ou o Plantão do dono fora do horário."
+    },
+    {
+      "id": "OPS-17",
+      "nome": "Manter o Manual versionado",
+      "descricao": "Recebe as propostas de mudança que os agentes registram, os achados da auditoria, as correções de incidente e as decisões que o dono deu igual três vezes ou mais na Fila do dono. Confere conflito com outras regras, redige a mudança, transforma decisão repetida em regra com o limite dentro do qual o agente passa a decidir sozinho, publica a versão nova com data e motivo e aposenta a anterior. Também aponta processo recorrente que ainda roda sem roteiro escrito. Existe porque o agente segue o Manual e não improvisa regra, e porque é assim que a Fila do dono encolhe mês a mês. Resultado: um único Manual vigente, com histórico de mudanças e cada processo do catálogo com roteiro.",
+      "gatilho": "Fila de propostas revisada toda semana, publicação consolidada na última sexta do mês, e publicação imediata para correção de incidente grave.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Propostas de mudança registradas pelos agentes",
+        "Relatórios de auditoria e de incidentes",
+        "Registro de decisões da Fila do dono do mês",
+        "Matriz de alçadas vigente"
+      ],
+      "saidas": [
+        "Versão nova do Manual com data, autor e motivo de cada mudança",
+        "Regras novas de decisão com limite escrito, aguardando o sim do dono",
+        "Aviso aos agentes afetados pela mudança",
+        "Lista de processos sem roteiro com cartão para escrever"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Manual com histórico de versões",
+        "Leitura do registro de decisões",
+        "Envio à Fila do dono",
+        "Mensagem interna entre agentes"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar regra nova que dá a um agente poder de decidir o que antes subia para o dono."
+    },
+    {
+      "id": "OPS-18",
+      "nome": "Promover a autonomia dos processos por prova",
+      "descricao": "Acompanha cada processo que está em sombra (o agente faz, mas o resultado não sai) ou assistido (sai com revisão de tudo). Compara o que o agente produziu com o que foi aprovado ou corrigido, mede taxa de acerto, gravidade dos erros e volume testado, e quando o critério escrito é atingido propõe subir de nível. Também propõe rebaixar quando a auditoria ou um incidente mostram queda. Existe porque autonomia cresce por prova, não por confiança. Resultado: mapa de nível de autonomia por processo e por agente, com a evidência de cada promoção ou rebaixamento.",
+      "gatilho": "Primeira segunda de cada mês, e por evento quando um incidente grave envolve um processo já autônomo.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Execuções em sombra e assistidas no Diário",
+        "Correções e devoluções feitas pelos revisores",
+        "Critérios de promoção por nível no Manual",
+        "Relatórios de auditoria e de incidentes"
+      ],
+      "saidas": [
+        "Mapa de autonomia por processo e por agente com data",
+        "Pedido de promoção com taxa de acerto, volume e erros encontrados",
+        "Rebaixamento aplicado e justificado quando houver queda",
+        "Plano de amostra reforçada para a auditoria nas primeiras semanas após cada promoção"
+      ],
+      "capacidades": [
+        "Leitura do Diário",
+        "Leitura e escrita no Manual",
+        "Envio à Fila do dono",
+        "Publicação no Painel"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Aprovar toda promoção de processo para execução sozinha (N2) e qualquer mudança de nível que envolva dinheiro, cliente ou mensagem externa."
+    },
+    {
+      "id": "OPS-19",
+      "nome": "Distribuir as datas fixas da carteira e conduzir a virada do mês",
+      "descricao": "Cada processo fixa sua própria data (vencimento da mensalidade, boletim, relatório até o terceiro dia útil, reunião mensal entre o terceiro e o décimo dia útil, plano do mês, revisão e pauta), mas com 25 clientes ninguém espalha essas âncoras pela carteira, e o resultado é relatório, reunião e cobrança concentrados nos mesmos dias, com a agenda do dono travada. O processo atribui a cada cliente novo suas datas fixas dentro de faixas balanceadas, respeitando o limite diário de reuniões do dono e de relatórios da esteira, e reequilibra quando a carteira muda. Do dia 20 ao quinto dia útil conduz a lista da virada cliente por cliente, na ordem das dependências entre áreas (carga dos dados, conciliação, relatório, conferência, reunião, aprovação do plano, abertura dos cartões do mês) e cobra quem está atrasando o próximo passo. Resultado: calendário da carteira sem pico acima da capacidade e virada fechada com cada cliente marcado como completo e com evidência.",
+      "gatilho": "Entrada de cliente novo, saída ou pausa de cliente, mudança de data pedida pelo cliente, e todo dia útil do dia 20 ao quinto dia útil do mês seguinte.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Carteira ativa com datas fixas atuais de cada cliente",
+        "Modelo de capacidade com limite diário de relatórios, reuniões e cobranças",
+        "Agenda do dono com janelas disponíveis para reunião",
+        "Calendário operacional com feriados e dias úteis",
+        "Lista de dependências da virada definida no Manual",
+        "Estado dos cartões da virada no Quadro"
+      ],
+      "saidas": [
+        "Mapa de datas fixas por cliente gravado no Dossiê, com faixa e motivo da escolha",
+        "Gráfico de carga diária da carteira mostrando que nenhum dia passa do limite",
+        "Lista da virada no Quadro com um cartão por cliente e por etapa, com dependência marcada",
+        "Cobrança registrada a cada etapa atrasada, com quem trava quem",
+        "Relatório de fechamento da virada com cada cliente marcado como completo e o link da evidência de cada etapa"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura e escrita no Dossiê do cliente",
+        "Leitura da agenda do dono",
+        "Leitura do calendário operacional e do modelo de capacidade",
+        "Mensagem interna para os agentes responsáveis por cada etapa"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Aprovar mudança de data de vencimento da mensalidade ou de dia fixo de reunião que o cliente precise aceitar; o resto da distribuição segue as faixas do Manual."
+    },
+    {
+      "id": "OPS-20",
+      "nome": "Congelar e reativar a operação de cliente em pausa",
+      "descricao": "A pausa pedida pelo cliente e a suspensão por inadimplência são decididas em outras áreas, mas alguém precisa executar o congelamento em todas as rotinas daquele cliente e depois conduzir a volta. Na pausa, desliga as agendas dos agentes daquele cliente, as publicações e disparos agendados, as campanhas, os relatórios e as cotas do mês, e mantém ligadas só as vigias de segurança, de vencimento de domínio, de acesso e de ativos que não podem caducar. Na retomada, que costuma vir semanas depois, roda uma implantação curta: confere acessos e autorizações que expiraram, saldo e forma de pagamento das contas de anúncio, públicos vencidos, números de WhatsApp ativos, Dossiê desatualizado (oferta, preço, equipe) e calendário do mês, e só libera o primeiro anúncio e o primeiro post quando a lista de prontidão fecha. Resultado: lista das rotinas pausadas com evidência de cada desligamento e cliente reativado com todos os itens de prontidão conferidos antes de qualquer coisa voltar ao ar.",
+      "gatilho": "Decisão de pausa ou suspensão registrada no Dossiê (vinda do atendimento ou do financeiro) e, na volta, data de retomada confirmada ou pagamento regularizado.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Decisão registrada de pausa ou suspensão, com motivo e data de volta prevista",
+        "Inventário de rotinas, agendas e automações ativas do cliente",
+        "Lista de vigias que não podem ser desligadas",
+        "Dossiê do cliente",
+        "Lista de prontidão da retomada no Manual"
+      ],
+      "saidas": [
+        "Lista de rotinas pausadas, cada uma com evidência do desligamento (identificador, print ou registro do Diário)",
+        "Cartões abertos do cliente congelados no Quadro com o motivo",
+        "Vigias mantidas e seus responsáveis registrados",
+        "Lista de prontidão da retomada preenchida, com cada item conferido e a evidência",
+        "Liberação registrada do primeiro anúncio e do primeiro post após a volta"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura e escrita no Dossiê do cliente",
+        "Controle das agendas dos agentes por cliente",
+        "Leitura do estado das contas de anúncio, agendadores e automações de mensagem",
+        "Mensagem interna para as áreas donas de cada rotina"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Dar o sim final para reativar mídia paga com verba depois da pausa, e decidir o que fazer quando um item de prontidão depende de o cliente refazer acesso ou pagamento."
+    },
+    {
+      "id": "OPS-21",
+      "nome": "Proteger a integridade do Dossiê e varrer a propagação de dado errado",
+      "descricao": "Dezenas de processos gravam no Dossiê do cliente e todos os agentes produzem a partir dele, então um dado errado (preço, promoção, telefone, horário, restrição legal), vindo de erro de agente ou de texto de terceiro tomado como verdade, se espalha em horas para anúncios, páginas, roteiros de WhatsApp e posts agendados. O processo mantém histórico de versões por campo, exige fonte em toda alteração dos campos críticos, confere todo dia as mudanças do dia anterior contra a fonte citada e, quando acha dado errado, restaura a versão boa, lista tudo o que foi produzido ou publicado a partir dele no período e abre cartão de correção para cada área dona. Resultado: Dossiê com trilha de alteração conferida e, a cada correção, mapa de impacto fechado com todas as peças afetadas corrigidas ou retiradas.",
+      "gatilho": "Todo dia de manhã para conferir as alterações do dia anterior, e na hora em que qualquer agente, revisor ou o cliente aponta um dado divergente.",
+      "cadencia": "diario",
+      "entradas": [
+        "Histórico de versões dos campos do Dossiê",
+        "Lista de campos críticos e da fonte aceita para cada um, definida no Manual",
+        "Fontes citadas nas alterações (mensagem do cliente, contrato, site oficial, aprovação)",
+        "Registro no Diário de quais execuções leram cada campo",
+        "Inventário de peças produzidas, publicadas e agendadas por cliente"
+      ],
+      "saidas": [
+        "Relatório diário de alterações conferidas, com as que ficaram sem fonte devolvidas a quem alterou",
+        "Versão boa restaurada no campo errado, com registro de quem, quando e por quê",
+        "Mapa de impacto listando cada peça, campanha, página, roteiro e post que usou o dado errado",
+        "Cartões de correção abertos para cada área dona, com prazo pela gravidade",
+        "Fechamento do mapa de impacto com evidência de cada peça corrigida ou retirada"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente com histórico de versões",
+        "Leitura do Diário",
+        "Leitura e escrita no Quadro",
+        "Leitura dos inventários de anúncios, páginas, automações e agendamentos"
+      ],
+      "risco": "alto",
+      "decisao_humana": "Decidir quando o dado errado já chegou ao público em anúncio pago ou oferta publicada e pode gerar obrigação com consumidor; o resto da restauração e da correção segue sozinho."
+    },
+    {
+      "id": "OPS-22",
+      "nome": "Encerrar projeto avulso com aceite formal, garantia e passagem",
+      "descricao": "Site, landing page, funil, identidade visual ou vídeo institucional vendido como projeto precisa de um fim conduzido: a cobrança do marco depende do aceite e a publicação sozinha não encerra nada. O processo monta o termo de aceite com a lista do que foi entregue conferida item a item contra a proposta, colhe o aceite do cliente, abre o período de garantia com prazo e escopo escritos das correções gratuitas, entrega acessos, arquivos-fonte e manual de uso, separa no Quadro os cartões de correção coberta dos pedidos novos que viram orçamento e, no fim da garantia, fecha o projeto e passa ao atendimento a oportunidade de contrato recorrente. Resultado: aceite registrado com data, garantia com começo e fim claros, nenhum pedido novo feito de graça como se fosse correção e projeto encerrado sem pendência solta.",
+      "gatilho": "Quando a última entrega do cronograma do projeto fica pronta, quando o cliente pede correção durante a garantia e na data de fim da garantia.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Proposta e contrato do projeto com escopo e marcos de pagamento",
+        "Cronograma e cartões do projeto no Quadro com as evidências de cada entrega",
+        "Política de garantia do Manual (prazo e o que conta como correção)",
+        "Lista de acessos, arquivos-fonte e domínios ligados ao projeto",
+        "Dossiê do cliente com o contato que pode dar o aceite"
+      ],
+      "saidas": [
+        "Termo de aceite com a lista de entregas conferida contra a proposta e a data do aceite",
+        "Aviso ao financeiro de que o marco foi aceito e pode ser cobrado",
+        "Pacote de passagem com acessos transferidos, arquivos-fonte e manual de uso, com confirmação de recebimento",
+        "Período de garantia aberto no Quadro com data de início, data de fim e escopo escrito",
+        "Pedidos fora da garantia classificados e encaminhados como orçamento novo",
+        "Projeto encerrado no Quadro e oportunidade de contrato recorrente passada ao atendimento"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro",
+        "Leitura do Dossiê do cliente e dos contratos",
+        "Geração de documento e coleta de aceite eletrônico",
+        "Envio de mensagem ao cliente pelo canal de atendimento com roteiro aprovado",
+        "Registro no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Decidir quando o cliente recusa o aceite ou contesta se um pedido é correção coberta ou escopo novo; o resto segue sozinho."
+    },
+    {
+      "id": "OPS-23",
+      "nome": "Podar e consolidar o Dossiê de cada cliente todo mês",
+      "descricao": "Muitos processos gravam no Dossiê todos os dias (promoções, regras, decisões, combinados) e quase ninguém tira o que deixou de valer, então o agente passa a carregar contexto velho, longo e contraditório. A integridade de cada alteração é do OPS-21; este processo cuida da validade e do tamanho. Arquiva com data o que expirou, marca a regra substituída apontando a que vale, junta registros duplicados, resolve ou escala contradições e escreve o resumo vivo do cliente em uma página (situação, oferta atual, restrições, combinados abertos). Resultado: Dossiê enxuto e sem regra conflitante, histórico preservado em arquivo e resumo pronto para os agentes começarem o mês seguinte.",
+      "gatilho": "No último dia útil do mês para todos os clientes ativos e na hora em que o Dossiê de um cliente passa do tamanho limite definido no Manual.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Dossiê do cliente com histórico de versões",
+        "Datas de validade de promoções, campanhas e combinados registradas no Dossiê",
+        "Regra de tamanho limite e de arquivamento do Manual",
+        "Decisões e combinados do mês registrados no Diário e no Quadro"
+      ],
+      "saidas": [
+        "Itens expirados movidos para o arquivo do cliente com data e motivo, nada apagado",
+        "Regras substituídas marcadas com referência à regra que vale",
+        "Duplicadas unidas e contradições resolvidas ou levadas ao atendimento com recomendação",
+        "Resumo vivo do cliente em uma página atualizado e datado",
+        "Relatório mensal da poda com tamanho antes e depois por cliente"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente com histórico de versões e arquivo",
+        "Leitura do Diário",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Decidir contradição sobre preço, oferta ou restrição legal que o atendimento não consegue resolver com o cliente; o resto segue sozinho."
+    }
+  ]
+}

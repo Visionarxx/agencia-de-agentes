@@ -1,0 +1,733 @@
+{
+  "area": "CON",
+  "nome": "Conteúdo e social media",
+  "processos": [
+    {
+      "id": "CON-01",
+      "nome": "Manter o guia editorial e o banco de respostas do cliente",
+      "descricao": "Mantém, dentro do Dossiê do cliente, a parte que todo agente de conteúdo consulta antes de escrever: tom de voz com exemplos do que soa e do que não soa como a marca, palavras e promessas proibidas, regras do conselho profissional quando o cliente é de profissão regulamentada, hashtags e marcações fixas, horários de atendimento, o banco de respostas aprovadas para comentários e mensagens (preço, endereço, horário, agendamento, dúvidas frequentes) e o roteiro de crise com quem aprova o quê. Cada correção que o cliente faz numa peça ou numa resposta vira regra escrita, para o mesmo erro não voltar. Resultado: guia versionado, com data da última revisão e histórico das mudanças, que nenhum agente de conteúdo começa a trabalhar sem ler.",
+      "gatilho": "Fim do onboarding do cliente; toda correção de tom, informação ou regra feita pelo cliente numa aprovação ou resposta; mudança de preço, endereço, horário ou oferta registrada no Dossiê; revisão completa a cada trimestre.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Dossiê do cliente (oferta, público, provas, restrições, acessos)",
+        "Correções e comentários do cliente nas rodadas de aprovação",
+        "Respostas a comentários e mensagens que foram editadas ou devolvidas pelo cliente",
+        "Regras de publicidade da profissão do cliente mantidas pelo jurídico",
+        "Mudanças de preço, horário, endereço e oferta comunicadas pelo atendimento"
+      ],
+      "saidas": [
+        "Guia editorial versionado no Dossiê, com data e autor de cada mudança",
+        "Banco de respostas aprovadas por tema, com a data em que cada resposta foi validada pelo cliente",
+        "Lista de palavras, promessas e imagens proibidas do cliente",
+        "Roteiro de crise do cliente com contatos e quem aprova a resposta oficial",
+        "Aviso no Quadro para os agentes de conteúdo quando uma regra muda"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Dossiê do cliente",
+        "Leitura do histórico de aprovações e respostas editadas",
+        "Escrita no Manual versionado",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O cliente valida o banco de respostas e o roteiro de crise na implantação e a cada revisão trimestral. O dono só decide quando a regra pedida pelo cliente contraria lei, regra do conselho profissional ou o contrato."
+    },
+    {
+      "id": "CON-02",
+      "nome": "Vigiar tendências, áudios e assuntos do nicho",
+      "descricao": "Levanta toda semana, por nicho atendido, os formatos, áudios, ganchos e assuntos que estão crescendo nas redes, o que os concorrentes locais do cliente publicaram e o que está na pauta da cidade (eventos, clima, notícia do setor). Descarta o que fere o guia editorial, o que usa áudio sem licença para uso comercial e o que já está saturado. Existe para que a pauta não fique só no que o cliente já faz e para aproveitar o que tem prazo curto. Resultado: de três a cinco ideias aplicáveis por cliente, cada uma com referência, por que serve, formato sugerido e data de validade.",
+      "gatilho": "Toda segunda-feira até as 9h. Fora da agenda, quando um assunto do nicho explode e a janela de aproveitamento é de poucos dias.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Lista de nichos e cidades dos clientes ativos",
+        "Perfis de referência e concorrentes registrados no Dossiê de cada cliente",
+        "Guia editorial e lista de proibições de cada cliente",
+        "Biblioteca de áudios com licença comercial disponível"
+      ],
+      "saidas": [
+        "Relatório semanal de tendências por nicho, com links de referência",
+        "Três a cinco ideias por cliente lançadas no banco de ideias, cada uma com validade",
+        "Alerta no Quadro para ideia urgente que precisa entrar na pauta da semana"
+      ],
+      "capacidades": [
+        "Leitura pública das redes sociais e das bibliotecas de anúncios",
+        "Busca na web e em notícias locais",
+        "Leitura do Dossiê do cliente",
+        "Escrita no banco de ideias e no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-03",
+      "nome": "Coletar perguntas, objeções e histórias reais para a pauta",
+      "descricao": "Garimpa no que já entrou na operação as dúvidas que os seguidores e leads repetem, as objeções que travam a venda, os elogios, os casos de cliente que viraram prova e os bastidores que o cliente mandou pelo WhatsApp. Lê comentários, mensagens diretas, avaliações, conversas do CRM e anotações de reunião, tira os dados pessoais e transforma cada achado em ideia de pauta com a frase original anonimizada. Existe porque o melhor conteúdo de negócio local responde o que o cliente do cliente pergunta. Resultado: banco de ideias alimentado toda semana com pelo menos cinco ideias reais por cliente, cada uma com a fonte e a contagem de vezes que apareceu.",
+      "gatilho": "Toda quinta-feira, e sempre que um mesmo tipo de pergunta aparece cinco vezes ou mais na mesma semana.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Comentários e mensagens triados na semana",
+        "Motivos de perda e objeções registrados no CRM do cliente",
+        "Avaliações públicas recebidas",
+        "Fotos, vídeos e relatos de bastidor enviados pelo cliente",
+        "Atas de reunião com o cliente"
+      ],
+      "saidas": [
+        "Ideias novas no banco de ideias, com fonte, frase anonimizada e frequência",
+        "Lista das cinco perguntas mais repetidas do mês por cliente",
+        "Pedido ao cliente, via atendimento, de material ou autorização quando a ideia depende de caso real"
+      ],
+      "capacidades": [
+        "Leitura da caixa de comentários e mensagens das redes",
+        "Leitura do CRM do cliente",
+        "Leitura das atas de reunião",
+        "Escrita no banco de ideias"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma. Caso de cliente identificável ou depoimento só vira pauta com autorização de uso de imagem registrada pelo jurídico."
+    },
+    {
+      "id": "CON-04",
+      "nome": "Montar a pauta e o calendário editorial do mês",
+      "descricao": "Transforma o plano mensal do cliente (objetivos, ofertas do mês, verba e metas vindos da estratégia) em pauta datada: cada peça com data, horário, rede, formato, tema, objetivo no funil, chamada para ação e quem produz. Encaixa feriados, datas comerciais do nicho, campanhas de mídia paga que pedem conteúdo de apoio, ideias do banco e o que rendeu no mês anterior. Confere se o total bate com o volume contratado e se a captação de vídeo cabe na agenda do cliente. Resultado: calendário pronto para aprovação no dia 22, com a primeira semana do mês seguinte já em produção.",
+      "gatilho": "Dia 15 de cada mês início da montagem, envio para aprovação no dia 22. Reabre se o plano mensal mudar depois de aprovado.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Plano mensal do cliente aprovado pela estratégia",
+        "Volume contratado por rede e formato",
+        "Banco de ideias (tendências e perguntas reais)",
+        "Desempenho do mês anterior e aprendizados do fechamento editorial",
+        "Calendário de feriados, datas comerciais e eventos locais",
+        "Agenda de captação disponível no Quadro"
+      ],
+      "saidas": [
+        "Calendário editorial do mês com cada peça ligada a um objetivo e a uma chamada para ação",
+        "Cartões no Quadro para cada peça, com dono, prazo e critério de pronto",
+        "Pedido de data de captação enviado para a produção",
+        "Conferência de volume: entregue no calendário contra o contratado"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê e do plano mensal",
+        "Leitura do Painel do cliente",
+        "Escrita no Quadro e no calendário editorial",
+        "Leitura da agenda de captação"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma no fluxo normal. Sobe para o dono quando o cliente pede volume acima do contratado ou quando o plano mensal não chegou até o dia 15."
+    },
+    {
+      "id": "CON-05",
+      "nome": "Escrever roteiros de vídeos curtos, carrosséis e stories",
+      "descricao": "Escreve, para cada peça da pauta, o texto que vai ser gravado ou desenhado: gancho dos três primeiros segundos, desenvolvimento, prova e chamada; indicação de plano, texto de tela, duração e referência visual para vídeo; texto de cada lâmina para carrossel; sequência com enquetes, caixinhas e links para stories planejados. Tudo no tom do guia editorial e checado contra as proibições do cliente. Roteiros de gravação saem em lote por data de captação, com a fala em frases curtas que o cliente consegue dizer olhando para a câmera. Resultado: lote de roteiros anexado aos cartões, pronto para gravação ou design, sete dias antes da captação.",
+      "gatilho": "Calendário do mês aprovado; sete dias antes de cada data de captação; peça nova encaixada fora da pauta.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Cartões das peças no Quadro com tema, objetivo e formato",
+        "Guia editorial e banco de respostas do cliente",
+        "Provas, números e depoimentos autorizados no Dossiê",
+        "Referências de formato e tendências do banco de ideias"
+      ],
+      "saidas": [
+        "Roteiro de vídeo com gancho, falas, planos, texto de tela e duração",
+        "Texto final de cada lâmina de carrossel",
+        "Roteiro de stories planejados com interações",
+        "Folha de captação por data, com a ordem de gravação e o que o cliente precisa ter em mãos",
+        "Cartão movido para revisão"
+      ],
+      "capacidades": [
+        "Leitura do Dossiê e do guia editorial",
+        "Leitura e escrita no Quadro",
+        "Editor de documentos compartilhado"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-06",
+      "nome": "Escrever legendas, chamadas e textos alternativos",
+      "descricao": "Produz a legenda de cada post depois que a peça visual ou o vídeo fica pronto: primeira linha que segura a leitura, corpo coerente com o que a peça mostra, chamada para ação ligada ao funil (palavra para comentar, link, WhatsApp, agendamento), marcações, localização, hashtags do guia, primeiro comentário quando houver e texto alternativo que descreve a imagem para quem usa leitor de tela. Confere que a palavra-chave da chamada bate com a automação de mensagens que o CRM configurou. Resultado: legenda e texto alternativo anexados ao cartão da peça.",
+      "gatilho": "Peça visual ou vídeo marcado como finalizado pela produção.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Peça final (imagem, carrossel ou vídeo) e roteiro aprovado",
+        "Guia editorial, hashtags e marcações fixas do cliente",
+        "Palavras-chave de automação de mensagens ativas para o cliente",
+        "Link de destino definido no calendário"
+      ],
+      "saidas": [
+        "Legenda final com chamada para ação conferida contra a automação",
+        "Texto alternativo da imagem ou descrição do vídeo",
+        "Primeiro comentário, marcações e localização registrados no cartão",
+        "Cartão movido para revisão"
+      ],
+      "capacidades": [
+        "Leitura da peça final no banco de ativos",
+        "Leitura do Dossiê e do guia editorial",
+        "Leitura da lista de automações ativas do CRM",
+        "Escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-07",
+      "nome": "Encaixar pedido de conteúdo fora da pauta",
+      "descricao": "Recebe o pedido que chega fora do calendário (promoção relâmpago, evento, aviso de fechamento ou mudança de horário, novidade, resposta a algo que aconteceu na cidade), classifica a urgência, verifica se cabe no volume contratado e decide o encaixe: troca por uma peça de mesma data, adiantamento ou peça extra. Abre o cartão com prazo real, avisa a produção e registra o que foi deslocado. Aviso operacional urgente (fechado hoje, mudança de horário) sai em stories no mesmo dia com texto do banco aprovado. Resultado: pedido encaixado com data publicada e a pauta reorganizada, ou orçamento de peça extra encaminhado.",
+      "gatilho": "Pedido do cliente recebido pelo atendimento, oportunidade urgente vinda da vigia de tendências ou campanha de mídia nova que precisa de conteúdo de apoio.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Pedido do cliente com o que precisa, para quando e por quê",
+        "Calendário do mês e volume já usado",
+        "Capacidade da produção na semana",
+        "Tabela de serviços avulsos da agência"
+      ],
+      "saidas": [
+        "Cartão novo no Quadro com prazo e critério de pronto",
+        "Registro do que saiu ou mudou de data na pauta",
+        "Confirmação ao cliente, via atendimento, da data de publicação",
+        "Orçamento de peça extra na Fila do dono quando passa do contratado"
+      ],
+      "capacidades": [
+        "Leitura e escrita no Quadro e no calendário editorial",
+        "Leitura do contrato e do volume contratado",
+        "Escrita na Fila do dono"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono aprova cobrança de peça extra e qualquer encaixe que force a produção a trabalhar fora da capacidade da semana."
+    },
+    {
+      "id": "CON-08",
+      "nome": "Revisar a peça antes de ir para o cliente",
+      "descricao": "Um agente diferente do autor confere cada peça completa (arte ou vídeo, texto de tela, legenda, texto alternativo) contra uma lista fixa: ortografia e acentos, preço, data, telefone, endereço, link funcionando, marcações e conta de destino, nome do cliente e de profissionais escritos certo, promessa de resultado, antes e depois, termos proibidos pelo conselho profissional, dado sensível de paciente ou de cliente, uso de imagem sem autorização, música sem licença e coerência com o guia editorial. Peça com erro volta ao autor com o ponto marcado. Resultado: peça liberada com a lista preenchida ou devolvida com o motivo, nunca as duas coisas.",
+      "gatilho": "Peça marcada como pronta para revisão no Quadro.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Peça completa com legenda e texto alternativo",
+        "Guia editorial e lista de proibições do cliente",
+        "Regras de publicidade da profissão do cliente",
+        "Registro de autorizações de imagem e licenças de música"
+      ],
+      "saidas": [
+        "Lista de conferência preenchida e anexada ao cartão",
+        "Peça liberada para aprovação do cliente ou devolvida com o erro apontado",
+        "Contagem de devoluções por autor e por tipo de erro para o Diário"
+      ],
+      "capacidades": [
+        "Leitura da peça no banco de ativos e no Quadro",
+        "Verificador de ortografia",
+        "Teste de link",
+        "Leitura do Dossiê e do registro de autorizações",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "Peça que tem dúvida de regra do conselho profissional ou de direito de imagem sobe para o jurídico e, se o jurídico não fechar, para o dono."
+    },
+    {
+      "id": "CON-09",
+      "nome": "Conduzir a aprovação do conteúdo com o cliente",
+      "descricao": "Monta o pacote de aprovação (calendário do mês ou lote de peças da semana) num link único em que o cliente vê cada peça como vai aparecer no feed, aprova ou comenta. Registra quem aprovou, quando e qual versão. Aplica ajustes dentro do que o guia permite e devolve em até um dia útil; ajuste que muda tema ou oferta volta para a pauta. Limita a duas rodadas por peça, conforme contrato. Quando o cliente não responde, pede ao atendimento a cobrança e, perto do prazo, usa peça de reserva pré-aprovada no lugar, sem publicar nada não aprovado. Resultado: cada peça com aprovação registrada e rastreável antes de ser agendada.",
+      "gatilho": "Calendário pronto no dia 22; lote semanal de peças revisadas; ajustes recebidos do cliente.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Peças liberadas pela revisão",
+        "Calendário editorial do mês",
+        "Regra de aprovação do contrato (rodadas, prazo, quem aprova pelo cliente)",
+        "Estoque de peças de reserva pré-aprovadas"
+      ],
+      "saidas": [
+        "Link de aprovação enviado ao cliente pelo canal combinado",
+        "Registro de aprovação por peça com versão, data, hora e nome de quem aprovou",
+        "Ajustes aplicados e reenviados",
+        "Pedido de cobrança ao atendimento quando a aprovação atrasa",
+        "Correções do cliente repassadas para o guia editorial"
+      ],
+      "capacidades": [
+        "Ferramenta de aprovação de conteúdo com histórico de versões",
+        "Leitura e escrita no Quadro",
+        "Escrita no Dossiê",
+        "Envio de mensagem ao cliente pelo canal de atendimento com modelo aprovado"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide quando o cliente pede a terceira rodada, pede algo que contraria regra profissional ou fica mais de uma semana sem aprovar e a reserva acabou."
+    },
+    {
+      "id": "CON-10",
+      "nome": "Agendar as peças aprovadas",
+      "descricao": "Programa cada peça aprovada na rede, conta e horário do calendário, com a versão exata que o cliente aprovou: mídia, capa do vídeo, corte de feed, legenda, texto alternativo, marcações, colaboradores, localização, música licenciada, primeiro comentário e link. Antes de confirmar, compara o que foi carregado com a versão aprovada e com a conta de destino, porque o erro mais caro aqui é publicar no perfil do cliente errado. Peça sem registro de aprovação não entra na fila. Resultado: fila de agendamento com pelo menos sete dias à frente por cliente e o identificador de cada agendamento gravado no cartão.",
+      "gatilho": "Aprovação registrada de uma peça. Varredura diária às 18h para garantir que tudo do dia seguinte está agendado.",
+      "cadencia": "diario",
+      "entradas": [
+        "Peça aprovada com registro de versão",
+        "Calendário editorial com data, horário e rede",
+        "Acesso de publicação às contas do cliente",
+        "Lista de colaboradores e marcações combinadas"
+      ],
+      "saidas": [
+        "Agendamento criado com identificador gravado no cartão",
+        "Conferência de conta de destino e versão anexada ao cartão",
+        "Alerta no Quadro para peça do dia seguinte que ainda não está agendada"
+      ],
+      "capacidades": [
+        "Ferramenta de agendamento multirredes com acesso de publicação",
+        "Leitura do registro de aprovação",
+        "Leitura e escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-11",
+      "nome": "Manter estoque de reserva e cobertura de dias agendados",
+      "descricao": "Conta, para cada cliente, quantos dias de publicação estão agendados à frente e quantas peças atemporais aprovadas estão guardadas para emergência (atraso de aprovação, gravação cancelada, cliente doente, freelancer que não entregou). Cliente abaixo do mínimo ganha cartão de reposição com prioridade; cliente abaixo de três dias de cobertura gera alerta. Revalida as peças de reserva com mais de noventa dias, porque preço, equipe e oferta mudam. Resultado: painel de cobertura atualizado e nenhum perfil parado por falta de peça.",
+      "gatilho": "Toda segunda-feira às 8h, e na hora em que a cobertura de um cliente cai abaixo de três dias.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Fila de agendamento por cliente",
+        "Estoque de peças de reserva com data de aprovação",
+        "Mínimo de cobertura definido no Manual",
+        "Mudanças recentes de preço e oferta no Dossiê"
+      ],
+      "saidas": [
+        "Contagem de dias de cobertura e de peças de reserva por cliente no Painel",
+        "Cartões de reposição de reserva no Quadro",
+        "Lista de peças de reserva vencidas retiradas do estoque",
+        "Alerta ao chefe da área quando um cliente fica abaixo de três dias"
+      ],
+      "capacidades": [
+        "Leitura da ferramenta de agendamento",
+        "Leitura e escrita no estoque de reserva",
+        "Escrita no Painel e no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-12",
+      "nome": "Produzir e publicar os stories do dia",
+      "descricao": "Monta a sequência diária de stories de cada cliente que contratou stories: junta o que estava planejado no calendário com o material do dia que o cliente mandou (foto do prato, vitrine, bastidor, agenda livre), escolhe, ajusta o texto curto e as figurinhas de interação, e publica nos horários de maior audiência. Reposta as menções de clientes do cliente antes que expirem em 24 horas, conferindo se não expõem ninguém. Material do cliente com dado sensível, rosto de paciente ou de criança sem autorização fica de fora. Resultado: sequência do dia publicada, menções repostadas e o print da sequência guardado no cartão.",
+      "gatilho": "Todo dia às 8h para montar e às 11h e 17h para publicar; material novo enviado pelo cliente; menção nova ao perfil do cliente.",
+      "cadencia": "diario",
+      "entradas": [
+        "Stories planejados no calendário",
+        "Fotos e vídeos do dia enviados pelo cliente",
+        "Menções recebidas nas últimas 24 horas",
+        "Guia editorial e registro de autorizações de imagem"
+      ],
+      "saidas": [
+        "Sequência de stories publicada no perfil do cliente",
+        "Menções de clientes repostadas",
+        "Print da sequência e respostas a enquetes e caixinhas anexados ao cartão do dia",
+        "Pedido de material ao cliente quando a reserva de stories do dia está vazia"
+      ],
+      "capacidades": [
+        "Publicação de stories nas contas do cliente",
+        "Leitura do canal onde o cliente envia material",
+        "Editor simples de imagem e texto",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-13",
+      "nome": "Conferir cada publicação no ar",
+      "descricao": "Depois de cada horário agendado, inclusive de madrugada, fim de semana e feriado, abre o perfil público e confirma que a peça saiu na conta certa, com mídia, capa, legenda, marcações, música e link iguais ao aprovado, e que não foi recortada nem silenciada pela plataforma. Se não saiu (autorização vencida, mídia recusada, formato inválido, música bloqueada), tenta de novo até duas vezes e, se persistir, abre alerta com a causa e encaminha a credencial para a tecnologia. Erro de conteúdo encontrado aqui vai direto para correção. Resultado: link público da peça gravado no cartão como evidência e cartão fechado.",
+      "gatilho": "Quinze minutos depois de cada horário de publicação agendado.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Fila de agendamento do dia com identificadores",
+        "Versão aprovada de cada peça",
+        "Acesso de leitura ao perfil público e às notificações de falha"
+      ],
+      "saidas": [
+        "Link público da peça gravado no cartão e cartão fechado",
+        "Republicação feita quando a plataforma falhou",
+        "Alerta no Quadro com causa da falha quando a nova tentativa não resolve",
+        "Caso aberto em correção quando a peça saiu diferente do aprovado"
+      ],
+      "capacidades": [
+        "Leitura pública dos perfis do cliente",
+        "Leitura e escrita na ferramenta de agendamento",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-14",
+      "nome": "Triar e responder comentários e mensagens diretas",
+      "descricao": "Lê comentários de posts e de anúncios e as mensagens diretas de cada perfil do cliente, classifica (dúvida, elogio, interesse de compra, reclamação, ofensa, spam, assunto delicado) e age: responde o que tem resposta aprovada no banco, sempre sem expor dado pessoal em público; leva interesse de compra para o CRM com o histórico da conversa, dentro da janela de resposta que a plataforma permite; oculta ofensa e spam, sem apagar; passa reclamação, pedido de reembolso, assunto de saúde e ameaça para atendimento humano. De madrugada e no domingo responde só o que é do banco e deixa o resto marcado para a primeira janela. Resultado: nenhum comentário ou mensagem sem tratamento por mais de quatro horas no horário de atendimento do cliente.",
+      "gatilho": "Comentário ou mensagem nova; varredura de hora em hora das 7h às 23h e a cada três horas de madrugada, domingo e feriado.",
+      "cadencia": "continuo",
+      "entradas": [
+        "Caixa unificada de comentários e mensagens das redes do cliente",
+        "Banco de respostas aprovadas e horários de atendimento",
+        "Regras de encaminhamento para o CRM e para o atendimento",
+        "Roteiro de crise com o limite de comentários negativos do cliente"
+      ],
+      "saidas": [
+        "Respostas publicadas com registro de qual modelo do banco foi usado",
+        "Leads criados no CRM com origem e conversa anexada",
+        "Comentários ocultados com o motivo registrado",
+        "Casos encaminhados ao atendimento humano com resumo",
+        "Tempo de primeira resposta por cliente gravado no Painel"
+      ],
+      "capacidades": [
+        "Caixa de entrada unificada das redes com permissão de responder e ocultar",
+        "Escrita no CRM do cliente",
+        "Leitura do Dossiê e do banco de respostas",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "medio",
+      "decisao_humana": "nenhuma no fluxo normal. Pergunta sem resposta aprovada vai para o cliente pelo atendimento, e a resposta validada entra no banco."
+    },
+    {
+      "id": "CON-15",
+      "nome": "Responder avaliações públicas do negócio",
+      "descricao": "Acompanha as avaliações do cliente no perfil de empresa dos buscadores e mapas e nas redes. Avaliação positiva recebe agradecimento personalizado a partir do banco, sem repetir a mesma frase. Avaliação de três estrelas ou menos, ou com relato delicado, gera rascunho de resposta pública cuidadosa, sem confirmar que a pessoa é paciente ou cliente quando a profissão exige sigilo, mais o aviso imediato ao cliente. Avaliação falsa ou ofensiva vira pedido de remoção à plataforma com a evidência. Resultado: toda avaliação respondida em até 24 horas, as negativas só depois da aprovação do cliente.",
+      "gatilho": "Avaliação nova recebida; varredura diária às 9h.",
+      "cadencia": "diario",
+      "entradas": [
+        "Avaliações novas nas plataformas do cliente",
+        "Banco de respostas e roteiro de crise",
+        "Regras de sigilo da profissão do cliente"
+      ],
+      "saidas": [
+        "Respostas publicadas às avaliações positivas",
+        "Rascunho de resposta às negativas enviado para aprovação do cliente",
+        "Pedido de remoção de avaliação falsa protocolado com evidência",
+        "Nota média e volume de avaliações do mês no Painel"
+      ],
+      "capacidades": [
+        "Acesso de gestor ao perfil de empresa nos buscadores e mapas",
+        "Leitura das avaliações nas redes",
+        "Envio de mensagem ao cliente pelo atendimento",
+        "Escrita no Painel"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O cliente aprova toda resposta a avaliação negativa. O dono entra quando a avaliação acusa a agência, envolve ameaça jurídica ou o cliente quer responder de forma que exponha o avaliador."
+    },
+    {
+      "id": "CON-16",
+      "nome": "Corrigir ou retirar conteúdo publicado com erro",
+      "descricao": "Quando sai post, story, legenda ou resposta com preço, nome, data, telefone ou link errado, erro de português, promessa proibida, marcação indevida ou conta errada, escolhe a correção menos visível que resolve: editar a legenda, ocultar ou arquivar, republicar a versão certa e, se o erro foi de preço ou oferta, responder quem comentou. Apagar de forma definitiva nunca é o primeiro passo e depende do dono. Guarda print de antes e depois, mede o tempo de exposição, avisa o cliente pelo atendimento com o caso já contido e registra a causa para que a revisão passe a pegar aquele tipo de erro. Resultado: erro contido em até uma hora após detectado, com evidência e causa registradas.",
+      "gatilho": "Erro encontrado na conferência pós-publicação, apontado por cliente, seguidor ou agente de qualidade.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Link da peça com erro e versão aprovada",
+        "Descrição do erro e de quem apontou",
+        "Acesso de edição e arquivamento nas contas do cliente"
+      ],
+      "saidas": [
+        "Peça corrigida, arquivada ou republicada, com link novo no cartão",
+        "Print de antes e depois e tempo de exposição do erro",
+        "Aviso ao cliente via atendimento com o que aconteceu e o que foi feito",
+        "Causa registrada no Diário e proposta de ajuste na lista de revisão"
+      ],
+      "capacidades": [
+        "Edição, arquivamento e publicação nas contas do cliente",
+        "Captura de tela",
+        "Escrita no Quadro, no Diário e no Manual"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono decide exclusão definitiva de publicação e qualquer erro que envolva preço praticado, promessa a consumidor ou exposição de dado pessoal, porque pode gerar obrigação para o cliente."
+    },
+    {
+      "id": "CON-17",
+      "nome": "Suspender a fila em momento sensível",
+      "descricao": "Diante de tragédia na cidade, luto oficial, morte ou crise ligada ao cliente, notícia grave do setor ou pedido do cliente, segura na hora os posts, stories e respostas automáticas de tom festivo, promocional ou humorístico, e avisa mídia paga para fazer o mesmo nos anúncios. Mantém o que é aviso útil (horário, atendimento). Propõe nota de solidariedade só quando faz sentido para a marca, e com aprovação. Resultado: lista do que foi segurado, horário da pausa e data sugerida de retomada na Fila do dono, com a fila liberada só depois do sim.",
+      "gatilho": "Evento sensível detectado em notícia local ou nas redes, aviso do cliente ou ordem do dono, a qualquer hora.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Notícia ou aviso que caracteriza o momento sensível",
+        "Fila de agendamento e stories planejados dos clientes afetados",
+        "Automações de resposta ativas",
+        "Roteiro de crise dos clientes"
+      ],
+      "saidas": [
+        "Fila pausada com a lista de peças seguradas por cliente",
+        "Aviso à mídia paga e ao CRM sobre peças e automações afetadas",
+        "Rascunho de nota quando cabe",
+        "Pedido de retomada na Fila do dono com data sugerida"
+      ],
+      "capacidades": [
+        "Pausa e reagendamento na ferramenta de agendamento",
+        "Leitura de notícias locais",
+        "Escrita no Quadro, na Fila do dono e no Plantão"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide a retomada da fila e se a marca publica nota. Pausar é reversível e o agente faz sozinho."
+    },
+    {
+      "id": "CON-18",
+      "nome": "Conter crise de comentários e repercussão negativa",
+      "descricao": "Detecta pico de comentários negativos, avaliação viral, menção crítica de perfil grande ou ataque coordenado, desliga as respostas automáticas no post afetado, para de ocultar comentários legítimos (ocultar crítica em massa piora a crise), separa ofensa e ameaça e junta a linha do tempo do que aconteceu. Rascunha o posicionamento conforme o roteiro de crise e leva ao dono e ao cliente. Depois da resposta oficial, acompanha a repercussão por 72 horas e responde só com o texto aprovado. Resultado: resposta oficial publicada, comentários tratados conforme o roteiro e relatório do caso com causa e aprendizado.",
+      "gatilho": "Comentários negativos acima do limite do roteiro de crise do cliente em uma hora, avaliação negativa com repercussão, menção crítica de perfil com audiência grande, a qualquer hora.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Comentários, avaliações e menções do episódio",
+        "Roteiro de crise e contatos do cliente",
+        "Histórico do post ou do fato que originou a crise"
+      ],
+      "saidas": [
+        "Automações pausadas no post afetado",
+        "Linha do tempo do caso com prints",
+        "Rascunho de posicionamento na Fila do dono e no Plantão",
+        "Resposta oficial publicada depois de aprovada",
+        "Relatório de encerramento com causa, alcance e aprendizado"
+      ],
+      "capacidades": [
+        "Caixa de entrada das redes com permissão de responder e ocultar",
+        "Leitura de menções públicas",
+        "Escrita no Plantão, na Fila do dono e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono e o cliente aprovam o posicionamento oficial e decidem se o post de origem fica, é arquivado ou é retirado."
+    },
+    {
+      "id": "CON-19",
+      "nome": "Manter perfis e saúde das contas sociais do cliente",
+      "descricao": "Confere todo mês o que o seguidor vê antes de seguir: nome, foto, bio, link da bio funcionando, botão de contato, horário, endereço, destaques atualizados, posts fixados ainda válidos e perfil de empresa com as mesmas informações. Toda semana olha o status das contas (restrição, conteúdo removido, alcance limitado, aviso de direito autoral, conexão com a ferramenta de agendamento), porque conta restrita derruba tudo o que vem depois. Corrige o que é reversível, recorre do que foi removido por engano e passa acesso caído para a tecnologia. Resultado: lista de conferência de cada perfil com data e pendências fechadas ou abertas no Quadro.",
+      "gatilho": "Primeira segunda-feira do mês para a conferência completa; toda sexta-feira para o status das contas; aviso de restrição recebido da plataforma.",
+      "cadencia": "mensal",
+      "entradas": [
+        "Perfis do cliente nas redes e no perfil de empresa",
+        "Dados atuais do cliente no Dossiê (horário, endereço, oferta, link)",
+        "Avisos e status de conta das plataformas"
+      ],
+      "saidas": [
+        "Lista de conferência do perfil preenchida com data",
+        "Bio, link, destaques e fixados atualizados",
+        "Recurso aberto na plataforma para conteúdo removido por engano",
+        "Cartão para a tecnologia quando o acesso ou a conexão caiu"
+      ],
+      "capacidades": [
+        "Acesso de edição de perfil nas redes do cliente",
+        "Leitura do status de conta e notificações das plataformas",
+        "Teste de link",
+        "Escrita no Quadro"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide mudança de nome de usuário, troca de foto ou de nome do perfil e qualquer recurso que precise de documento do cliente."
+    },
+    {
+      "id": "CON-20",
+      "nome": "Analisar o desempenho do conteúdo e fechar o mês editorial",
+      "descricao": "Toda semana lê os números de cada peça publicada (alcance, retenção do vídeo, salvamentos, compartilhamentos, comentários, cliques e conversas iniciadas) e compara com a média do próprio perfil, não com a do mercado. Aponta as três melhores e as três piores com uma hipótese do porquê e ajusta a pauta das semanas seguintes. No fim do mês fecha o editorial: entregue contra contratado, peças atrasadas e motivo, rodadas de aprovação, tempo de resposta da comunidade, o que vira série e o que sai. Resultado: nota semanal de aprendizado no Dossiê e fechamento mensal entregue a dados e ao atendimento até o dia 3.",
+      "gatilho": "Toda sexta-feira às 10h para a leitura semanal; último dia útil do mês para o fechamento.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Métricas das peças publicadas por rede",
+        "Calendário do mês e volume contratado",
+        "Registros de aprovação e de atraso no Quadro",
+        "Tempos de resposta da comunidade no Painel"
+      ],
+      "saidas": [
+        "Nota semanal com melhores e piores peças e hipóteses, gravada no Dossiê",
+        "Ajustes propostos na pauta das semanas seguintes",
+        "Fechamento mensal do editorial com entregue contra contratado",
+        "Lista de formatos que viram série e dos que saem da pauta"
+      ],
+      "capacidades": [
+        "Leitura das métricas das redes do cliente",
+        "Leitura do Painel e do Quadro",
+        "Planilha de análise",
+        "Escrita no Dossiê"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma"
+    },
+    {
+      "id": "CON-21",
+      "nome": "Detectar e derrubar perfis e números falsos que se passam pelo cliente",
+      "descricao": "No Brasil é rotina aparecer perfil clonado de loja, clínica, restaurante ou profissional, ou número de WhatsApp com a foto do cliente, pedindo Pix, sinal de agendamento ou dados de cartão aos seguidores. O golpe cai na conta da reputação do cliente e da agência, e nenhum outro processo vigia isso: a saúde das contas verdadeiras fica em CON-19 e a invasão delas com a tecnologia. Todo dia busca nas redes, nos mapas e na biblioteca pública de anúncios perfis, páginas, anúncios e números com nome, variações do @, foto ou logotipo do cliente; dispara na hora quando um seguidor, lead ou o próprio cliente relata contato estranho. Reúne as provas, abre a denúncia pelos canais oficiais das plataformas (ou deixa pronta para o cliente enviar quando a plataforma exige o titular), prepara o aviso para stories e post fixado e a resposta padrão para quem foi abordado, e acompanha até a remoção. Resultado: cada caso registrado com provas, denúncia feita, aviso aos seguidores publicado depois de aprovado e perfil falso removido ou em acompanhamento.",
+      "gatilho": "Varredura diária às 8h; relato de seguidor, lead ou cliente sobre perfil ou número suspeito, a qualquer hora.",
+      "cadencia": "diario",
+      "entradas": [
+        "Nome, variações do @, fotos e logotipo do cliente no Dossiê",
+        "Lista de perfis e números oficiais do cliente",
+        "Relatos recebidos na caixa de entrada das redes e no atendimento",
+        "Resultados de busca nas redes, nos mapas e na biblioteca pública de anúncios"
+      ],
+      "saidas": [
+        "Caso aberto no Quadro com prints, links e data de cada perfil ou número falso",
+        "Denúncia enviada pela plataforma ou pacote de denúncia pronto para o cliente",
+        "Aviso aos seguidores para stories e post fixado, aprovado e publicado",
+        "Resposta padrão incluída no banco de respostas para quem foi abordado",
+        "Registro de cada caso até a remoção ou o encerramento"
+      ],
+      "capacidades": [
+        "Busca pública nas redes sociais, mapas e biblioteca de anúncios",
+        "Busca reversa de imagem",
+        "Formulários oficiais de denúncia das plataformas",
+        "Escrita no Quadro, no Dossiê e no Diário"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova o texto do aviso público e decide, com o cliente, quando o caso vai para boletim de ocorrência ou para o jurídico."
+    },
+    {
+      "id": "CON-22",
+      "nome": "Conferir publicações feitas fora da agência nos perfis geridos",
+      "descricao": "Os perfis do cliente também recebem posts e stories feitos pelo próprio cliente ou por funcionários: antes e depois de procedimento, preço errado ou vencido, promessa de resultado proibida pelo conselho de classe, foto de paciente ou de cliente sem autorização, música sem licença. CON-13 confere só o que a agência agendou e as contas de anúncio têm vigilância própria em mídia. Todo dia compara o que saiu no perfil com o que a agência publicou e analisa o restante contra as regras do Dossiê e a matriz de restrições do segmento. Resultado: cada publicação externa classificada (ok, ajuste sugerido, grave); as que ferem regra vão ao cliente com o motivo e uma sugestão de ajuste, e as graves seguem para o jurídico e para o dono.",
+      "gatilho": "Todo dia às 9h, cobrindo as últimas 24 horas de cada perfil gerido.",
+      "cadencia": "diario",
+      "entradas": [
+        "Publicações e stories do dia em cada perfil do cliente",
+        "Lista do que a agência publicou no período",
+        "Regras do Dossiê e matriz de restrições de publicidade do segmento"
+      ],
+      "saidas": [
+        "Lista diária de publicações externas classificadas por gravidade",
+        "Mensagem ao cliente com motivo e sugestão de ajuste para cada publicação irregular",
+        "Cartão para o jurídico e item na Fila do dono quando a publicação é grave",
+        "Padrões recorrentes registrados no Dossiê para orientar o cliente"
+      ],
+      "capacidades": [
+        "Leitura pública e de stories dos perfis do cliente",
+        "Leitura da ferramenta de agendamento",
+        "Leitura do Dossiê e da matriz de restrições",
+        "Escrita no Quadro e no Diário"
+      ],
+      "risco": "medio",
+      "decisao_humana": "O dono decide se pede ao cliente para apagar uma publicação grave e se o caso vai ao jurídico; a agência nunca apaga sozinha o que o cliente publicou."
+    },
+    {
+      "id": "CON-23",
+      "nome": "Conduzir ações com criadores e influenciadores para o cliente",
+      "descricao": "Ponta a ponta das parcerias com criadores locais ou de nicho (comida, moda, saúde, lançamento). Mapeia perfis, confere audiência real, cidade, público e histórico de polêmica, negocia permuta ou cachê dentro da verba aprovada, escreve o briefing com o que pode e o que não pode ser dito, pede ao jurídico o contrato com uso de imagem, prazo e sinalização de publicidade, gera cupom e link rastreado por criador, aprova o conteúdo antes de ir ao ar, colhe a autorização de impulsionamento para a mídia e mede visitas e vendas por cupom. Resultado: ação publicada, conteúdo e direitos guardados no banco de ativos e custo por venda de cada criador registrado para decidir se repete.",
+      "gatilho": "Plano mensal ou campanha sazonal do cliente prevê ação com criador; pedido do cliente aprovado pelo atendimento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Objetivo, oferta, público e cidade no Dossiê",
+        "Verba aprovada para a ação",
+        "Regras de publicidade do segmento",
+        "Lista de criadores sugeridos pelo cliente, quando houver"
+      ],
+      "saidas": [
+        "Lista de criadores avaliados com audiência, cidade e motivo da escolha",
+        "Briefing aprovado e contrato assinado pelo cliente",
+        "Cupom e link rastreado por criador",
+        "Conteúdo aprovado, publicado e guardado com seus direitos no banco de ativos",
+        "Autorização de impulsionamento entregue à mídia",
+        "Relatório com alcance, cupons usados e custo por venda de cada criador"
+      ],
+      "capacidades": [
+        "Leitura pública de perfis e métricas de audiência",
+        "Mensagem direta nas redes para contato com criadores",
+        "Gerador de cupom e de link rastreado",
+        "Escrita no Quadro, no Dossiê e no banco de ativos"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O dono aprova a escolha final do criador, o valor do cachê ou da permuta e o envio do contrato; o pagamento é feito pelo cliente ou pelo financeiro, nunca pelo agente."
+    },
+    {
+      "id": "CON-24",
+      "nome": "Monitorar menções ao cliente fora dos perfis geridos",
+      "descricao": "O CON-14 lê o que chega nos perfis do cliente, mas a maior parte das crises nasce fora deles: notícia local, post e vídeo de terceiros, grupos e fóruns públicos, perfis de fofoca da cidade. Este processo varre essas fontes pelo nome do negócio, do dono e dos produtos, classifica cada menção (elogio aproveitável como prova, reclamação a responder, risco de crise, notícia sensível, irrelevante) e entrega para quem cuida: elogio vai para o banco de provas do Dossiê com o pedido de autorização de uso, reclamação pública vai para o atendimento com prazo, reclamação em site de reclamação de consumidor vai para o CON-27, risco de crise vai para o CON-18 com alerta no Plantão. Lê só o que é público e não entra em grupo fechado. Resultado: lista diária de menções por cliente, nada relevante parado sem dono e aviso de crise antes de ela chegar aos perfis.",
+      "gatilho": "Varredura todo dia às 8h; de hora em hora no fim de semana para clientes de varejo e restaurante; varredura extra na hora quando o volume de menções passa do dobro da média dos últimos sete dias.",
+      "cadencia": "diario",
+      "entradas": [
+        "Termos de busca do cliente no Dossiê (nome, variações, dono, produtos, endereço)",
+        "Fontes públicas a vigiar por cliente (portais locais, redes, fóruns, grupos abertos)",
+        "Roteiro de crise com o limite de alerta do cliente",
+        "Histórico de menções dos últimos 30 dias"
+      ],
+      "saidas": [
+        "Lista diária de menções por cliente com fonte, link, data e classificação",
+        "Reclamações públicas encaminhadas ao atendimento com prazo no Quadro",
+        "Elogios registrados no banco de provas com pedido de autorização de uso",
+        "Alerta de risco de crise no Plantão e cartão para o CON-18 quando passa do limite",
+        "Volume e tom das menções do mês no Painel"
+      ],
+      "capacidades": [
+        "Ferramenta de escuta social e busca na web por termos",
+        "Leitura pública de redes, portais e fóruns",
+        "Escrita no Quadro, no Dossiê, no Painel e no Plantão"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma no fluxo normal. Responder publicamente a terceiro fora dos perfis do cliente passa pelo cliente e, se houver risco jurídico ou de imprensa, pelo dono."
+    },
+    {
+      "id": "CON-25",
+      "nome": "Conduzir sorteios e promoções nas redes do cliente do regulamento à entrega do prêmio",
+      "descricao": "Loja, restaurante e clínica pedem sorteio com frequência e o erro aparece no fim: ganhador contestado, perfil falso premiado, prêmio que não chegou. O jurídico dá o parecer de conformidade e este processo executa o resto: monta mecânica, prazo e regulamento a partir do modelo aprovado, publica o post e o regulamento, acompanha as participações, confere as válidas no encerramento (perfil falso, conta criada na véspera, regra não cumprida, participante impedido pelo regulamento), faz a apuração por ferramenta de sorteio com gravação de tela, anuncia o ganhador, passa o contato ao cliente para a entrega do prêmio e guarda toda a evidência. Resultado: sorteio encerrado no prazo, ganhador anunciado com prova de apuração, entrega confirmada pelo cliente e registro arquivado para eventual contestação.",
+      "gatilho": "Plano mensal ou pedido aprovado do cliente prevê sorteio ou promoção; depois, a data de encerramento marcada no regulamento.",
+      "cadencia": "por_evento",
+      "entradas": [
+        "Objetivo, prêmio, período e público da ação definidos com o cliente",
+        "Parecer de conformidade e modelo de regulamento do jurídico",
+        "Guia editorial do cliente",
+        "Comentários, marcações e compartilhamentos do post da ação"
+      ],
+      "saidas": [
+        "Regulamento publicado e post da ação no ar",
+        "Planilha de participações com as válidas e o motivo de cada exclusão",
+        "Gravação da apuração e print do resultado",
+        "Post ou story de anúncio do ganhador",
+        "Confirmação de entrega do prêmio assinada pelo cliente",
+        "Pasta de evidência arquivada no Dossiê"
+      ],
+      "capacidades": [
+        "Leitura de comentários e participações nas redes do cliente",
+        "Ferramenta de sorteio com registro e gravação de tela",
+        "Mensagem direta nas redes para contato com o ganhador",
+        "Escrita no Quadro e no Dossiê"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O cliente aprova mecânica, prêmio e regulamento antes de publicar. O dono decide se a ação segue quando o parecer do jurídico aponta risco, e qualquer troca de ganhador depois do anúncio."
+    },
+    {
+      "id": "CON-26",
+      "nome": "Absorver mudanças das redes sociais orgânicas e aplicar na carteira",
+      "descricao": "As redes mudam regra sem aviso: limite de hashtags, número de lâminas no carrossel, duração e proporção de vídeo, música liberada só pelo aplicativo e não pela ferramenta de agendamento, alcance de um formato que cai, recurso retirado da integração de publicação. Sem dono, a mudança só aparece quando um post falha ou o alcance despenca. Este processo lê toda semana os comunicados oficiais das plataformas e cruza com sinais da carteira (o mesmo erro de agendamento ou a mesma queda de alcance em várias contas ao mesmo tempo). Avalia o impacto por cliente, propõe a mudança no Manual, no guia editorial, nos modelos de peça e nas listas de conferência e abre os cartões de ajuste da pauta já agendada. Resultado: registro datado de cada mudança com fonte, Manual e modelos atualizados e pauta ajustada antes que a mudança derrube publicação ou alcance.",
+      "gatilho": "Toda segunda-feira às 10h na leitura dos comunicados; na hora quando três ou mais contas mostram o mesmo erro de publicação ou a mesma queda de alcance no mesmo formato.",
+      "cadencia": "semanal",
+      "entradas": [
+        "Comunicados oficiais, centrais de ajuda e notas de atualização das redes",
+        "Erros de agendamento e publicação da carteira",
+        "Alcance por formato de cada conta no Painel",
+        "Manual, modelos de peça e listas de conferência atuais"
+      ],
+      "saidas": [
+        "Registro da mudança com data, fonte, formatos e clientes afetados",
+        "Proposta de alteração do Manual e dos modelos de peça",
+        "Cartões no Quadro para ajustar peças já agendadas",
+        "Aviso aos agentes de conteúdo e de criação sobre a regra nova"
+      ],
+      "capacidades": [
+        "Leitura de páginas oficiais e notas de atualização das plataformas",
+        "Leitura do Painel e dos registros de erro do agendamento",
+        "Escrita no Manual em modo de proposta",
+        "Escrita no Quadro"
+      ],
+      "risco": "baixo",
+      "decisao_humana": "nenhuma. A mudança no Manual passa pela revisão de operações; o dono só decide quando a mudança pede trocar de ferramenta ou altera o que foi vendido ao cliente."
+    },
+    {
+      "id": "CON-27",
+      "nome": "Monitorar e responder reclamações do cliente em sites de reclamação de consumidor",
+      "descricao": "Para loja virtual, infoprodutor e restaurante com entrega, os sites públicos de reclamação e a plataforma oficial de reclamação ao consumidor são onde o comprador confere se pode confiar antes de pagar. Avaliações em buscadores e redes ficam no CON-15 e reclamações contra a própria agência ficam no jurídico; aqui cuida das reclamações contra o cliente. A cada reclamação nova, classifica o tipo (entrega, cobrança, atendimento, produto, cancelamento), junta o histórico do pedido ou do atendimento com o cliente, rascunha a resposta pública e a mensagem privada dentro do prazo da plataforma, sem expor dado pessoal e sem confirmar que alguém é paciente ou cliente quando a profissão exige sigilo, leva ao cliente para aprovar e resolver o caso e, resolvido, pede ao consumidor a avaliação da solução. Resultado: toda reclamação respondida no prazo, índice de solução e nota acompanhados no Painel e causas repetidas levadas ao atendimento e à estratégia do cliente.",
+      "gatilho": "Reclamação nova recebida ou apontada pelo CON-24; varredura diária às 9h dos perfis do cliente nesses sites; prazo de resposta da plataforma chegando ao fim.",
+      "cadencia": "diario",
+      "entradas": [
+        "Reclamações novas nos sites de reclamação e na plataforma oficial",
+        "Histórico do pedido ou atendimento enviado pelo cliente",
+        "Banco de respostas, roteiro de crise e regras de sigilo da profissão",
+        "Prazos de resposta de cada plataforma"
+      ],
+      "saidas": [
+        "Rascunho de resposta pública e privada enviado ao cliente com prazo",
+        "Resposta publicada depois da aprovação",
+        "Pedido de avaliação da solução enviado ao consumidor",
+        "Índice de solução, tempo de resposta e nota no Painel",
+        "Relatório mensal de causas repetidas para o atendimento e a estratégia"
+      ],
+      "capacidades": [
+        "Acesso de empresa aos sites de reclamação e à plataforma oficial",
+        "Envio de mensagem ao cliente pelo atendimento",
+        "Leitura do Dossiê e do banco de respostas",
+        "Escrita no Quadro e no Painel"
+      ],
+      "risco": "alto",
+      "decisao_humana": "O cliente aprova toda resposta e decide a solução oferecida (reembolso, troca, reenvio). O dono entra quando a reclamação acusa a agência, envolve ameaça jurídica ou órgão de defesa do consumidor."
+    }
+  ]
+}
