@@ -20,13 +20,13 @@ Regras desta instalação:
 
 ## Fase 0 (só na primeira vez)
 
-1. Confira os conectores ligados. Precisam estar: GitHub (este repositório), Google Drive, Gmail, Google Agenda. Faltou algum: PARE e peça ao dono para ligar em Settings, Connectors.
+1. Confira os conectores ligados. Precisam estar: GitHub (este repositório), Google Drive, Gmail, Google Agenda. Faltou algum: PARE e peça ao dono para ligar em Customize > Connectors (claude.ai/customize/connectors). No plano Team, o Duet precisa estar liberado pela organização e o Owner libera cada conector antes.
 2. No Drive, crie a pasta `agencia/` com a árvore da seção 1.2 de `dados/protocolo.md` (quadro, dossie com `cliente-zero` e `cliente-teste`, fila, diario, batimentos, manual, controle/carimbos, rascunhos).
 3. Crie a planilha `agencia/fila/Fila do dono` com as colunas do modelo da seção 2.2 de `dados/protocolo.md`.
 4. Copie `dados/bloco-comum.md` para `agencia/manual/bloco-comum.md`.
 5. Grave em Settings, Rules o bloco de `duet/regras.md`. Se não puder gravar Rules pelo chat, PARE e mostre o texto ao dono para ele colar.
 6. Crie os 7 canais: Mesa, Operação, Conta e plano, Produção, Mídia leads e dados, Controle, Administrativo.
-7. Crie a skill `bloco-comum` a partir de `duet/skills/bloco-comum/SKILL.md`. Se não puder criar skill, PARE e peça ao dono para subir `duet/skills-zip/bloco-comum.zip` em Settings, Skills.
+7. Crie a skill `bloco-comum` a partir de `duet/skills/bloco-comum/SKILL.md`. Se não puder criar skill, PARE e peça ao dono para subir `duet/skills-zip/bloco-comum.zip` em Customize > Skills (claude.ai/customize/skills), depois de ligar "Code execution and file creation" em Settings > Capabilities.
 8. Avise o dono do que fica com ele, fora do Duet: ferramenta de atendimento de WhatsApp com API oficial, agendador de posts e regras automáticas de gasto nas contas de anúncio (`dados/montagem.md`, seções 1.3 e 1.4).
 
 ## Fases 1 a 6
