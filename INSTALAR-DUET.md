@@ -26,14 +26,14 @@ Regras desta instalação:
 4. Copie `dados/bloco-comum.md` para `agencia/manual/bloco-comum.md`.
 5. Grave em Settings, Rules o bloco de `duet/regras.md`. Se não puder gravar Rules pelo chat, PARE e mostre o texto ao dono para ele colar.
 6. Crie os 7 canais: Mesa, Operação, Conta e plano, Produção, Mídia leads e dados, Controle, Administrativo.
-7. Crie a skill `bloco-comum` a partir de `duet/skills/bloco-comum/SKILL.md`. Se não puder criar skill, PARE e peça ao dono para subir `duet/skills-zip/bloco-comum.zip` em Customize > Skills (claude.ai/customize/skills), depois de ligar "Code execution and file creation" em Settings > Capabilities.
+7. Crie a skill `bloco-comum` a partir de `duet/skills/bloco-comum/SKILL.md`. Se não puder criar skill, PARE e peça ao dono para subir `duet/skills-zip/bloco-comum.zip` em Customize > Skills (claude.ai/customize/skills), depois de ligar "Code execution and file creation" em Settings > Capabilities (no layout novo, "Create and edit files").
 8. Avise o dono do que fica com ele, fora do Duet: ferramenta de atendimento de WhatsApp com API oficial, agendador de posts e regras automáticas de gasto nas contas de anúncio (`dados/montagem.md`, seções 1.3 e 1.4).
 
 ## Fases 1 a 6
 
 Para cada papel listado em `duet/rotinas/fase-N.md`, nesta ordem:
 
-1. Crie a skill do papel a partir de `duet/skills/<nome>/SKILL.md` (o nome está no título do papel). Não conseguiu: junte os zips que faltam e PARE uma vez só, pedindo ao dono para subir todos de `duet/skills-zip/`.
+1. Crie a skill do papel a partir de `duet/skills/<nome>/SKILL.md` (o nome está no título do papel). Não conseguiu: junte os zips que faltam e PARE uma vez só, pedindo ao dono para subir todos de `duet/skills-zip/` em Customize > Skills (claude.ai/customize/skills).
 2. No canal indicado, rode à mão o primeiro teste do papel no `cliente-teste` e compare com o resultado esperado. Grave a comparação em `agencia/diario/<código>/<data>.jsonl`. Falhou: não crie as rotinas desse papel e anote no relatório.
 3. Passou: crie as rotinas do papel, uma por linha do arquivo, com o texto exato da linha.
 4. Peça a lista das suas rotinas e confira contra o arquivo: mesmo número e mesmos horários.
