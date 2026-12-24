@@ -6,14 +6,13 @@ Estrutura completa de uma agência de marketing operada por agentes de IA que tr
 - 407 processos em 18 áreas, cada um com exatamente um agente dono
 - ficha completa e prompt pronto para colar de cada agente
 
-Página navegável (privada): https://claude.ai/artifact/USaWqvy29KNPrKrHvaXV92
 
 ## Por onde começar
 
 No Claude Duet: ligue o conector do GitHub, mande o link deste repositório e escreva "siga o INSTALAR-DUET.md, fase 0". Depois, fase 1, e assim por diante. Os arquivos de instalação ficam em `duet/` (regenere com `python3 ferramentas/gerar_duet.py`).
 
 
-1. Abra `index.html` no navegador (ou a página acima): visão geral, organograma clicável, fichas com botão de copiar prompt, mapa de processos.
+1. Baixe tudo pelo botão verde **Code > Download ZIP** (ou pela página Releases), descompacte e abra `index.html` no navegador: visão geral, organograma clicável, fichas com botão de copiar prompt, mapa de processos.
 2. Leia `dados/montagem.md` (como montar na plataforma) e `dados/implantacao.md` (em que ordem ligar os agentes).
 3. Para montar um agente: cole `dados/bloco-comum.md` e depois o prompt dele (`agentes/<CODIGO>-<nome>.md` ou `dados/fichas/<CODIGO>.prompt.md`).
 4. Antes de ligar a agenda de um agente, resolva as pendências dele em `dados/pendencias.md`.

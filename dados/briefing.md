@@ -9,7 +9,7 @@ O desenho é feito do zero, por primeiros princípios. O dono pediu para não es
 - Não consulte, não leia e não use nada do ambiente dele: skills, Hub, clientes, agentes que já existem, memórias, grafo (graphify), pastas pessoais.
 - Não carregue skills. Não confira créditos (o orquestrador já conferiu).
 - As regras do CLAUDE.md sobre cliente, Hub, vídeo, site, código e graphify não se aplicam a esta tarefa.
-- Leia e escreva só dentro de `/Users/joseilton/Downloads/agencia-de-agentes/`. Pesquisa na web vale quando a tarefa pedir.
+- Leia e escreva só dentro de `./`. Pesquisa na web vale quando a tarefa pedir.
 - A pergunta que guia tudo: o que uma agência de marketing excelente precisa ter funcionando por dentro, e como agentes de IA fazem isso 24 horas por dia?
 
 ## 2. O que estamos construindo
@@ -84,7 +84,7 @@ Português do Brasil com todos os acentos. Sem travessão, sem meia-risca e sem 
 
 ## 8. Formatos de arquivo
 
-Todos ficam em `/Users/joseilton/Downloads/agencia-de-agentes/dados/`. Depois de gravar, valide com `python3 /Users/joseilton/Downloads/agencia-de-agentes/ferramentas/validar.py <comando>` e corrija até imprimir OK.
+Todos ficam em `./dados/`. Depois de gravar, valide com `python3 ./ferramentas/validar.py <comando>` e corrija até imprimir OK.
 
 ### 8.1 Catálogo de processos: `catalogo/<AREA>.json` (validar: `catalogo <AREA>`)
 
